@@ -1,0 +1,2285 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Panel de Negocio - HacerDeporte.es</title>
+    <link rel="icon" href="public/favicon.ico" type="image/x-icon">
+
+  <meta name="viewport" content="width=1200, initial-scale=1.0">
+    <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_ES">
+  <meta property="og:site_name" content="HacerDeporte.es">
+  <meta property="og:title" content="Buscar gimnasios y centros deportivos | HacerDeporte.es">
+  <meta property="og:description" content="Encuentra y compara gimnasios, centros deportivos y profesionales cerca de ti. Filtra por actividad y ciudad y contacta gratis.">
+  <meta property="og:url" content="https://www.hacerdeporte.es/pages/buscarnegocios.html">
+  <meta property="og:image" content="https://www.hacerdeporte.es/img/og/hacerdeporte-buscador-1200x630.webp">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Directorio de gimnasios y centros deportivos en España">
+
+  <!-- Twitter Cards -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Buscar gimnasios y centros deportivos | HacerDeporte.es">
+  <meta name="twitter:description" content="Encuentra y compara gimnasios, centros deportivos y profesionales cerca de ti.">
+  <meta name="twitter:image" content="https://www.hacerdeporte.es/img/og/hacerdeporte-buscador-1200x630.webp">
+  <!-- <meta name="twitter:site" content="@HacerDeporteES"> -->
+
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/choices.js/public/assets/styles/base.min.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/choices.js/public/assets/styles/choices.min.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/choices.js/public/assets/scripts/choices.min.js"></script>
+  
+  <link rel="stylesheet" href="../estilos/estilos.css"> <!-- Usa el mismo CSS inline o externo -->
+
+
+
+</head>
+<body>
+
+  <header>
+    <div class="header-content">
+      <a href="../index.html" class="logo gradiante-texto">HacerDeporte.Es</a>
+      <button class="menu-toggle" id="menuToggle">
+        <i class="fas fa-bars" aria-hidden="true"></i>
+        <span class="visually-hidden"></span>
+      </button>
+      <nav id="menuPrincipal">
+        <a href="../index.html">Inicio</a>
+        <a href="buscarnegocios.html">Negocios</a>
+        <a href="blog.html">Blog</a>
+        <a href="registro-negocio.html" id="enlaceRegistro">Registrarse</a>
+        <a href="login.html" id="enlaceLogin">Login</a>
+      </nav>
+
+          <div id="usuarioArea" style="position:relative;"></div>
+
+    </div>
+  </header>
+
+<main>
+  
+<!-- VERSIÓN ESCRITORIO -->
+<div id="panelEscritorio" class="solo-escritorio">
+  <div class="layout">
+    <aside>
+      <button class="menu-btn active" onclick="mostrarSeccion('basicos', this)"><i class="fa fa-user"></i> Datos básicos</button>
+      <button class="menu-btn" onclick="mostrarSeccion('actividades', this)"><i class="fa fa-calendar-alt"></i> Actividades y horarios</button>
+      <div id="botonInstalaciones">
+        <button class="menu-btn" onclick="mostrarSeccion('instalaciones', this)">
+          <i class="fa fa-dumbbell"></i> Instalaciones
+        </button>
+      </div>
+
+
+      <button class="menu-btn" onclick="mostrarSeccion('ofertas', this)"><i class="fa fa-tags"></i> Ofertas y precios</button>
+      <button class="menu-btn" onclick="mostrarSeccion('galeria', this)"><i class="fa fa-image"></i> Galería de fotos</button>
+       <!-- NUEVO BOTÓN -->
+      <button class="menu-btn" onclick="mostrarSeccion('publica', this)">
+        <i class="fa fa-eye"></i> Ver ficha pública
+      </button>
+
+      <button class="menu-btn" onclick="cerrarSesion()"><i class="fa fa-sign-out-alt"></i> Cerrar sesión</button>
+    </aside>
+
+      <div class="main-content">
+        <section id="seccion-basicos" class="seccion-panel activa">
+              <div class="container">
+                <div class="panel-box">
+
+                  <div id="contenedorNegocio" style="display: none;">
+
+                      <div class="datos-basicos-escritorio grid-alineada">
+
+                                        
+                                        <!-- COLUMNA IZQUIERDA: LOGO + BOTÓN -->
+                                        <div class="col-logo">
+                                          <div class="logo-wrapper">
+                                            <img id="logoPreview" src="https://placehold.co/160x160?text=Logo"
+                                                 alt="Logo negocio">
+                                            <div id="logoLoader"><i class="fa fa-spinner fa-spin"></i></div>
+                                            <button id="eliminarLogoBtn" onclick="eliminarLogo()"><i class="fas fa-trash-alt"></i></button>
+                                          </div>
+                                          <input type="file" id="logoInput" accept="image/*" style="display:none;">
+                                          <button type="button" class="btn-gradiante" onclick="document.getElementById('logoInput').click();">Cambiar logo</button>
+                                        </div>
+
+                                      <!-- ✅ BLOQUE JUNTO AL LOGO -->
+                                              <div class="bloque-superior-form">
+                                                <div class="campo">
+                                                  <label for="nombre">Nombre del negocio *</label>
+                                                  <input type="text" id="nombre" name="nombre" required>
+                                                </div>
+
+                                                <div class="campo">
+                                                  <label for="tipo">Tipo de negocio *</label>
+                                                  <select id="tipo" name="tipo" required>
+                                                    <option value="">Selecciona...</option>
+                                                    <option>Gimnasio</option>
+                                                    <option>Clínica</option>
+                                                    <option>Tienda</option>
+                                                    <option>Centro entrenamiento funcional</option>
+                                                    <option>Box de CrossFit</option>
+                                                    <option>Centro de actividades al aire libre</option>
+                                                    <option>Centro Estética</option>
+                                                  </select>
+                                                </div>
+                                              </div>
+
+                                          </div>
+                                    
+                                              <form id="perfilNegocio">
+                                             
+
+                                              <!-- ✅ BLOQUE DE CAMPOS COMPLETOS DEBAJO -->
+                                              <div class="bloque-inferior-form">
+                                                <label for="ciudad">Ciudad *</label>
+                                                <input type="text" id="ciudad" name="ciudad" required>
+
+                                                <label for="direccion">Dirección *</label>
+                                                <input type="text" id="direccion" name="direccion" required>
+
+                                                <div style="display: flex; gap: 20px; flex-wrap: wrap;">
+                                                  <div style="flex: 1; min-width: 220px;">
+                                                    <label for="telefono">Teléfono *</label>
+                                                    <input type="tel" id="telefono" name="telefono" required readonly>
+                                                  </div>
+                                                  <div style="flex: 1; min-width: 220px;">
+                                                    <label for="telefonoVisible">Teléfono visible</label>
+                                                    <input type="text" id="telefonoVisible" name="telefonoVisible" placeholder="Teléfono que verán los usuarios">
+                                                  </div>
+                                                </div>
+
+                                                <div style="display: flex; gap: 20px; flex-wrap: wrap; margin-top: 12px;">
+                                                  <div style="flex: 1; min-width: 220px;">
+                                                    <label for="email">Email *</label>
+                                                    <input type="email" id="email" name="email" required disabled readonly>
+                                                  </div>
+                                                  <div style="flex: 1; min-width: 220px;">
+                                                    <label for="emailVisible">Email visible</label>
+                                                    <input type="text" id="emailVisible" name="emailVisible" placeholder="Email que verán los usuarios">
+                                                  </div>
+                                                </div>
+
+                                                <label for="descripcion">Descripción breve</label>
+                                                <textarea id="descripcion" name="descripcion" rows="3" maxlength="250"
+                                                  placeholder="Describe brevemente tus servicios, actividades o lo que te diferencia."></textarea>
+
+                                                <label><i class="fas fa-globe"></i> Sitio web</label>
+                                                <input type="url" id="web" name="web" placeholder="https://tusitio.com">
+
+                                                <label><i class="fab fa-instagram"></i> Instagram</label>
+                                                <input type="url" id="instagram" name="instagram" placeholder="https://instagram.com/tuusuario">
+
+                                                <label><i class="fab fa-facebook"></i> Facebook</label>
+                                                <input type="url" id="facebook" name="facebook" placeholder="https://facebook.com/tuusuario">
+
+                                                <label><i class="fab fa-twitter"></i> Twitter / X</label>
+                                                <input type="url" id="twitter" name="twitter" placeholder="https://x.com/tuusuario">
+
+                                                <label><i class="fab fa-tiktok"></i> TikTok</label>
+                                                <input type="url" id="tiktok" name="tiktok" placeholder="https://tiktok.com/@tuusuario">
+
+                                                <label><i class="fab fa-youtube"></i> YouTube</label>
+                                                <input type="url" id="youtube" name="youtube" placeholder="https://youtube.com/tuusuario">
+
+                                                <div class="exito" id="mensajeExito">¡Perfil actualizado!</div>
+
+                                                <div class="acciones">
+                                                  <button class="btn-gradiante" type="submit">Guardar cambios</button>
+                                                  <button class="eliminar-btn" type="button" onclick="eliminarCuenta()">Eliminar cuenta</button>
+                                                </div>
+                                              </div>
+                                            </form>
+                    </div>
+                
+                 <div id="contenedorProfesional" style="display: none;">
+                     <div class="datos-basicos-escritorio grid-alineada">
+
+                    
+                    <!-- COLUMNA IZQUIERDA: LOGO + BOTÓN -->
+                    <div class="col-logo">
+                      <div class="logo-wrapper">
+                        <img id="logoPreviewPro" src="https://placehold.co/160x160?text=Logo"
+                             alt="Logo negocio">
+                        <div id="logoLoader"><i class="fa fa-spinner fa-spin"></i></div>
+                        <button id="eliminarLogoBtnPro" onclick="eliminarLogo()"><i class="fas fa-trash-alt"></i></button>
+                      </div>
+                      <input type="file" id="logoInputPro" accept="image/*" style="display:none;">
+                      <button type="button" class="btn-gradiante" onclick="document.getElementById('logoInputPro').click();">Cambiar logo</button>
+                    </div>
+
+                  <!-- ✅ BLOQUE JUNTO AL LOGO -->
+                          <div class="bloque-superior-form">
+
+                            <div class="campo">
+                             <label for="nombrePro">Nombre del profesional *</label>
+                              <input type="text" id="nombrePro" name="nombrePro" required>
+                            </div>
+                            <div class="campo">
+                              <label for="actividadPro">Tipo de actividad *</label>
+                              <select id="actividadPro" name="actividadPro" required>
+                              <option value="">Selecciona...</option>
+                              <option>Entrenador personal</option>
+                              <option>Fisioterapeuta</option>
+                              <option>Nutricionista</option>
+                              <option>Monitor de pilates</option>
+                              <option>Monitor de yoga</option>
+                              <option>Preparador físico</option>
+                            </select>
+                              </div>
+                          </div>
+                        </div>
+
+                         <form id="perfilProfesional" style="display: none;">
+                            <div class="bloque-inferior-form">
+
+                              <label for="ciudadPro">Ciudad *</label>
+                              <input type="text" id="ciudadPro" name="ciudadPro" required>
+
+                              <label for="direccionPro">Dirección *</label>
+                              <input type="text" id="direccionPro" name="direccionPro" required>
+
+                              <div style="display: flex; gap: 20px; flex-wrap: wrap;">
+                                <div style="flex: 1; min-width: 220px;">
+                                  <label for="telefonoPro">Teléfono *</label>
+                                  <input type="tel" id="telefonoPro" name="telefonoPro" required readonly>
+                                </div>
+                                <div style="flex: 1; min-width: 220px;">
+                                  <label for="telefonoVisiblePro">Teléfono visible</label>
+                                  <input type="text" id="telefonoVisiblePro" name="telefonoVisiblePro" placeholder="Teléfono que verán los usuarios">
+                                </div>
+                              </div>
+
+                              <div style="display: flex; gap: 20px; flex-wrap: wrap; margin-top: 12px;">
+                                <div style="flex: 1; min-width: 220px;">
+                                  <label for="emailPro">Email *</label>
+                                  <input type="email" id="emailPro" name="emailPro" required disabled readonly>
+                                </div>
+                                <div style="flex: 1; min-width: 220px;">
+                                  <label for="emailVisiblePro">Email visible</label>
+                                  <input type="text" id="emailVisiblePro" name="emailVisiblePro" placeholder="Email que verán los usuarios">
+                                </div>
+                              </div>
+
+                              <label for="descripcionPro">Descripción breve</label>
+                              <textarea id="descripcionPro" name="descripcionPro" rows="3" maxlength="250"
+                                placeholder="Describe brevemente tus servicios, actividades o lo que te diferencia."></textarea>
+
+                              <label for="webPro"><i class="fas fa-globe"></i> Sitio web</label>
+                              <input type="url" id="webPro" name="webPro" placeholder="https://tusitio.com">
+
+                              <label for="instagramPro"><i class="fab fa-instagram"></i> Instagram</label>
+                              <input type="url" id="instagramPro" name="instagramPro" placeholder="https://instagram.com/tuusuario">
+
+                              <label for="facebookPro"><i class="fab fa-facebook"></i> Facebook</label>
+                              <input type="url" id="facebookPro" name="facebookPro" placeholder="https://facebook.com/tuusuario">
+
+                              <label for="twitterPro"><i class="fab fa-twitter"></i> Twitter / X</label>
+                              <input type="url" id="twitterPro" name="twitterPro" placeholder="https://x.com/tuusuario">
+
+                              <label for="tiktokPro"><i class="fab fa-tiktok"></i> TikTok</label>
+                              <input type="url" id="tiktokPro" name="tiktokPro" placeholder="https://tiktok.com/@tuusuario">
+
+                              <label for="youtubePro"><i class="fab fa-youtube"></i> YouTube</label>
+                              <input type="url" id="youtubePro" name="youtubePro" placeholder="https://youtube.com/tuusuario">
+
+                              <div class="exito" id="mensajeExitoPro">¡Perfil actualizado!</div>
+
+                              <div class="acciones">
+                                <button class="btn-gradiante" type="submit">Guardar cambios</button>
+                                <button class="eliminar-btn" type="button" onclick="eliminarCuenta()">Eliminar cuenta</button>
+                              </div>
+                            </div>
+                          </form>
+
+
+
+                    </div>
+
+               
+              <div class="mensaje-error" id="mensajeErrorPro"></div>
+
+
+            </div>
+          </div>
+        </section>
+
+
+          <section id="seccion-actividades" class="seccion-panel">
+            <div class="container">
+              <div class="panel-box">
+
+
+                <div style="margin-bottom: 24px;">
+                  <h3 style="color:#00E0FF;">Actividades disponibles</h3>
+                  <div class="grid-actividades" id="tablaActividades"></div>
+                </div>
+
+                <div style="margin-bottom: 24px;">
+                  <h3 style="color:#00E0FF;">Horario de apertura por día</h3>
+
+                  <!-- 🔽 Botones rápidos de horario -->
+                  <div class="item-horario item-horario-botones">
+                    <div style="display: flex; flex-direction: column; gap: 8px; width: 100%;">
+                      <button type="button" class="btn-gradiante" style="width: 100%;" onclick="aplicarHorario('manana')">Solo mañanas</button>
+                      <button type="button" class="btn-gradiante" style="width: 100%;" onclick="aplicarHorario('tarde')">Solo tardes</button>
+                      <button type="button" class="btn-gradiante" style="width: 100%;" onclick="aplicarHorario('completo')">Día completo</button>
+                      <button type="button" class="btn-gradiante" style="width: 100%;" onclick="aplicarHorario('24h')">24 horas</button>
+                    </div>
+                  </div>
+
+                  <!-- 🔽 Campos de horario -->
+                  <div id="horarioPorDia" class="grid-horario"></div>
+
+                </div>
+
+                <div style="text-align:center; display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; flex-direction: column; align-items: center;">
+                  <div class="exito" id="mensajeExitoActividades">¡Perfil actualizado!</div>
+                  <div style="display: flex; gap: 12px; flex-wrap: wrap;">
+                    <button class="btn-gradiante" onclick="guardarActividades()">Guardar cambios</button>
+                    <button class="eliminar-btn" onclick="borrarDatosActividades()">Borrar datos</button>
+                  </div>
+                </div>
+
+
+              </div>
+            </div>
+          </section>
+
+<section id="seccion-instalaciones" class="seccion-panel">
+  <div class="container">
+    <div class="panel-box">
+
+      <h3 style="color:#00E0FF;">Instalaciones</h3>
+      <p style="color:#ccc;">Selecciona las instalaciones que ofrece tu centro:</p>
+
+      <div id="listaInstalaciones" class="grid-actividades"></div>
+
+      <div style="text-align:center; display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; flex-direction: column; align-items: center; margin-top: 20px;">
+        <div class="exito" id="mensajeExitoInstalaciones" style="display:none;">¡Instalaciones guardadas correctamente!</div>
+        <button class="btn-gradiante" onclick="guardarInstalaciones()">Guardar instalaciones</button>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+
+          <section id="seccion-ofertas" class="seccion-panel">
+            <div class="container">
+              <div class="panel-box">
+
+                <div style="margin-bottom: 24px;">
+                  <h3 style="color:#00E0FF;">Ofertas y precios</h3>
+                  <div id="contenedorOfertas"></div>
+                </div>
+
+                  <div style="text-align:center; display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; flex-direction: column; align-items: center;">
+                    <div class="exito" id="mensajeExitoOfertas" style="display:none;">¡Ofertas guardadas correctamente!</div>
+                    <div class="mensaje-error" id="mensajeErrorOfertas" style="display:none;">Error al guardar las ofertas.</div>
+                    <div style="display: flex; gap: 12px; flex-wrap: wrap;">
+                      <button class="btn-gradiante" onclick="agregarOferta()">Añadir nueva oferta</button>
+                      <button class="btn-gradiante" onclick="guardarOfertas()">Guardar ofertas</button>
+                    </div>
+                  </div>
+
+              
+              </div>
+            </div>
+          </section>
+
+
+
+
+
+          <section id="seccion-galeria" class="seccion-panel">
+            <div class="container">
+              <div class="panel-box">
+
+             
+
+                <div id="galeriaLoader" style="display:none; text-align:center; margin:16px 0;">
+                  <i class="fa fa-spinner fa-spin" style="font-size: 24px; color:#00E0FF;"></i>
+                  <p style="color:#ccc;">Subiendo imagen...</p>
+                </div>
+                <div class="galeria" id="galeriaFotos"></div>
+
+                <input type="file" id="galeriaInput" accept="image/*" multiple style="display:none;">
+             
+
+
+              </div>
+            </div>
+          </section>
+
+
+
+          <section id="seccion-publica" class="seccion-panel">
+            <div class="container">
+              <iframe id="iframeFichaPublica" style="width:100%; height:1000px; border:none; border-radius:12px; background:#0b0f1c;"></iframe>
+            </div>
+
+          </section>
+
+            </div>
+          </div>
+
+</div>
+
+  <!-- VERSIÓN MÓVIL -->
+<div id="panelMovil" class="solo-movil" style="display:none;">
+  <!-- Aquí irá la versión adaptada para móviles (puede ser más simple o diferente visualmente) -->
+</div>
+
+
+
+</main>
+
+  <!-- Firebase App (core) -->
+  <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-app-compat.js"></script>
+  <!-- Firebase Auth -->
+  <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-auth-compat.js"></script>
+  <!-- Firebase Firestore -->
+  <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-firestore-compat.js"></script>
+  <!-- Firebase Storage -->
+  <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-storage-compat.js"></script>
+  <script>
+   const firebaseConfig = {
+  apiKey: "AIzaSyDuwFvZTNedb4qtcAealdHw7PILMepeWSg",
+  authDomain: "hacerdeporte-eb4f7.firebaseapp.com",
+  projectId: "hacerdeporte-eb4f7",
+  storageBucket: "hacerdeporte-eb4f7.firebasestorage.app",
+  messagingSenderId: "201794238755",
+  appId: "1:201794238755:web:2bbca4fba44cb8bd15b496"
+};
+
+    firebase.initializeApp(firebaseConfig);
+    const auth = firebase.auth();
+    const db = firebase.firestore();
+    const storage = firebase.storage();
+
+
+  </script>
+
+
+  <script>
+let userId = null;
+let negocioDoc = null;
+let logoUrl = "";
+let galeriaUrls = [];
+let esNegocio = false;
+let esProfesional = false;
+let ofertas = [];
+
+// Ocultar enlaces si ya hay sesión iniciada
+auth.onAuthStateChanged(user => {
+  if (user) {
+    const enlaceRegistro = document.getElementById('enlaceRegistro');
+    const enlaceLogin = document.getElementById('enlaceLogin');
+    if (enlaceRegistro) enlaceRegistro.style.display = 'none';
+    if (enlaceLogin) enlaceLogin.style.display = 'none';
+  }
+});
+
+// Cargar datos de usuario y mostrar formulario correspondiente
+auth.onAuthStateChanged(async user => {
+  const usuarioArea = document.getElementById('usuarioArea');
+  if (!user) {
+    window.location.href = "login.html";
+    if (usuarioArea) usuarioArea.innerHTML = '';
+    return;
+  }
+
+  userId = user.uid;
+  esNegocio = false;
+  esProfesional = false;
+  console.log("👤 Usuario detectado:", user.uid);
+
+  let data = null;
+
+  try {
+    const docNegocio = await db.collection('negocios').doc(userId).get();
+    const docPro = await db.collection('profesionales').doc(userId).get();
+
+    // Mostrar panel según el tipo de usuario
+    if (docPro.exists) {
+      console.log("📄 Documento profesional encontrado:", docPro.data());
+
+      esProfesional = true;
+      data = docPro.data();
+      document.getElementById('botonInstalaciones').style.display = 'none';
+      document.getElementById('contenedorProfesional').style.display = 'block';
+      document.getElementById('contenedorNegocio').style.display = 'none';
+      cargarDatosPerfilProfesional(data, user.email);
+    } else if (docNegocio.exists) {
+      console.log("📄 Documento negocio encontrado:", docNegocio.data());
+
+      esNegocio = true;
+      negocioDoc = docNegocio.data();
+      data = negocioDoc;
+      document.getElementById('contenedorNegocio').style.display = 'block';
+      document.getElementById('contenedorProfesional').style.display = 'none';
+      cargarDatosPerfil(negocioDoc);
+    } else {
+      mostrarError("No se encontró el perfil.");
+    }
+
+    if (data?.logoUrl) {
+  logoUrl = data.logoUrl;
+
+  if (esNegocio && document.getElementById('logoPreview')) {
+    document.getElementById('logoPreview').src = logoUrl;
+    const btn = document.getElementById('eliminarLogoBtn');
+    if (btn) btn.style.display = 'block';
+  }
+
+  if (esProfesional && document.getElementById('logoPreviewPro')) {
+    document.getElementById('logoPreviewPro').src = logoUrl;
+    const btn = document.getElementById('eliminarLogoBtnPro');
+    if (btn) btn.style.display = 'block';
+  }
+}
+
+    galeriaUrls = data.galeriaUrls || [];
+    console.log("📸 galeriaUrls cargadas desde Firestore:", galeriaUrls);
+
+    renderGaleria();
+
+  } catch (e) {
+    console.error("Error cargando perfil:", e);
+    mostrarError("Error cargando perfil.");
+  }
+
+  // Mostrar avatar en cabecera
+  if (usuarioArea && data) {
+    const iniciales = (data.nombre || "").split(" ").map(p => p[0]).join('').substring(0, 2).toUpperCase();
+    const avatar = data.logoUrl
+      ? `<img src="${data.logoUrl}" alt="Logo">`
+      : `<span>${iniciales}</span>`;
+
+    usuarioArea.innerHTML = `
+      <div class="usuario-menu" id="usuarioMenu">
+        <div class="usuario-avatar">${avatar}</div>
+        <div class="usuario-toggle" id="usuarioToggle">&#9660;</div>
+        <div class="usuario-dropdown">
+          <a href="panel-negocio.html">Ir a panel</a>
+          <button onclick="cerrarSesion()">Cerrar sesión</button>
+        </div>
+      </div>
+    `;
+
+    const menu = document.getElementById('usuarioMenu');
+    const toggle = document.getElementById('usuarioToggle');
+    toggle.onclick = () => menu.classList.toggle('open');
+    document.addEventListener('click', (e) => {
+      if (!menu.contains(e.target)) menu.classList.remove('open');
+    });
+  }
+});
+
+
+    function cargarDatosPerfil(data) {
+      console.log("📥 Ejecutando cargarDatosPerfil()", data);
+
+      document.getElementById('nombre').value = data.nombre || "";
+      document.getElementById('tipo').value = data.tipo || "";
+      document.getElementById('ciudad').value = data.ciudad || "";
+      document.getElementById('direccion').value = data.direccion || "";
+      document.getElementById('telefono').value = data.telefono || "";
+      document.getElementById('descripcion').value = data.descripcion || "";
+      document.getElementById('web').value = data.web || "";
+      logoUrl = data.logoUrl || ""; // <--- ¡IMPORTANTE!
+      if (logoUrl) {
+        document.getElementById('logoPreview').src = logoUrl;
+        document.getElementById('eliminarLogoBtn').style.display = 'block'; // 👈 Añade esta línea
+      }
+
+      cargarDatosActividades(data);
+      cargarOfertas(data, false); // es negocio
+
+
+    }
+
+  // Logo
+const inputNegocio = document.getElementById('logoInput');
+const inputPro = document.getElementById('logoInputPro');
+
+[inputNegocio, inputPro].forEach(input => {
+  if (!input) return;
+
+  input.addEventListener('change', async function (e) {
+    const file = e.target.files[0];
+    if (!file) return;
+
+    if (!file.type.startsWith('image/')) {
+      mostrarError("El archivo debe ser una imagen.");
+      return;
+    }
+
+    const previewId = esProfesional ? 'logoPreviewNegocio' : 'logoPreviewPro';
+    const eliminarBtnId = esProfesional ? 'eliminarLogoBtnNegocio' : 'eliminarLogoBtnPro';
+
+    // Mostrar previsualización
+    const reader = new FileReader();
+    reader.onload = function (ev) {
+      document.getElementById(previewId).src = ev.target.result;
+    };
+    reader.readAsDataURL(file);
+
+    // Mostrar loader
+    document.getElementById('logoLoader').style.display = 'block';
+
+    try {
+      const carpeta = esProfesional ? 'profesionales' : 'negocios';
+      const ref = storage.ref().child(`${carpeta}/${userId}/logo.jpg`);
+      await ref.put(file);
+      logoUrl = await ref.getDownloadURL();
+
+      // Actualizar preview final
+      document.getElementById(previewId).src = logoUrl;
+
+      // Mostrar botón de eliminar
+      document.getElementById(eliminarBtnId).style.display = 'block';
+
+      mostrarExito("Logo subido. Recuerda pulsar 'Guardar cambios' para aplicar.");
+    } catch (e) {
+      console.error("Error subiendo el logo:", e);
+      mostrarError("Error subiendo el logo.");
+    } finally {
+      document.getElementById('logoLoader').style.display = 'none';
+    }
+  });
+});
+
+
+
+    function eliminarLogo() {
+      document.getElementById('logoPreview').src = 'https://placehold.co/90x90?text=Logo';
+      logoUrl = "";
+      document.getElementById('eliminarLogoBtn').style.display = 'none';
+      mostrarExito("Logo eliminado. Pulsa 'Guardar cambios' para aplicar.");
+    }
+
+function cargarDatosPerfilProfesional(data, emailUsuario) {
+  console.log("📥 Ejecutando cargarDatosPerfilProfesional()", data);
+
+  document.getElementById('perfilNegocio').style.display = 'none';
+  document.getElementById('perfilProfesional').style.display = 'block';
+
+  document.getElementById('nombrePro').value = data.nombre || "";
+  document.getElementById('actividadPro').value = data.tipo || "";
+  document.getElementById('ciudadPro').value = data.ciudad || "";
+  document.getElementById('direccionPro').value = data.direccion || "";
+  document.getElementById('telefonoPro').value = data.telefono || "";
+  document.getElementById('emailPro').value = emailUsuario || "";
+  document.getElementById('descripcionPro').value = data.descripcion || "";
+  document.getElementById('webPro').value = data.web || "";
+
+  document.getElementById('instagramPro').value = data.instagram || "";
+  document.getElementById('facebookPro').value = data.facebook || "";
+  document.getElementById('twitterPro').value = data.twitter || "";
+  document.getElementById('tiktokPro').value = data.tiktok || "";
+  document.getElementById('youtubePro').value = data.youtube || "";
+
+  document.getElementById('telefonoVisiblePro').value = data.telefonoVisible || "";
+  document.getElementById('emailVisiblePro').value = data.emailVisible || "";
+
+  logoUrl = data.logoUrl || "";
+  galeriaUrls = data.galeriaUrls || [];
+  console.log("📸 galeriaUrls negocio:", galeriaUrls); // ← LOG
+
+  if (logoUrl) {
+    document.getElementById('logoPreviewPro').src = logoUrl;
+    document.getElementById('eliminarLogoBtnPro').style.display = 'block';
+  }
+
+  renderGaleria();
+
+  const tipoNormalizado = normalizar(data.tipo || '');
+  const ofertasActuales = data.ofertas || [];
+
+  if (ofertasActuales.length > 0) {
+    renderOfertas(ofertasActuales);
+  } else {
+    const sugeridas = ofertasPorTipoProfesional[tipoNormalizado] || [];
+    renderOfertas(sugeridas);
+  }
+
+  cargarDatosActividades(data, true); // true = profesional
+
+  document.getElementById('actividadPro').addEventListener('change', () => {
+    const tipo = normalizar(document.getElementById('actividadPro').value);
+    const sugeridas = ofertasPorTipoProfesional[tipo] || [];
+    if (document.querySelectorAll('.oferta-item').length === 0) {
+      renderOfertas(sugeridas);
+    }
+  });
+}
+
+
+
+document.getElementById('galeriaInput').addEventListener('change', async function(e) {
+  const files = Array.from(e.target.files);
+  if (galeriaUrls.length + files.length > 8) {
+    mostrarError("Máximo 6 fotos en la galería.");
+    return;
+  }
+
+  const contenedorGaleria = document.getElementById('galeriaFotos');
+
+  for (let file of files) {
+    if (!file.type.startsWith('image/')) continue;
+
+    const celdaIndex = galeriaUrls.length;
+    if (celdaIndex >= 8) {
+      mostrarError("Solo puedes subir hasta 6 imágenes.");
+      break;
+    }
+
+    const celda = contenedorGaleria.children[celdaIndex];
+
+    // Mostrar loader en la celda
+    celda.innerHTML = `
+      <div style="text-align:center; padding: 16px;">
+        <i class="fa fa-spinner fa-spin" style="font-size: 24px; color:#00E0FF;"></i>
+        <p style="color:#ccc;">Subiendo...</p>
+      </div>
+    `;
+
+    try {
+      const ref = storage.ref().child(`negocios/${userId}/galeria/${Date.now()}_${file.name}`);
+      await ref.put(file);
+      const url = await ref.getDownloadURL();
+      galeriaUrls.push(url);
+
+      celda.innerHTML = `<img src="${url}" style="width: 100%; height: 100%; object-fit: cover; border-radius: 8px;">`;
+    } catch (e) {
+      celda.innerHTML = `<div style="color:red;">Error al subir</div>`;
+      mostrarError("Error subiendo una foto.");
+    }
+  }
+
+  // ✅ Solo una vez, al final
+  await guardarGaleria();
+  mostrarExito("Todas las imágenes se han subido y guardado.");
+});
+
+
+function renderGaleria() {
+  const cont = document.getElementById('galeriaFotos');
+  cont.innerHTML = '';
+
+  galeriaUrls.forEach((url, index) => {
+    const div = document.createElement('div');
+    div.className = 'celda-galeria';
+    div.style.position = 'relative';
+
+    div.innerHTML = `
+      <div style="position: relative; width: 100%; height: 100%;">
+        <img src="${url}" style="width: 100%; height: 100%; object-fit: cover; border-radius: 8px;">
+        
+        <div class="mensaje-imagen-guardada" style="
+          position: absolute;
+          top: 50%;
+          left: 50%;
+          transform: translate(-50%, -50%);
+          background-color: rgba(0, 224, 255, 0.85);
+          color: #000;
+          padding: 6px 12px;
+          border-radius: 8px;
+          font-weight: bold;
+          opacity: 0;
+          transition: opacity 0.4s;
+          pointer-events: none;
+          z-index: 1;
+        ">Imagen guardada</div>
+
+        <button onclick="eliminarImagenGaleria(${index})" style="
+          position: absolute;
+          bottom: 4px;
+          left: 50%;
+          transform: translateX(-50%);
+          background: #D9534F;
+          color: white;
+          border: none;
+          border-radius: 12px;
+          padding: 2px 10px;
+          font-size: 12px;
+          cursor: pointer;
+          z-index: 2;
+        ">
+          <i class="fas fa-trash-alt"></i> Eliminar
+        </button>
+      </div>
+    `;
+
+    const mensaje = div.querySelector('.mensaje-imagen-guardada');
+    setTimeout(() => mensaje.style.opacity = 1, 100);
+    setTimeout(() => mensaje.style.opacity = 0, 3000);
+
+    cont.appendChild(div);
+  });
+
+  // Rellenar hasta 8 celdas en total
+  const total = galeriaUrls.length;
+  const faltan = 8 - total;
+
+  for (let i = 0; i < faltan; i++) {
+    const div = document.createElement('div');
+    div.className = 'celda-galeria';
+
+    // Solo en la primera celda vacía mostramos el mensaje
+    const contenido = i === 0 && total === 0
+      ? `<p style="color:#ccc; font-size:14px;">Aún no has subido ninguna imagen</p>
+         <button class="subir-btn" onclick="seleccionarImagen(${total + i})">Subir</button>`
+      : `<p>Imagen no subida</p>
+         <button class="subir-btn" onclick="seleccionarImagen(${total + i})">Subir</button>`;
+
+    div.innerHTML = `<div>${contenido}</div>`;
+    cont.appendChild(div);
+  }
+}
+
+
+async function eliminarImagenGaleria(index) {
+  const url = galeriaUrls[index];
+  if (!url) return;
+
+  try {
+    // 🔥 1. Eliminar de Storage
+    const ref = storage.refFromURL(url);
+    await ref.delete();
+
+    // 🧹 2. Eliminar del array
+    galeriaUrls.splice(index, 1);
+    renderGaleria();
+
+    // 📝 3. Actualizar Firestore
+    const coleccion = esProfesional ? 'profesionales' : 'negocios';
+    await db.collection(coleccion).doc(userId).update({
+      galeriaUrls: galeriaUrls
+    });
+
+    mostrarExito("Imagen eliminada correctamente.");
+  } catch (e) {
+    console.error("Error eliminando imagen:", e);
+    mostrarError("No se pudo eliminar la imagen.");
+  }
+}
+
+
+
+    window.eliminarFoto = function(idx) {
+      galeriaUrls.splice(idx, 1);
+      renderGaleria();
+      mostrarExito("Foto eliminada (guarda cambios para aplicar).");
+    };
+
+    // Guardar cambios
+    document.getElementById('perfilNegocio').addEventListener('submit', async function(e) {
+      e.preventDefault();
+      const nombre = document.getElementById('nombre').value.trim();
+      const tipo = document.getElementById('tipo').value;
+      const ciudad = document.getElementById('ciudad').value.trim();
+      const direccion = document.getElementById('direccion').value.trim();
+      const telefono = document.getElementById('telefono').value.trim();
+      const descripcion = document.getElementById('descripcion').value.trim();
+      const web = document.getElementById('web').value.trim();
+      const telefonoVisible = document.getElementById('telefonoVisible').value.trim();
+      const emailVisible = document.getElementById('emailVisible').value.trim();
+      const instagram = document.getElementById('instagram').value.trim();
+      const facebook = document.getElementById('facebook').value.trim();
+      const twitter = document.getElementById('twitter').value.trim();
+      const tiktok = document.getElementById('tiktok').value.trim();
+      const youtube = document.getElementById('youtube').value.trim();
+      if (!nombre || !tipo || !ciudad || !direccion || !telefono) {
+        mostrarError("Completa todos los campos obligatorios.");
+        return;
+      }
+      try {
+        await db.collection('negocios').doc(userId).update({
+          nombre, tipo, ciudad, direccion, telefono, descripcion, web,
+          telefonoVisible, emailVisible,
+          instagram, facebook, twitter, tiktok, youtube,
+          logoUrl, galeriaUrls
+        });
+        mostrarExito("¡Perfil actualizado!");
+      } catch (e) {
+        mostrarError("Error guardando los cambios.");
+      }
+    });
+
+    document.getElementById('perfilProfesional').addEventListener('submit', async function(e) {
+      e.preventDefault();
+      console.log("submit profesional");
+      const nombre = document.getElementById('nombrePro').value.trim();
+      const tipo = document.getElementById('actividadPro').value.trim();
+      const ciudad = document.getElementById('ciudadPro').value.trim();
+      const direccion = document.getElementById('direccionPro').value.trim();
+      const telefono = document.getElementById('telefonoPro').value.trim();
+      const descripcion = document.getElementById('descripcionPro').value.trim();
+      const web = document.getElementById('webPro').value.trim();
+      const telefonoVisible = document.getElementById('telefonoVisiblePro').value.trim();
+      const emailVisible = document.getElementById('emailVisiblePro').value.trim();
+      const instagram = document.getElementById('instagramPro').value.trim();
+      const facebook = document.getElementById('facebookPro').value.trim();
+      const twitter = document.getElementById('twitterPro').value.trim();
+      const tiktok = document.getElementById('tiktokPro').value.trim();
+      const youtube = document.getElementById('youtubePro').value.trim();
+      if (!nombre || !tipo || !ciudad || !direccion || !telefono) {
+        document.getElementById('mensajeErrorPro').textContent = "Completa todos los campos obligatorios.";
+        return;
+      }
+
+      try {
+        await db.collection('profesionales').doc(userId).set({
+          nombre, tipo, ciudad, direccion, telefono, descripcion, web,
+          telefonoVisible, emailVisible,
+          instagram, facebook, twitter, tiktok, youtube,
+          logoUrl, galeriaUrls
+        }, { merge: true });
+
+
+        mostrarExitoPro("¡Perfil actualizado!");
+
+
+      } catch (e) {
+        mostrarError("Completa todos los campos obligatorios.");
+
+      }
+    });
+
+    // Cerrar sesión
+ function cerrarSesion() {
+  const modal = document.getElementById("modalCerrarSesion");
+  modal.style.display = "flex";
+
+  document.getElementById("btnConfirmarCerrar").onclick = () => {
+    auth.signOut().then(() => {
+      window.location.href = "login.html";
+    }).catch((error) => {
+      console.error("Error al cerrar sesión:", error);
+      alert("Hubo un problema al cerrar sesión.");
+    });
+  };
+
+  document.getElementById("btnCancelarCerrar").onclick = () => {
+    modal.style.display = "none";
+  };
+}
+
+
+
+function eliminarCuenta() {
+  const modal = document.getElementById("modalEliminarCuenta");
+  modal.style.display = "flex";
+
+  // Confirmar eliminación
+  document.getElementById("btnConfirmarEliminar").onclick = async () => {
+    modal.style.display = "none";
+
+    try {
+      // Intentamos eliminar como negocio
+      const docNegocio = await db.collection('negocios').doc(userId).get();
+      if (docNegocio.exists) {
+        const datosNegocio = docNegocio.data();
+
+        await db.collection('usuariosEliminados').add({
+          uid: userId,
+          tipo: "negocio",
+          datos: datosNegocio,
+          fechaEliminacion: firebase.firestore.FieldValue.serverTimestamp()
+        });
+
+        await db.collection('negocios').doc(userId).delete();
+        await auth.currentUser.delete();
+
+        alert("Cuenta de negocio eliminada con éxito.");
+        window.location.href = "index.html";
+        return;
+      }
+
+      // Si no es negocio, intentamos como profesional
+      const docPro = await db.collection('profesionales').doc(userId).get();
+      if (docPro.exists) {
+        const datosPro = docPro.data();
+
+        await db.collection('usuariosEliminados').add({
+          uid: userId,
+          tipo: "profesional",
+          datos: datosPro,
+          fechaEliminacion: firebase.firestore.FieldValue.serverTimestamp()
+        });
+
+        await db.collection('profesionales').doc(userId).delete();
+        await auth.currentUser.delete();
+
+        alert("Cuenta profesional eliminada con éxito.");
+        window.location.href = "index.html";
+        return;
+      }
+
+      alert("No se encontró ningún perfil asociado para eliminar.");
+
+    } catch (e) {
+      console.error("Error eliminando cuenta:", e);
+      alert("Error eliminando la cuenta. Vuelve a iniciar sesión y prueba de nuevo.");
+    }
+  };
+
+  // Cancelar eliminación
+  document.getElementById("btnCancelarEliminar").onclick = () => {
+    modal.style.display = "none";
+  };
+}
+
+
+    function mostrarError(msg) {
+      const el = document.getElementById('mensajeError');
+      el.textContent = msg;
+      el.style.display = 'block';
+      setTimeout(() => { el.style.display = 'none'; }, 4000);
+    }
+    function mostrarExito(msg) {
+      const el = document.getElementById('mensajeExito');
+      el.textContent = msg;
+      el.style.display = 'block';
+      setTimeout(() => { el.style.display = 'none'; }, 3000);
+    }
+
+    async function mostrarSeccion(id, boton) {
+          document.querySelectorAll('.seccion-panel').forEach(s => s.classList.remove('activa'));
+          document.getElementById(`seccion-${id}`).classList.add('activa');
+          document.querySelectorAll('.menu-btn').forEach(b => b.classList.remove('active'));
+          boton.classList.add('active');
+
+          if (id === 'instalaciones' && esNegocio) {
+            const data = negocioDoc || {};
+            const instalacionesGuardadas = data.instalaciones || [];
+            renderInstalaciones(instalacionesGuardadas);
+          }
+
+
+          if (id === 'publica') {
+            const iframe = document.getElementById('iframeFichaPublica');
+            if (esNegocio) {
+              iframe.src = `detalle-negocio.html?id=${userId}&embed=true`;
+            } else if (esProfesional) {
+              iframe.src = `detalle-negocio.html?id=${userId}&tipo=profesional&embed=true`;
+            } else {
+              document.getElementById('iframeFichaPublica').outerHTML = '<p style="color:#f88;">No se pudo cargar la ficha.</p>';
+            }
+          }
+
+
+
+          if (id === 'actividades' && userId) {
+            try {
+              if (esNegocio) {
+                const doc = await db.collection('negocios').doc(userId).get();
+                if (doc.exists) {
+                  negocioDoc = doc.data();
+                  cargarDatosActividades(negocioDoc);
+                }
+              } else if (esProfesional) {
+                const doc = await db.collection('profesionales').doc(userId).get();
+                if (doc.exists) {
+                  const dataPro = doc.data();
+                  cargarDatosActividades(dataPro, true);
+                }
+              }
+            } catch (e) {
+              console.error("Error al cargar actividades:", e);
+              mostrarError("Error al cargar actividades.");
+            }
+          }
+
+          // 🔽 NUEVO BLOQUE: cargar ofertas al entrar en sección "ofertas"
+          if (id === 'ofertas' && userId) {
+            try {
+              if (esNegocio) {
+                const doc = await db.collection('negocios').doc(userId).get();
+                if (doc.exists) {
+                  const dataNeg = doc.data();
+                  cargarOfertas(dataNeg, false); // negocio
+                }
+              } else if (esProfesional) {
+                const doc = await db.collection('profesionales').doc(userId).get();
+                if (doc.exists) {
+                  const dataPro = doc.data();
+                  cargarOfertas(dataPro, true); // profesional
+                }
+              }
+            } catch (e) {
+              console.error("Error al cargar ofertas:", e);
+              mostrarError("Error al cargar las ofertas.");
+            }
+          }
+        }
+
+
+  const iconosInstalaciones = {
+    "Vestuario": "fa-shirt",
+    "Duchas": "fa-shower",
+    "Taquillas": "fa-lock",
+    "Zona cardio": "fa-heartbeat",
+    "Zona musculación": "fa-dumbbell",
+    "Sala de actividades dirigidas": "fa-users",
+    "Sala de spinning": "fa-bicycle",
+    "Piscina": "fa-water",
+    "Sauna": "fa-hot-tub-person",
+    "Zona de estiramientos": "fa-child-reaching",
+    "Zona funcional": "fa-running",
+    "Tienda": "fa-store",
+    "Cafetería": "fa-mug-hot",
+    "Parking": "fa-square-parking"
+  };
+
+
+        const iconosActividades = {
+  "Musculación": "fa-dumbbell",
+  "Cardio": "fa-heartbeat",
+  "Spinning": "fa-bicycle",
+  "CrossFit": "fa-bolt",
+  "Pilates": "fa-person-praying",
+  "Yoga": "fa-spa",
+  "Zumba": "fa-music",
+  "Boxeo": "fa-fist-raised",
+  "Entrenamiento funcional": "fa-running",
+  "TRX": "fa-bars-staggered",
+  "HIIT": "fa-stopwatch",
+  "Step": "fa-shoe-prints",
+  "BodyPump": "fa-bolt-lightning",
+  "Ciclo indoor": "fa-biking",
+  "Stretching": "fa-child-reaching",
+  "Artes marciales": "fa-user-ninja",
+  "Aeróbic": "fa-dance", // icono alternativo: fa-person-running
+  "Escalada indoor": "fa-mountain",
+  "Calistenia": "fa-person-walking",
+  "Entrenamiento personal": "fa-user"
+};
+
+Object.assign(iconosActividades, {
+  "Fisioterapia": "fa-user-nurse",
+  "Rehabilitación": "fa-person-walking",
+  "Podología": "fa-shoe-prints",
+  "Osteopatía": "fa-bone",
+  "Nutrición": "fa-apple-alt",
+  "Psicología deportiva": "fa-brain",
+  "Acupuntura": "fa-needle", // FA6 (alternativa: fa-syringe)
+  "Pilates terapéutico": "fa-person-praying",
+  "Terapia ocupacional": "fa-people-arrows",
+  "Masajes": "fa-hand-holding-heart",
+  "Readaptación deportiva": "fa-running",
+  "Electroterapia": "fa-bolt",
+  "Reeducación postural": "fa-child-reaching",
+  "Estudio biomecánico": "fa-shapes", // abstracto
+  "Terapia manual": "fa-hands",
+  "Kinesiología": "fa-person-running",
+  "Neurorehabilitación": "fa-brain",
+  "Terapia con ondas de choque": "fa-wave-square",
+  "Punción seca": "fa-syringe",
+  "Tratamientos articulares": "fa-hand-paper"
+});
+
+Object.assign(iconosActividades, {
+  "Ropa deportiva": "fa-tshirt",
+  "Calzado deportivo": "fa-shoe-prints",
+  "Accesorios fitness": "fa-dumbbell",
+  "Suplementos": "fa-prescription-bottle-alt",
+  "Equipamiento para gimnasios": "fa-cogs",
+  "Bicicletas y accesorios": "fa-bicycle",
+  "Material de yoga/pilates": "fa-spa",
+  "Nutrición deportiva": "fa-apple-alt",
+  "Balones y pelotas": "fa-futbol",
+  "Protecciones deportivas": "fa-shield-alt",
+  "Guantes y vendajes": "fa-hand-rock",
+  "Gorras y mochilas": "fa-hat-cowboy",
+  "Tecnología deportiva": "fa-microchip",
+  "Textil técnico": "fa-tshirt",
+  "Ropa de montaña": "fa-hiking",
+  "Raquetas y palas": "fa-table-tennis",
+  "Nadadores y trajes": "fa-swimmer",
+  "Skate y patines": "fa-skating",
+  "Camisetas de equipos": "fa-users", // o fa-flag-checkered
+  "Outlet deportivo": "fa-tags"
+});
+
+Object.assign(iconosActividades, {
+  "Entrenamiento funcional": "fa-running",
+  "HIIT": "fa-stopwatch",
+  "CrossFit": "fa-bolt",
+  "TRX": "fa-bars-staggered",
+  "Kettlebell": "fa-weight-hanging",
+  "Bodyweight": "fa-person", // genérico
+  "Movilidad articular": "fa-child-reaching",
+  "Prevención de lesiones": "fa-user-shield",
+  "Core training": "fa-circle-notch",
+  "Circuit training": "fa-sync-alt",
+  "Trabajo postural": "fa-user",
+  "Powerlifting": "fa-dumbbell",
+  "Strongman": "fa-hammer",
+  "Halterofilia": "fa-balance-scale", // simbólico
+  "Velocidad y agilidad": "fa-tachometer-alt",
+  "Resistencia metabólica": "fa-burn",
+  "Estabilidad y equilibrio": "fa-balance-scale-left",
+  "Entrenamiento por intervalos": "fa-clock",
+  "Técnica de levantamiento": "fa-arrow-up",
+  "Reeducación motora": "fa-brain"
+});
+
+Object.assign(iconosActividades, {
+  "CrossFit": "fa-dumbbell",
+  "WOD": "fa-stopwatch", // Workout Of the Day
+  "Halterofilia": "fa-weight-hanging",
+  "Gimnásticos": "fa-person", // genérico
+  "Endurance": "fa-running",
+  "Open Box": "fa-door-open",
+  "Mobility": "fa-child-reaching",
+  "Open Gym": "fa-door-open",
+  "Strongman": "fa-hammer",
+  "MetCon": "fa-bolt", // Metabolic Conditioning
+  "Entrenamiento funcional": "fa-running",
+  "Levantamiento olímpico": "fa-balance-scale",
+  "EMOM": "fa-clock", // Every Minute on the Minute
+  "AMRAP": "fa-infinity", // As Many Reps As Possible
+  "Partner WOD": "fa-users",
+  "Skills": "fa-lightbulb",
+  "Competición interna": "fa-trophy",
+  "Adaptive WOD": "fa-wheelchair", // o fa-handshake
+  "Benchmark WODs": "fa-flag-checkered",
+  "Hero WODs": "fa-star"
+});
+
+Object.assign(iconosActividades, {
+  "Senderismo": "fa-hiking",
+  "Ciclismo": "fa-bicycle",
+  "Trail running": "fa-person-running",
+  "Marcha nórdica": "fa-person-walking",
+  "Kayak": "fa-water", // alternativo: fa-canoe (si usas FA6 Pro)
+  "Escalada": "fa-mountain",
+  "Rafting": "fa-water",
+  "Yoga al aire libre": "fa-spa",
+  "Bootcamp": "fa-campground",
+  "Juegos cooperativos": "fa-people-arrows",
+  "Trekking": "fa-hiking",
+  "Paddle surf": "fa-water", // simbólico
+  "Orientación": "fa-compass",
+  "Campamentos deportivos": "fa-campground",
+  "Running grupal": "fa-people-running",
+  "Outdoor training": "fa-tree",
+  "Entrenamiento funcional en parques": "fa-dumbbell",
+  "Mindfulness al aire libre": "fa-leaf",
+  "Fotografía de naturaleza activa": "fa-camera-retro",
+  "Eventos deportivos en la naturaleza": "fa-flag-checkered"
+});
+
+Object.assign(iconosActividades, {
+  "Entrenamiento funcional": "fa-running",
+  "Entrenamiento de fuerza": "fa-dumbbell",
+  "HIIT": "fa-stopwatch",
+  "Cardio": "fa-heartbeat",
+  "Pérdida de peso": "fa-scale-unbalanced",
+  "Coaching deportivo": "fa-chalkboard-user",
+  "Preparación de oposiciones": "fa-graduation-cap",
+  "Tonificación": "fa-bolt",
+  "Entrenamiento para mayores": "fa-person-cane",
+  "Entrenamiento online": "fa-laptop",
+  "Movilidad articular": "fa-child-reaching",
+  "Core y estabilidad": "fa-circle-notch",
+  "Entrenamiento en suspensión": "fa-bars-staggered",
+  "Rutinas personalizadas": "fa-tasks",
+  "Control de progreso": "fa-chart-line",
+  "Entrenamiento en pareja": "fa-people-arrows",
+  "Entrenamiento con pesas libres": "fa-dumbbell",
+  "Evaluación inicial": "fa-clipboard-check",
+  "Entrenamiento con bandas elásticas": "fa-grip-lines-vertical",
+  "Asesoramiento personalizado": "fa-comments"
+});
+
+Object.assign(iconosActividades, {
+  "Fisioterapia deportiva": "fa-user-nurse",
+  "Rehabilitación": "fa-person-walking",
+  "Punción seca": "fa-syringe",
+  "Masaje terapéutico": "fa-hand-holding-heart",
+  "Terapia manual": "fa-hands",
+  "Readaptación funcional": "fa-running",
+  "Ejercicio terapéutico": "fa-dumbbell",
+  "Vendaje neuromuscular": "fa-band-aid",
+  "Electroterapia": "fa-bolt",
+  "Pilates terapéutico": "fa-person-praying",
+  "Fisioterapia respiratoria": "fa-wind",
+  "Recuperación postquirúrgica": "fa-hospital-user",
+  "Neuromodulación": "fa-brain",
+  "Terapia miofascial": "fa-hand-sparkles",
+  "Ultrasonidos": "fa-wave-square",
+  "Estiramientos asistidos": "fa-child-reaching",
+  "Escuela de espalda": "fa-chair",
+  "Drenaje linfático": "fa-water",
+  "Terapias combinadas": "fa-layer-group",
+  "Valoración funcional": "fa-clipboard-check"
+});
+
+Object.assign(iconosActividades, {
+  "Nutrición deportiva": "fa-apple-alt",
+  "Pérdida de peso": "fa-scale-unbalanced",
+  "Nutrición clínica": "fa-notes-medical",
+  "Educación alimentaria": "fa-book-open",
+  "Planes personalizados": "fa-clipboard-list",
+  "Seguimiento nutricional": "fa-chart-line",
+  "Nutrición infantil": "fa-child",
+  "Control de colesterol": "fa-heart",
+  "Dietas vegetarianas/veganas": "fa-carrot",
+  "Nutrición hormonal": "fa-vial",
+  "Control de diabetes": "fa-syringe",
+  "Reeducación digestiva": "fa-stomach", // FA6; alternativo: fa-seedling
+  "Planificación semanal": "fa-calendar-alt",
+  "Etiqueta nutricional": "fa-tags",
+  "Suplementación": "fa-prescription-bottle-alt",
+  "Intolerancias alimentarias": "fa-allergies",
+  "Asesoramiento online": "fa-comments",
+  "Nutrición antiinflamatoria": "fa-pepper-hot",
+  "Nutrición para embarazo": "fa-baby",
+  "Nutrición digestiva": "fa-seedling"
+});
+
+Object.assign(iconosActividades, {
+  "Pilates suelo": "fa-mattress-pillow",
+  "Pilates máquina": "fa-cogs",
+  "Pilates postural": "fa-user",
+  "Pilates embarazo": "fa-baby",
+  "Pilates tercera edad": "fa-person-cane",
+  "Pilates terapéutico": "fa-hand-holding-heart",
+  "Pilates en grupo": "fa-users",
+  "Pilates individual": "fa-user-circle",
+  "Pilates con accesorios": "fa-toolbox",
+  "Pilates espalda sana": "fa-chair",
+  "Pilates dinámico": "fa-running",
+  "Pilates para deportistas": "fa-dumbbell",
+  "Pilates para niños": "fa-child",
+  "Pilates al aire libre": "fa-tree",
+  "Control postural": "fa-child-reaching",
+  "Respiración y movimiento": "fa-wind",
+  "Reeducación corporal": "fa-user-edit",
+  "Pilates consciente": "fa-brain",
+  "Pilates nivel avanzado": "fa-layer-group",
+  "Pilates para embarazadas con experiencia": "fa-heart"
+});
+
+Object.assign(iconosActividades, {
+  "Hatha Yoga": "fa-person-praying",
+  "Vinyasa Yoga": "fa-spa",
+  "Yoga terapéutico": "fa-hand-holding-heart",
+  "Yoga embarazadas": "fa-baby",
+  "Yoga al aire libre": "fa-tree",
+  "Meditación": "fa-brain",
+  "Mindfulness": "fa-head-side-cough", // simbólico; alternativa: fa-leaf
+  "Yoga restaurativo": "fa-bed",
+  "Yoga infantil": "fa-child",
+  "Ashtanga Yoga": "fa-circle-notch",
+  "Yoga para mayores": "fa-person-cane",
+  "Respiración consciente (Pranayama)": "fa-wind",
+  "Yoga en pareja": "fa-people-arrows",
+  "Yoga Nidra": "fa-moon",
+  "Chakra Yoga": "fa-circle-half-stroke", // simbólico
+  "Yoga para la espalda": "fa-chair",
+  "Yoga con música": "fa-music",
+  "Yoga dinámico": "fa-running",
+  "Yoga con velas": "fa-fire",
+  "Yoga para reducir el estrés": "fa-heart"
+});
+
+Object.assign(iconosActividades, {
+  "Preparación física general": "fa-running",
+  "Fuerza y resistencia": "fa-dumbbell",
+  "Entrenamiento para deportistas": "fa-trophy",
+  "Prevención de lesiones": "fa-user-shield",
+  "Velocidad y agilidad": "fa-tachometer-alt",
+  "Rehabilitación deportiva": "fa-person-walking",
+  "Entrenamiento funcional avanzado": "fa-bolt",
+  "Evaluación de rendimiento": "fa-clipboard-check",
+  "Planificación deportiva": "fa-calendar-check",
+  "Test de condición física": "fa-clipboard-list",
+  "Coordinación y equilibrio": "fa-balance-scale-left",
+  "Entrenamiento en campo": "fa-flag",
+  "Entrenamiento indoor": "fa-house-user",
+  "Biomecánica aplicada": "fa-cogs",
+  "Control de cargas": "fa-weight-hanging",
+  "Trabajo con TRX": "fa-bars-staggered",
+  "Periodización del entrenamiento": "fa-stream",
+  "Entrenamiento con propiocepción": "fa-brain",
+  "Sesiones de recuperación": "fa-bed",
+  "Técnicas de activación muscular": "fa-burn"
+});
+
+
+
+ const actividadesPorTipo = {
+  gimnasio: [
+    "Musculación", "Cardio", "Spinning", "CrossFit", "Pilates", "Yoga", "Zumba", "Boxeo",
+    "Entrenamiento funcional", "TRX", "HIIT", "Step", "BodyPump", "Ciclo indoor", "Stretching",
+    "Artes marciales", "Aeróbic", "Escalada indoor", "Calistenia", "Entrenamiento personal"
+  ],
+  clinica: [
+    "Fisioterapia", "Rehabilitación", "Podología", "Osteopatía", "Nutrición", "Psicología deportiva",
+    "Acupuntura", "Pilates terapéutico", "Terapia ocupacional", "Masajes", "Readaptación deportiva",
+    "Electroterapia", "Reeducación postural", "Estudio biomecánico", "Terapia manual",
+    "Kinesiología", "Neurorehabilitación", "Terapia con ondas de choque", "Punción seca", "Tratamientos articulares"
+  ],
+  tienda: [
+    "Ropa deportiva", "Calzado deportivo", "Accesorios fitness", "Suplementos", "Equipamiento para gimnasios",
+    "Bicicletas y accesorios", "Material de yoga/pilates", "Nutrición deportiva", "Balones y pelotas",
+    "Protecciones deportivas", "Guantes y vendajes", "Gorras y mochilas", "Tecnología deportiva",
+    "Textil técnico", "Ropa de montaña", "Raquetas y palas", "Nadadores y trajes", "Skate y patines",
+    "Camisetas de equipos", "Outlet deportivo"
+  ],
+  "centro entrenamiento funcional": [
+    "Entrenamiento funcional", "HIIT", "CrossFit", "TRX", "Kettlebell", "Bodyweight", "Movilidad articular",
+    "Prevención de lesiones", "Core training", "Circuit training", "Trabajo postural", "Powerlifting",
+    "Strongman", "Halterofilia", "Velocidad y agilidad", "Resistencia metabólica", "Estabilidad y equilibrio",
+    "Entrenamiento por intervalos", "Técnica de levantamiento", "Reeducación motora"
+  ],
+  "box de crossfit": [
+    "CrossFit", "WOD", "Halterofilia", "Gimnásticos", "Endurance", "Open Box", "Mobility", "Open Gym",
+    "Strongman", "MetCon", "Entrenamiento funcional", "Levantamiento olímpico", "EMOM", "AMRAP",
+    "Partner WOD", "Skills", "Competición interna", "Adaptive WOD", "Benchmark WODs", "Hero WODs"
+  ],
+  "centro de actividades al aire libre": [
+    "Senderismo", "Ciclismo", "Trail running", "Marcha nórdica", "Kayak", "Escalada", "Rafting", "Yoga al aire libre",
+    "Bootcamp", "Juegos cooperativos", "Trekking", "Paddle surf", "Orientación", "Campamentos deportivos",
+    "Running grupal", "Outdoor training", "Entrenamiento funcional en parques", "Mindfulness al aire libre",
+    "Fotografía de naturaleza activa", "Eventos deportivos en la naturaleza"
+  ],
+  "estetica": [
+  "Tratamientos faciales",
+  "Limpieza de cutis",
+  "Microdermoabrasión",
+  "Peeling químico",
+  "Radiofrecuencia facial",
+  "Higiene facial profunda",
+  "Tratamientos antiacné",
+  "Rejuvenecimiento facial",
+  "Depilación láser",
+  "Fotodepilación",
+  "Cavitación",
+  "Presoterapia",
+  "Masajes relajantes",
+  "Masajes reductores",
+  "Drenaje linfático",
+  "Tratamientos corporales reafirmantes",
+  "Manicura y pedicura",
+  "Uñas acrílicas o gel",
+  "Diseño de cejas y pestañas",
+  "Maquillaje profesional"
+]
+
+};
+
+const actividadesPorTipoProfesional = {
+  "entrenador personal": [
+    "Entrenamiento funcional", "Entrenamiento de fuerza", "HIIT", "Cardio", "Pérdida de peso",
+    "Coaching deportivo", "Preparación de oposiciones", "Tonificación", "Entrenamiento para mayores", "Entrenamiento online",
+    "Movilidad articular", "Core y estabilidad", "Entrenamiento en suspensión", "Rutinas personalizadas", "Control de progreso",
+    "Entrenamiento en pareja", "Entrenamiento con pesas libres",
+    "Evaluación inicial", "Entrenamiento con bandas elásticas", "Asesoramiento personalizado"
+  ],
+  "fisioterapeuta": [
+    "Fisioterapia deportiva", "Rehabilitación", "Punción seca", "Masaje terapéutico", "Terapia manual",
+    "Readaptación funcional", "Ejercicio terapéutico", "Vendaje neuromuscular", "Electroterapia", "Pilates terapéutico",
+    "Fisioterapia respiratoria", "Recuperación postquirúrgica", "Neuromodulación", "Terapia miofascial", "Ultrasonidos",
+    "Estiramientos asistidos", "Escuela de espalda",
+    "Drenaje linfático", "Terapias combinadas", "Valoración funcional"
+  ],
+  "nutricionista": [
+    "Nutrición deportiva", "Pérdida de peso", "Nutrición clínica", "Educación alimentaria", "Planes personalizados",
+    "Seguimiento nutricional", "Nutrición infantil", "Control de colesterol", "Dietas vegetarianas/veganas",
+    "Nutrición hormonal", "Control de diabetes", "Reeducación digestiva", "Planificación semanal", "Etiqueta nutricional",
+    "Suplementación", "Intolerancias alimentarias", "Asesoramiento online",
+    "Nutrición antiinflamatoria", "Nutrición para embarazo", "Nutrición digestiva"
+  ],
+  "monitor de pilates": [
+    "Pilates suelo", "Pilates máquina", "Pilates postural", "Pilates embarazo", "Pilates tercera edad",
+    "Pilates terapéutico", "Pilates en grupo", "Pilates individual", "Pilates con accesorios", "Pilates espalda sana",
+    "Pilates dinámico", "Pilates para deportistas", "Pilates para niños", "Pilates al aire libre", "Control postural",
+    "Respiración y movimiento", "Reeducación corporal",
+    "Pilates consciente", "Pilates nivel avanzado", "Pilates para embarazadas con experiencia"
+  ],
+  "monitor de yoga": [
+    "Hatha Yoga", "Vinyasa Yoga", "Yoga terapéutico", "Yoga embarazadas", "Yoga al aire libre",
+    "Meditación", "Mindfulness", "Yoga restaurativo", "Yoga infantil", "Ashtanga Yoga",
+    "Yoga para mayores", "Respiración consciente (Pranayama)", "Yoga en pareja", "Yoga Nidra", "Chakra Yoga",
+    "Yoga para la espalda", "Yoga con música",
+    "Yoga dinámico", "Yoga con velas", "Yoga para reducir el estrés"
+  ],
+  "preparador físico": [
+    "Preparación física general", "Fuerza y resistencia", "Entrenamiento para deportistas", "Prevención de lesiones", "Velocidad y agilidad",
+    "Rehabilitación deportiva", "Entrenamiento funcional avanzado", "Evaluación de rendimiento", "Planificación deportiva", "Test de condición física",
+    "Coordinación y equilibrio", "Entrenamiento en campo", "Entrenamiento indoor", "Biomecánica aplicada", "Control de cargas",
+    "Trabajo con TRX", "Periodización del entrenamiento",
+    "Entrenamiento con propiocepción", "Sesiones de recuperación", "Técnicas de activación muscular"
+  ]
+};
+
+
+const instalacionesDisponibles = [
+  "Vestuario", "Duchas", "Taquillas", "Zona cardio", "Zona musculación",
+  "Sala de actividades dirigidas", "Sala de spinning", "Piscina", "Sauna",
+  "Zona de estiramientos", "Zona funcional", "Tienda", "Cafetería", "Parking"
+];
+
+function guardarInstalaciones() {
+  const seleccionadas = Array.from(document.querySelectorAll('#listaInstalaciones .item-actividad.seleccionada'))
+    .map(el => el.textContent.trim());
+
+  if (!userId || !esNegocio) return;
+
+  db.collection('negocios').doc(userId).update({
+    instalaciones: seleccionadas
+  }).then(() => {
+    const el = document.getElementById('mensajeExitoInstalaciones');
+    el.style.display = 'block';
+    setTimeout(() => { el.style.display = 'none'; }, 3000);
+  }).catch(err => {
+    console.error("Error guardando instalaciones:", err);
+    mostrarError("No se pudieron guardar las instalaciones.");
+  });
+}
+
+function renderInstalaciones(instalacionesGuardadas = []) {
+  const cont = document.getElementById('listaInstalaciones');
+  cont.innerHTML = '';
+
+
+
+  instalacionesDisponibles.forEach(inst => {
+    const div = document.createElement('div');
+    div.className = 'instalacion-boton item-actividad';
+
+    if (instalacionesGuardadas.includes(inst)) {
+      div.classList.add('seleccionada');
+    }
+
+    const icono = iconosInstalaciones[inst] || "fa-square";
+    div.innerHTML = `<i class="fas ${icono}"></i><span>${inst}</span>`;
+
+    div.addEventListener('click', () => {
+      div.classList.toggle('seleccionada');
+    });
+
+    cont.appendChild(div);
+  });
+}
+
+
+
+function renderActividades(tipo, actividadesSeleccionadas, contenedorId = 'tablaActividades') {
+  const contenedor = document.getElementById(contenedorId);
+  contenedor.innerHTML = "";
+
+  const actividades = actividadesPorTipo[tipo.toLowerCase()] || [];
+
+  actividades.forEach(nombre => {
+    const iconoClase = iconosActividades[nombre] || "fa-circle";
+    const estaSeleccionada = actividadesSeleccionadas.includes(nombre);
+
+    const boton = document.createElement("button");
+    boton.className = "instalacion-boton item-actividad";
+
+    if (estaSeleccionada) boton.classList.add("seleccionada");
+
+    boton.innerHTML = `
+      <i class="fas ${iconoClase} icono"></i>
+      <span>${nombre}</span>
+    `;
+
+    boton.addEventListener("click", () => {
+      boton.classList.toggle("seleccionada");
+    });
+
+    contenedor.appendChild(boton);
+  });
+}
+
+
+
+function normalizar(str) {
+  return (str || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+}
+
+
+function renderActividadesProfesional(tipo, actividadesSeleccionadas = []) {
+  const cont = document.getElementById('tablaActividades');
+  cont.innerHTML = '';
+
+  const actividades = actividadesPorTipoProfesional[normalizar(tipo)] || [];
+  if (actividades.length === 0) {
+    cont.innerHTML = '<div style="color:#ccc;">Este tipo de profesional no tiene actividades configuradas.</div>';
+    return;
+  }
+
+  actividades.forEach(nombre => {
+    const iconoClase = iconosActividades[nombre] || "fa-circle";
+
+    const boton = document.createElement("button");
+   boton.className = "instalacion-boton item-actividad";
+ // ambas clases para estilo consistente
+
+    if (actividadesSeleccionadas.includes(nombre)) {
+      boton.classList.add("seleccionada");
+    }
+
+    boton.innerHTML = `
+      <i class="fas ${iconoClase} icono"></i>
+      <span>${nombre}</span>
+    `;
+
+    boton.addEventListener("click", () => {
+      boton.classList.toggle("seleccionada");
+    });
+
+    cont.appendChild(boton);
+  });
+}
+
+
+function cargarDatosActividades(data, esPro = false) {
+  const actividades = data.actividades || [];
+  const tipo = data.tipo || "";
+
+  if (esPro) {
+    renderActividadesProfesional(tipo, actividades);
+  } else {
+    renderActividades(tipo, actividades);
+  }
+
+  renderHorariosPorDia(data.horarios || {});
+}
+
+function guardarActividades() {
+  const seleccionadas = Array.from(document.querySelectorAll('.item-actividad.seleccionada'))
+    .map(el => el.textContent.trim());
+
+  const horariosGuardados = {};
+  const actualizacionesHorarios = {};
+
+  diasSemana.forEach(dia => {
+    const celda = document.getElementById(`horario-${dia}`);
+    const estaCerrado = celda.classList.contains('sin-servicio');
+
+    if (estaCerrado) {
+      // 🔴 Eliminar explícitamente este campo del objeto horarios en Firestore
+      actualizacionesHorarios[`horarios.${dia}`] = firebase.firestore.FieldValue.delete();
+    } else {
+      const desde = document.getElementById(`horaDesde-${dia}`).value;
+      const hasta = document.getElementById(`horaHasta-${dia}`).value;
+
+      if (desde && hasta) {
+        horariosGuardados[dia] = { desde, hasta };
+      }
+    }
+  });
+
+  // Añadir los horarios activos al objeto de actualización
+  actualizacionesHorarios['horarios'] = horariosGuardados;
+  actualizacionesHorarios['actividades'] = seleccionadas;
+
+  const coleccion = esProfesional ? 'profesionales' : 'negocios';
+
+  db.collection(coleccion).doc(userId).update(actualizacionesHorarios)
+    .then(() => {
+      const el = document.getElementById('mensajeExitoActividades');
+      el.style.display = 'block';
+      el.textContent = "¡Perfil actualizado!";
+      setTimeout(() => { el.style.display = 'none'; }, 3000);
+    })
+    .catch(() => {
+      mostrarError("Error guardando los datos.");
+    });
+}
+
+
+
+
+const diasSemana = ["Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado", "Domingo"];
+
+function renderHorariosPorDia(horarios = {}) {
+  const cont = document.getElementById('horarioPorDia');
+  cont.innerHTML = '';
+
+  diasSemana.forEach(dia => {
+    const horaDesde = horarios[dia]?.desde || "";
+    const horaHasta = horarios[dia]?.hasta || "";
+    const sinServicio = !horaDesde && !horaHasta;
+
+    cont.innerHTML += `
+      <div class="item-horario ${sinServicio ? 'sin-servicio' : ''}" id="horario-${dia}">
+        <div class="cabecera-horario" style="display: flex; justify-content: space-between; align-items: center;">
+          <span class="nombre-dia">${dia}</span>
+          <button class="cerrado-btn ${sinServicio ? 'cerrado-activo' : ''}" id="btnCerrado-${dia}" type="button">
+            ${sinServicio ? 'Cerrado' : 'Abierto'}
+          </button>
+
+        </div>
+        <label>Desde:
+          <input type="time" id="horaDesde-${dia}" value="${horaDesde}" ${sinServicio ? 'disabled' : ''}>
+        </label>
+        <label>Hasta:
+          <input type="time" id="horaHasta-${dia}" value="${horaHasta}" ${sinServicio ? 'disabled' : ''}>
+        </label>
+      </div>
+    `;
+  });
+
+  // Añadir eventos
+  diasSemana.forEach(dia => {
+    const celda = document.getElementById(`horario-${dia}`);
+    const inputDesde = document.getElementById(`horaDesde-${dia}`);
+    const inputHasta = document.getElementById(`horaHasta-${dia}`);
+    const btnCerrado = document.getElementById(`btnCerrado-${dia}`);
+
+    btnCerrado.addEventListener('click', () => {
+      const desactivado = !celda.classList.contains('sin-servicio');
+      celda.classList.toggle('sin-servicio', desactivado);
+      btnCerrado.textContent = desactivado ? 'Cerrado' : 'Abierto';
+      btnCerrado.classList.toggle('cerrado-activo', desactivado); // ESTA LÍNEA ES CLAVE
+      inputDesde.disabled = desactivado;
+      inputHasta.disabled = desactivado;
+      if (desactivado) {
+        inputDesde.value = '';
+        inputHasta.value = '';
+      }
+    });
+
+  });
+}
+
+
+function renderOfertas(ofertas = []) {
+  const cont = document.getElementById('contenedorOfertas');
+  cont.innerHTML = '';
+
+  if (ofertas.length === 0) agregarOferta();
+  else {
+    ofertas.forEach(oferta => agregarOferta(oferta));
+  }
+}
+
+function agregarOferta(oferta = {}) {
+  const cont = document.getElementById('contenedorOfertas');
+  const div = document.createElement('div');
+  div.className = 'oferta-item';
+  div.style.border = '2px solid #00E0FF';
+  div.style.padding = '12px';
+  div.style.borderRadius = '10px';
+  div.style.background = '#181A1B';
+
+  // por defecto las ofertas nuevas están desactivadas
+  const estaActiva = oferta.activa ?? false;
+
+  // 🔁 Generar un ID interno si no existe (para identificar en Firestore)
+  if (!oferta.idOferta) {
+    oferta.idOferta = 'oferta_' + Date.now(); // puede ser un timestamp u otro identificador único
+  }
+
+  div.setAttribute('data-idOferta', oferta.idOferta);
+
+  div.innerHTML = `
+    <label>Nombre:</label>
+    <input type="text" class="oferta-nombre" value="${oferta.nombre || ''}">
+    <label>Precio (€):</label>
+    <input type="number" class="oferta-precio" value="${oferta.precio || ''}">
+    <label>Descripción:</label>
+    <textarea class="oferta-descripcion" rows="2">${oferta.descripcion || ''}</textarea>
+    <label>Duración:</label>
+    <input type="text" class="oferta-duracion" value="${oferta.duracion || ''}" placeholder="Ej: 1 mes, 10 sesiones...">
+
+    <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap;">
+      <div style="display: flex; gap: 10px;">
+        <button type="button" class="activar-btn">Activada</button>
+        <button type="button" class="desactivar-btn">Desactivada</button>
+      </div>
+      <button type="button" class="cerrar-btn" style="margin-left: auto;" onclick="this.closest('.oferta-item').remove()">Eliminar</button>
+    </div>
+  `;
+
+  const btnActivar = div.querySelector('.activar-btn');
+  const btnDesactivar = div.querySelector('.desactivar-btn');
+
+  function actualizarEstadoBotones(activa) {
+    if (activa) {
+      btnActivar.style.opacity = '1';
+      btnDesactivar.style.opacity = '0.4';
+    } else {
+      btnActivar.style.opacity = '0.4';
+      btnDesactivar.style.opacity = '1';
+    }
+    div.setAttribute('data-activa', activa ? 'true' : 'false');
+  }
+
+  // 🔁 Activar y guardar automáticamente
+  btnActivar.addEventListener('click', async () => {
+    actualizarEstadoBotones(true);
+  });
+
+  // ❌ Desactivar y eliminar automáticamente
+  btnDesactivar.addEventListener('click', async () => {
+      actualizarEstadoBotones(false);
+
+    const idOferta = div.getAttribute('data-idOferta');
+
+    try {
+      // 1. Eliminar de colección global
+      const query = await db.collection('ofertas')
+        .where('uidNegocio', '==', userId)
+        .where('nombre', '==', div.querySelector('.oferta-nombre').value.trim())
+        .limit(1)
+        .get();
+
+      if (!query.empty) {
+        await query.docs[0].ref.delete();
+        console.log("Oferta eliminada de colección global");
+      }
+
+      // 2. Eliminar del array de ofertas del documento del negocio
+      const docRef = db.collection('negocios').doc(userId);
+      const doc = await docRef.get();
+      if (doc.exists) {
+        const ofertas = doc.data().ofertas || [];
+        const nombreActual = div.querySelector('.oferta-nombre').value.trim();
+        const nuevasOfertas = ofertas.filter(o => o.nombre !== nombreActual);
+        await docRef.update({ ofertas: nuevasOfertas });
+        mostrarExito("Oferta desactivada y eliminada.");
+      }
+    } catch (e) {
+      console.error("Error al eliminar oferta:", e);
+      mostrarError("Error al desactivar la oferta.");
+    }
+  });
+
+  actualizarEstadoBotones(estaActiva);
+  cont.appendChild(div);
+}
+
+
+async function guardarOfertas() {
+  const divsOfertas = document.querySelectorAll('.oferta-item');
+  const nuevasOfertas = Array.from(divsOfertas).map(div => ({
+    idOferta: div.getAttribute('data-idOferta'),
+    nombre: div.querySelector('.oferta-nombre').value.trim(),
+    precio: parseFloat(div.querySelector('.oferta-precio').value) || 0,
+    descripcion: div.querySelector('.oferta-descripcion').value.trim(),
+    duracion: div.querySelector('.oferta-duracion').value.trim(),
+    activa: div.getAttribute('data-activa') === 'true'
+  }));
+
+  try {
+    const coleccion = esProfesional ? 'profesionales' : 'negocios';
+    const docRef = db.collection(coleccion).doc(userId);
+
+    await docRef.update({ ofertas: nuevasOfertas });
+
+    // También las guardamos en colección global "ofertas"
+    for (const oferta of nuevasOfertas) {
+      const ofertaGlobal = {
+        ...oferta,
+        uidNegocio: userId,
+        fechaCreacion: firebase.firestore.Timestamp.now(),
+        nombreNegocio: (negocioDoc?.nombre || ""),
+        logoNegocio: (negocioDoc?.logoUrl || ""),
+        categoria: (negocioDoc?.tipo || "")
+      };
+
+      await db.collection('ofertas').doc(oferta.idOferta).set(ofertaGlobal);
+    }
+
+    mostrarMensajeExitoOfertas("¡Ofertas guardadas correctamente!");
+
+  } catch (error) {
+    console.error('Error al guardar ofertas:', error);
+    mostrarErrorOfertas("Error al guardar las ofertas.");
+
+  }
+}
+
+function mostrarErrorOfertas(msg) {
+  const el = document.getElementById('mensajeErrorOfertas');
+  el.textContent = msg;
+  el.style.display = 'block';
+  setTimeout(() => { el.style.display = 'none'; }, 4000);
+}
+
+function mostrarMensajeExitoOfertas(msg) {
+  const el = document.getElementById('mensajeExitoOfertas');
+  el.textContent = msg;
+  el.style.display = 'block';
+  setTimeout(() => { el.style.display = 'none'; }, 3000);
+}
+
+
+
+function guardarGaleria() {
+  if (!userId) {
+    mostrarError("Usuario no identificado.");
+    return;
+  }
+
+  const coleccion = esProfesional ? 'profesionales' : 'negocios';
+
+  db.collection(coleccion).doc(userId).update({
+    galeriaUrls: galeriaUrls
+  }).then(() => {
+    mostrarExito("¡Galería guardada!");
+  }).catch((error) => {
+    mostrarError("Error guardando la galería.");
+    console.error(error);
+  });
+}
+
+
+
+// 🔽 Esto la hace accesible globalmente
+window.guardarGaleria = guardarGaleria;
+
+function renderFichaPublica(data) {
+  const cont = document.getElementById('fichaPublicaContenido');
+  if (!data) {
+    cont.innerHTML = '<p style="color:#f88;">No se pudo cargar el negocio.</p>';
+    return;
+  }
+
+  const galeria = (data.galeriaUrls || []).map(url =>
+    `<img src="${url}" style="width:100px;height:100px;object-fit:cover;border-radius:10px;border:2px solid #00E0FF;margin:4px;">`
+  ).join('');
+
+  cont.innerHTML = `
+    <div style="display:flex;flex-direction:column;gap:12px;">
+      <div style="text-align:center;">
+        <img src="${data.logoUrl || 'https://placehold.co/100x100?text=Logo'}" alt="Logo" style="width:100px;height:100px;border-radius:12px;border:2px solid #00E0FF;object-fit:cover;">
+        <h3 style="color:#00FF85;margin-top:8px;">${data.nombre || 'Sin nombre'}</h3>
+        <p style="color:#ccc;">${data.tipo || ''} en ${data.ciudad || ''}</p>
+      </div>
+
+      <p><strong>Dirección:</strong> ${data.direccion || '-'}</p>
+      <p><strong>Teléfono:</strong> ${data.telefono || '-'}</p>
+      <p><strong>Email:</strong> ${data.email || '-'}</p>
+      <p><strong>Web:</strong> <a href="${data.web || '#'}" target="_blank" style="color:#00E0FF;">${data.web || '-'}</a></p>
+
+      <p><strong>Descripción:</strong><br>${data.descripcion || '-'}</p>
+
+      <div>
+        <strong>Actividades:</strong>
+        <ul style="padding-left:18px;color:#ccc;">
+          ${(data.actividades || []).map(a => `<li>${a}</li>`).join('') || '<li>Sin actividades</li>'}
+        </ul>
+      </div>
+
+      <div>
+        <strong>Horarios:</strong>
+        <ul style="padding-left:18px;color:#ccc;">
+          ${Object.entries(data.horarios || {}).map(([dia, horas]) =>
+            `<li>${dia}: ${horas.desde || '--'} - ${horas.hasta || '--'}</li>`
+          ).join('') || '<li>Sin horario definido</li>'}
+        </ul>
+      </div>
+
+      <div>
+        <strong>Ofertas:</strong>
+        <ul style="padding-left:18px;color:#ccc;">
+          ${(data.ofertas || []).map(o => `
+            <li>
+              <strong>${o.nombre}</strong> – €${o.precio} (${o.duracion || '-'})<br>
+              <em>${o.descripcion}</em>
+            </li>
+          `).join('') || '<li>Sin ofertas</li>'}
+        </ul>
+      </div>
+
+      <div>
+        <strong>Galería:</strong><br>
+        <div style="display:flex;flex-wrap:wrap;">${galeria}</div>
+      </div>
+    </div>
+  `;
+}
+
+
+
+const ofertasPorTipo = {
+  gimnasio: [
+    { nombre: "Mensualidad", precio: 40, descripcion: "Acceso ilimitado durante 30 días", duracion: "1 mes" },
+    { nombre: "Bono 10 sesiones", precio: 60, descripcion: "Entrena cuando quieras", duracion: "Sin caducidad" },
+    { nombre: "Pack pareja", precio: 70, descripcion: "Dos personas por un precio reducido", duracion: "1 mes" }
+  ],
+  clinica: [
+    { nombre: "Sesión fisioterapia", precio: 30, descripcion: "Terapia personalizada", duracion: "45 minutos" },
+    { nombre: "Pack recuperación", precio: 100, descripcion: "4 sesiones de tratamiento", duracion: "2 semanas" },
+    { nombre: "Valoración inicial", precio: 20, descripcion: "Evaluación del estado físico", duracion: "30 minutos" }
+  ],
+  tienda: [
+    { nombre: "Pack inicio fitness", precio: 70, descripcion: "Esterilla + bandas + botella", duracion: "" },
+    { nombre: "Descuento temporada", precio: 0, descripcion: "10% en ropa nueva colección", duracion: "1 mes" },
+    { nombre: "Pack nutrición", precio: 45, descripcion: "Suplementos + shaker + guía básica", duracion: "" }
+  ],
+  "centro entrenamiento funcional": [
+    { nombre: "Mensualidad funcional", precio: 50, descripcion: "Acceso ilimitado a sesiones funcionales", duracion: "1 mes" },
+    { nombre: "Pack fuerza", precio: 90, descripcion: "3 sesiones personales + rutina", duracion: "3 semanas" }
+  ],
+  "box de crossfit": [
+    { nombre: "WOD mensual", precio: 60, descripcion: "Acceso libre a WODs durante 30 días", duracion: "1 mes" },
+    { nombre: "Drop-in", precio: 10, descripcion: "Sesión suelta para visitantes", duracion: "1 día" }
+  ],
+  "centro de actividades al aire libre": [
+    { nombre: "Ruta guiada", precio: 15, descripcion: "Senderismo guiado por monitores", duracion: "2 horas" },
+    { nombre: "Pack outdoor", precio: 50, descripcion: "3 actividades combinadas (senderismo, kayak, yoga)", duracion: "1 día" }
+  ]
+};
+
+const ofertasPorTipoProfesional = {
+  "entrenador personal": [
+    { nombre: "Entrenamiento mensual", precio: 80, descripcion: "4 sesiones personalizadas", duracion: "1 mes" },
+    { nombre: "Bono 10 sesiones", precio: 180, descripcion: "Aprovecha más por menos", duracion: "Sin caducidad" }
+  ],
+  "fisioterapeuta": [
+    { nombre: "Sesión suelta", precio: 35, descripcion: "Tratamiento individualizado", duracion: "45 minutos" },
+    { nombre: "Pack recuperación", precio: 120, descripcion: "4 sesiones + seguimiento", duracion: "2 semanas" }
+  ],
+  "nutricionista": [
+    { nombre: "Consulta inicial", precio: 40, descripcion: "Valoración y plan base", duracion: "45 minutos" },
+    { nombre: "Seguimiento mensual", precio: 90, descripcion: "Revisión y ajustes semanales", duracion: "1 mes" }
+  ],
+  "monitor de pilates": [
+    { nombre: "Clases grupales", precio: 60, descripcion: "2 clases por semana", duracion: "1 mes" },
+    { nombre: "Sesiones individuales", precio: 30, descripcion: "Atención personalizada", duracion: "1 sesión" }
+  ],
+  "monitor de yoga": [
+    { nombre: "Bono mensual", precio: 50, descripcion: "Acceso a clases ilimitadas", duracion: "1 mes" },
+    { nombre: "Clase suelta", precio: 10, descripcion: "Ideal para probar", duracion: "1 sesión" }
+  ],
+  "preparador físico": [
+    { nombre: "Plan mensual", precio: 100, descripcion: "Entrenamiento completo semanal", duracion: "1 mes" },
+    { nombre: "Pack rendimiento", precio: 150, descripcion: "Evaluación + 3 sesiones personalizadas", duracion: "3 semanas" }
+  ]
+};
+
+
+
+function cargarOfertas(data, esPro = false) {
+  const ofertasGuardadas = data.ofertas || [];
+
+  // Obtener tipo desde el objeto o desde el formulario
+  let tipo = '';
+  if (esPro) {
+    tipo = normalizar(data.tipo || document.getElementById('actividadPro')?.value || '');
+  } else {
+    tipo = normalizar(data.tipo || document.getElementById('tipo')?.value || '');
+  }
+
+  const sugeridas = esPro
+    ? ofertasPorTipoProfesional[tipo] || []
+    : ofertasPorTipo[tipo] || [];
+
+  // Fusionar sugeridas con activadas
+  const todas = [...sugeridas];
+
+  // Añadir manualmente las que están activadas pero no están en sugeridas
+  for (const o of ofertasGuardadas) {
+    const yaIncluida = todas.some(s => s.nombre === o.nombre);
+    if (!yaIncluida) todas.push(o);
+  }
+
+  // Marcar cuáles están activadas
+  const final = todas.map(oferta => {
+    const guardada = ofertasGuardadas.find(o => o.nombre === oferta.nombre);
+    const activa = guardada?.activa === true;
+
+    return {
+      ...oferta,
+      activa,
+      idOferta: oferta.idOferta || `oferta_${Date.now()}_${Math.random().toString(36).substring(2, 8)}`
+    };
+  });
+
+  renderOfertas(final);
+}
+
+
+
+
+function borrarDatosActividades() {
+  // Deseleccionar todas las actividades
+  document.querySelectorAll('.item-actividad.seleccionada').forEach(el => {
+    el.classList.remove('seleccionada');
+  });
+
+  // Vaciar los horarios
+  diasSemana.forEach(dia => {
+    document.getElementById(`horaDesde-${dia}`).value = '';
+    document.getElementById(`horaHasta-${dia}`).value = '';
+  });
+
+  mostrarExito("Datos de actividades y horarios borrados del formulario.");
+}
+
+function mostrarExitoPro(msg) {
+  const el = document.getElementById('mensajeExitoPro');
+  el.textContent = msg;
+  el.style.display = 'block';
+  setTimeout(() => { el.style.display = 'none'; }, 3000);
+}
+
+function mostrarErrorPro(msg) {
+  const el = document.getElementById('mensajeErrorPro');
+  el.textContent = msg;
+  el.style.display = 'block';
+  setTimeout(() => { el.style.display = 'none'; }, 4000);
+}
+
+
+function seleccionarImagen(index) {
+  const input = document.createElement('input');
+  input.type = 'file';
+  input.accept = 'image/*';
+  input.onchange = async function(e) {
+    const file = e.target.files[0];
+    if (!file || !file.type.startsWith('image/')) return;
+
+    const contenedorGaleria = document.getElementById('galeriaFotos');
+    const celda = contenedorGaleria.children[index];
+
+    // Mostrar loader dentro de la celda
+    celda.innerHTML = `
+      <div style="text-align:center; padding: 16px;">
+        <i class="fa fa-spinner fa-spin" style="font-size: 24px; color:#00E0FF;"></i>
+        <p style="color:#ccc;">Subiendo...</p>
+      </div>
+    `;
+
+    try {
+      const ref = storage.ref().child(`negocios/${userId}/galeria/${Date.now()}_${file.name}`);
+      await ref.put(file);
+      const url = await ref.getDownloadURL();
+      galeriaUrls[index] = url;
+      renderGaleria(); // volver a renderizar todo con las nuevas imágenes
+      await guardarGaleria(); // guardar en Firestore automáticamente
+      mostrarExito("Imagen subida y guardada.");
+    } catch (err) {
+      celda.innerHTML = `<div style="color:red;">Error al subir</div>`;
+      mostrarError("Error subiendo la imagen.");
+    }
+  };
+  input.click();
+}
+
+
+// Cerrar modal al hacer clic fuera del contenido
+window.onclick = function(event) {
+  const modal = document.getElementById("modalCerrarSesion");
+  if (event.target === modal) {
+    modal.style.display = "none";
+  }
+};
+
+// Mostrar modal de carga inicial por 2 segundos
+window.addEventListener('DOMContentLoaded', () => {
+  const modal = document.getElementById('modalCargaInicial');
+  setTimeout(() => {
+    modal.style.display = 'none';
+  }, 2000);
+});
+
+
+function aplicarHorario(tipo) {
+  let desde = "", hasta = "";
+
+  switch (tipo) {
+    case 'manana':
+      desde = "08:00"; hasta = "14:00";
+      break;
+    case 'tarde':
+      desde = "16:00"; hasta = "21:00";
+      break;
+    case 'completo':
+      desde = "08:00"; hasta = "21:00";
+      break;
+    case '24h':
+      desde = "00:00"; hasta = "23:59";
+      break;
+  }
+
+  diasSemana.forEach(dia => {
+    document.getElementById(`horaDesde-${dia}`).value = desde;
+    document.getElementById(`horaHasta-${dia}`).value = hasta;
+  });
+
+  mostrarExito("Horario aplicado a todos los días.");
+}
+
+
+  </script>
+
+  <!-- Modal de confirmación para cerrar sesión -->
+<div id="modalCerrarSesion" class="modal">
+  <div class="modal-content">
+    <h3>¿Deseas cerrar sesión?</h3>
+    <div class="modal-buttons">
+      <button id="btnConfirmarCerrar" class="btn confirmar">Sí, cerrar sesión</button>
+      <button id="btnCancelarCerrar" class="btn cancelar">Cancelar</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal de confirmación para eliminar cuenta -->
+<div id="modalEliminarCuenta" class="modal">
+  <div class="modal-content">
+    <h3>¿Estás seguro de que quieres eliminar tu cuenta?</h3>
+    <p style="color: #ccc; margin-top: -12px; margin-bottom: 20px;">Esta acción no se puede deshacer.</p>
+    <div class="modal-buttons">
+      <button id="btnConfirmarEliminar" class="btn confirmar">Sí, eliminar</button>
+      <button id="btnCancelarEliminar" class="btn cancelar">Cancelar</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal de carga inicial -->
+<div id="modalCargaInicial" style="
+  position: fixed;
+  top: 0; left: 0;
+  width: 100vw; height: 100vh;
+  background: rgba(0, 0, 0, 0.85);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  font-family: 'Arial Black', Arial, sans-serif;
+  text-align: center;
+  flex-direction: column;
+">
+  <div style="
+    background: #1f1f2b;
+    padding: 30px 50px;
+    border-radius: 20px;
+    box-shadow:
+      0 0 5px #00e0ff,
+      0 0 15px #00ffb3,
+      0 0 20px rgba(0, 255, 255, 0.3);
+    border-image: linear-gradient(90deg, #00E0FF, #00FF85, #1A6AFF) 1;
+  ">
+    <i class="fas fa-spinner fa-spin" style="font-size: 36px; margin-bottom: 20px; color: #00E0FF;"></i><br>
+    <span style="
+      background: linear-gradient(90deg, #00E0FF, #00FF85, #1A6AFF);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      font-size: 1.1rem;
+      font-weight: bold;
+    ">
+      Accediendo a Panel de Control...
+    </span>
+  </div>
+</div>
+
+<script src="/js/cookies.js"></script>
+</body>
+</html>

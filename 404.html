@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Página no encontrada - HacerDeporte.es</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="/public/favicon.ico" type="image/x-icon">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+  <style>
+    :root {
+      --azul-neon: #00e0ff;
+      --verde-neon: #00ff85;
+      --verde-neon-letter: #3BC0B5;
+      --morado-neon: #a259ff;
+      --fondo-principal: #0b0f1c;
+      --fondo-caja: rgba(255, 255, 255, 0.05);
+      --fondo-blur: blur(12px);
+      --borde-caja: rgba(255, 255, 255, 0.08);
+      --textos-suaves: #A8AFB3;
+    }
+
+    html, body {
+      height: 100%;
+      margin: 0;
+      padding: 0;
+      background: var(--fondo-principal);
+      font-family: 'Arial', sans-serif;
+      color: white;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+    }
+
+    .container {
+      max-width: 600px;
+      padding: 30px;
+      background: var(--fondo-caja);
+      border: 1px solid var(--borde-caja);
+      border-radius: 16px;
+      backdrop-filter: var(--fondo-blur);
+      box-shadow: 0 0 20px var(--azul-neon);
+    }
+
+    .container h1 {
+      font-size: 4rem;
+      margin-bottom: 10px;
+      color: var(--azul-neon);
+    }
+
+    .container p {
+      font-size: 1.2rem;
+      color: var(--textos-suaves);
+    }
+
+    .robot-icon {
+      font-size: 5rem;
+      color: var(--morado-neon);
+      margin-bottom: 20px;
+    }
+
+    .volver-btn {
+      display: inline-block;
+      margin-top: 30px;
+      padding: 12px 24px;
+      background: var(--azul-neon);
+      color: black;
+      border: none;
+      border-radius: 8px;
+      font-size: 1rem;
+      text-decoration: none;
+      transition: background 0.3s ease;
+    }
+
+    .volver-btn:hover {
+      background: var(--verde-neon);
+    }
+
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="robot-icon"><i class="fas fa-robot"></i></div>
+    <h1>404</h1>
+    <p>¡Vaya! Esta página no existe o se ha perdido en el ciberespacio.</p>
+    <a class="volver-btn" href="/">Volver al inicio de HacerDeporte.Es</a>
+  </div>
+</body>
+</html>

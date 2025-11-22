@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Directorio de Negocios - HacerDeporte.es</title>
+  <meta name="viewport" content="width=1200, initial-scale=1.0">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+  <style>
+    .usuario-menu {
+  display: flex;
+  align-items: center;
+  position: relative;
+  margin-left: 32px;
+}
+.usuario-avatar {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #1A6AFF;
+  color: #fff;
+  font-size: 1.3rem;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border: 2px solid #00E0FF;
+  cursor: pointer;
+  transition: border 0.2s;
+}
+.usuario-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+}
+.usuario-toggle {
+  margin-left: 8px;
+  font-size: 1.5rem;
+  color: #00E0FF;
+  cursor: pointer;
+  user-select: none;
+}
+.usuario-dropdown {
+  display: none;
+  position: absolute;
+  right: 0;
+  top: 54px;
+  background: #23272A;
+  border: 2px solid #00E0FF;
+  border-radius: 12px;
+  min-width: 160px;
+  box-shadow: 0 4px 16px #0004;
+  z-index: 100;
+}
+.usuario-dropdown a, .usuario-dropdown button {
+  display: block;
+  width: 100%;
+  padding: 14px 18px;
+  background: none;
+  border: none;
+  color: #fff;
+  text-align: left;
+  font-size: 1rem;
+  cursor: pointer;
+  font-family: inherit;
+  transition: background 0.2s;
+}
+.usuario-dropdown a:hover, .usuario-dropdown button:hover {
+  background: #00E0FF;
+  color: #181A1B;
+}
+.usuario-menu.open .usuario-dropdown {
+  display: block;
+}
+    body {
+      background: #181A1B;
+      color: #fff;
+      font-family: 'Arial', sans-serif;
+      margin: 0;
+      padding: 0;
+    }
+    header {
+      background: #1A6AFF;
+      padding: 0 40px;
+      height: 90px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .logo {
+      font-size: 2.2rem;
+      font-family: 'Arial Black', Arial, sans-serif;
+      color: #00E0FF;
+      letter-spacing: 2px;
+    }
+    nav a {
+      color: #fff;
+      text-decoration: none;
+      margin-left: 32px;
+      font-size: 1.1rem;
+      transition: color 0.2s;
+    }
+    nav a:hover {
+      color: #00FF85;
+    }
+    .container {
+      max-width: 900px;
+      margin: 40px auto 0 auto;
+      padding: 0 20px;
+    }
+    .filtros {
+      display: flex;
+      gap: 24px;
+      background: #23272A;
+      border-radius: 14px;
+      padding: 18px 24px;
+      margin-bottom: 32px;
+      align-items: flex-end;
+      border: 2px solid #00E0FF;
+    }
+    .filtro-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .filtro-group label {
+      font-size: 1.05rem;
+      color: #fff;
+      margin-bottom: 2px;
+    }
+    .filtro-group select {
+      background: #181A1B;
+      color: #B0B3B8;
+      border: 2px solid #00E0FF;
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 1rem;
+      min-width: 120px;
+    }
+    .filtro-btn {
+      background: #00E0FF;
+      color: #181A1B;
+      font-family: 'Arial Black', Arial, sans-serif;
+      font-size: 1.1rem;
+      border: none;
+      border-radius: 10px;
+      padding: 12px 32px;
+      cursor: pointer;
+      transition: background 0.2s;
+      margin-left: 12px;
+      margin-bottom: 2px;
+    }
+    .filtro-btn:hover {
+      background: #00FF85;
+      color: #181A1B;
+    }
+    .listado-negocios {
+      margin-top: 10px;
+    }
+    .negocio-lista-item {
+      display: flex;
+      align-items: center;
+      background: #23272A;
+      border-radius: 12px;
+      margin-bottom: 18px;
+      padding: 14px 18px;
+      border-left: 6px solid #00FF85;
+      box-shadow: 0 2px 8px #0002;
+      transition: box-shadow 0.2s;
+    }
+    .negocio-lista-item:hover {
+      box-shadow: 0 4px 16px #00E0FF33;
+    }
+    .negocio-img {
+      width: 60px;
+      height: 60px;
+      border-radius: 10px;
+      background: #1A6AFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-size: 1.3rem;
+      font-weight: bold;
+      margin-right: 24px;
+      flex-shrink: 0;
+      overflow: hidden;
+    }
+    .negocio-info {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .negocio-nombre {
+      color: #fff;
+      font-size: 1.1rem;
+      font-weight: bold;
+    }
+    .negocio-categoria {
+      color: #00E0FF;
+      font-size: 1rem;
+    }
+    .negocio-ciudad {
+      color: #B0B3B8;
+      font-size: 0.98rem;
+    }
+    .detalle-btn {
+      background: #1A6AFF;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 8px 24px;
+      font-size: 1rem;
+      font-family: 'Arial Black', Arial, sans-serif;
+      cursor: pointer;
+      transition: background 0.2s;
+      margin-left: 24px;
+    }
+    .detalle-btn:hover {
+      background: #00E0FF;
+      color: #181A1B;
+    }
+    footer {
+      background: #23272A;
+      color: #fff;
+      text-align: center;
+      padding: 32px 0 24px 0;
+      font-size: 1.1rem;
+      margin-top: 60px;
+    }
+    @media (max-width: 700px) {
+      .container {
+        max-width: 98vw;
+        padding: 0 2vw;
+      }
+      .filtros {
+        flex-direction: column;
+        gap: 12px;
+      }
+      .negocio-lista-item {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+      }
+      .detalle-btn {
+        margin-left: 0;
+        margin-top: 8px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">HacerDeporte.Es</div>
+    <nav>
+      <a href="index.html">Inicio</a>
+      <a href="buscar.html">Buscar</a>
+      <a href="negocios.html">Negocios</a>
+      <a href="registro-negocio.html" id="enlaceRegistro">Registrarse</a>
+      <a href="login.html" id="enlaceLogin">Login</a>
+    </nav>
+    <div id="usuarioArea" style="position:relative;"></div>
+  </header>
+  <div class="container">
+    <h1 style="color:#00E0FF; font-family:'Arial Black',Arial,sans-serif; text-align:center; margin-bottom:24px;">Directorio de Negocios</h1>
+    <form class="filtros" onsubmit="filtrarNegocios(event)">
+      <div class="filtro-group">
+        <label for="filtroTipo">Tipo de negocio</label>
+        <select id="filtroTipo" name="filtroTipo">
+          <option value="">Todos</option>
+          <option>Gimnasio</option>
+          <option>Clínica</option>
+          <option>Tienda</option>
+        </select>
+      </div>
+      <div class="filtro-group">
+        <label for="filtroCiudad">Ciudad</label>
+        <select id="filtroCiudad" name="filtroCiudad">
+          <option value="">Todas</option>
+          <option>Madrid</option>
+          <option>Barcelona</option>
+          <option>Valencia</option>
+        </select>
+      </div>
+      <button class="filtro-btn" type="submit">Filtrar</button>
+    </form>
+    <div class="listado-negocios" id="listadoNegocios">
+      <!-- Aquí se insertan los negocios por JS -->
+    </div>
+  </div>
+  <footer>
+    Contacto | FAQ | Términos | Redes sociales
+  </footer>
+
+  <!-- Firebase App (core) -->
+  <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-app-compat.js"></script>
+  <!-- Firebase Auth -->
+  <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-auth-compat.js"></script>
+  <!-- Firebase Firestore -->
+  <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-firestore-compat.js"></script>
+  <script>
+   const firebaseConfig = {
+    apiKey: "AIzaSyDuwFvZTNedb4qtcAealdHw7PILMepeWSg",
+    authDomain: "hacerdeporte-eb4f7.firebaseapp.com",
+    projectId: "hacerdeporte-eb4f7",
+    storageBucket: "hacerdeporte-eb4f7.firebasestorage.app",
+    messagingSenderId: "201794238755",
+    appId: "1:201794238755:web:2bbca4fba44cb8bd15b496"
+  };
+
+      firebase.initializeApp(firebaseConfig);
+    const db = firebase.firestore();
+    const auth = firebase.auth();
+
+  // Ocultar enlaces de registro y login si está logueado
+    auth.onAuthStateChanged(user => {
+      if (user) {
+        const enlaceRegistro = document.getElementById('enlaceRegistro');
+        const enlaceLogin = document.getElementById('enlaceLogin');
+        if (enlaceRegistro) enlaceRegistro.style.display = 'none';
+        if (enlaceLogin) enlaceLogin.style.display = 'none';
+      }
+    });
+    // Usuario conectado en el header
+    auth.onAuthStateChanged(async user => {
+      const usuarioArea = document.getElementById('usuarioArea');
+      if (!usuarioArea) return;
+      if (user) {
+        // Busca los datos del negocio
+        let negocio = null;
+        try {
+          const doc = await db.collection('negocios').doc(user.uid).get();
+          negocio = doc.exists ? doc.data() : null;
+        } catch (e) { negocio = null; }
+
+        // Logo o iniciales
+        let avatarHtml = '';
+        if (negocio && negocio.logoUrl) {
+          avatarHtml = `<img src="${negocio.logoUrl}" alt="Logo negocio">`;
+        } else if (negocio && negocio.nombre) {
+          const iniciales = negocio.nombre.split(' ').map(p => p[0]).join('').substring(0,2).toUpperCase();
+          avatarHtml = iniciales;
+        } else {
+          avatarHtml = '<i class="fa fa-user"></i>';
+        }
+
+        usuarioArea.innerHTML = `
+          <div class="usuario-menu" id="usuarioMenu">
+            <div class="usuario-avatar" id="usuarioAvatar">${avatarHtml}</div>
+            <div class="usuario-toggle" id="usuarioToggle">&#9660;</div>
+            <div class="usuario-dropdown" id="usuarioDropdown">
+              <a href="panel-negocio.html">Ir a panel</a>
+              <button onclick="cerrarSesion()">Cerrar sesión</button>
+            </div>
+          </div>
+        `;
+
+        // Toggle menú
+        const menu = document.getElementById('usuarioMenu');
+        const toggle = document.getElementById('usuarioToggle');
+        toggle.onclick = () => {
+          menu.classList.toggle('open');
+        };
+        // Cerrar menú al hacer click fuera
+        document.addEventListener('click', function(e) {
+          if (!menu.contains(e.target)) menu.classList.remove('open');
+        });
+      } else {
+        usuarioArea.innerHTML = '';
+      }
+    });
+
+    // Función cerrar sesión global
+    function cerrarSesion() {
+      auth.signOut().then(() => {
+        window.location.href = "index.html";
+      });
+    }
+
+  </script>
+  <script>
+    let negociosData = [];
+
+    // Cargar negocios desde Firestore
+    async function cargarNegocios() {
+      try {
+        const snapshot = await db.collection('negocios').get();
+        negociosData = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+        renderNegocios(negociosData);
+      } catch (error) {
+        document.getElementById('listadoNegocios').innerHTML =
+          '<div style="color:#FF4F4F;text-align:center;margin:32px 0;">Error cargando negocios.</div>';
+      }
+    }
+
+    // Renderizar negocios en el listín
+    function renderNegocios(lista) {
+      const cont = document.getElementById('listadoNegocios');
+      cont.innerHTML = '';
+      if (lista.length === 0) {
+        cont.innerHTML = '<div style="color:#FF4F4F;text-align:center;margin:32px 0;">No se encontraron negocios con esos filtros.</div>';
+        return;
+      }
+      lista.forEach(negocio => {
+        cont.innerHTML += `
+          <div class="negocio-lista-item">
+            <div class="negocio-img">${negocio.logo ? negocio.logo : (negocio.nombre ? negocio.nombre.substring(0,2).toUpperCase() : 'ND')}</div>
+            <div class="negocio-info">
+              <div class="negocio-nombre">${negocio.nombre || ''}</div>
+              <div class="negocio-categoria">${negocio.tipo || ''}</div>
+              <div class="negocio-ciudad">${negocio.ciudad || ''}</div>
+            </div>
+            <button class="detalle-btn" onclick="irADetalle('${negocio.id}')">Ir a detalle</button>
+          </div>
+        `;
+      });
+    }
+
+    // Filtro de negocios
+    function filtrarNegocios(event) {
+      event.preventDefault();
+      const tipo = document.getElementById('filtroTipo').value;
+      const ciudad = document.getElementById('filtroCiudad').value;
+      const filtrados = negociosData.filter(n =>
+        (tipo === '' || n.tipo === tipo) &&
+        (ciudad === '' || n.ciudad === ciudad)
+      );
+      renderNegocios(filtrados);
+    }
+
+    // Ir a la ficha de detalle
+    function irADetalle(id) {
+      window.location.href = `detalle-negocio.html?id=${id}`;
+    }
+
+    // Cargar negocios al cargar la página
+    window.onload = cargarNegocios;
+  </script>
+</body>
+</html>

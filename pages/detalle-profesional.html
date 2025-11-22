@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Detalle del Profesional - HacerDeporte.es</title>
+    <meta name="viewport" content="width=1200, initial-scale=1.0">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/choices.js/public/assets/styles/base.min.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/choices.js/public/assets/styles/choices.min.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/choices.js/public/assets/scripts/choices.min.js"></script>
+  <link rel="stylesheet" href="estilos.css"> <!-- ENLACE AL CSS GLOBAL -->
+  <style>
+  
+
+    .container {
+      max-width: 1000px;
+      margin: 60px auto;
+    
+        width: 100%;
+  padding: 24px;
+  border-radius: 18px;
+  box-shadow: 0 0 12px rgba(0, 224, 255, 0.15);
+  background-color: #0c1524;
+  border: 1px solid #00E0FF;
+  box-sizing: border-box;
+    }
+    .negocio-logo {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 24px;
+    }
+    .negocio-logo img {
+      width: 140px;
+      height: 140px;
+      border-radius: 20px;
+      object-fit: cover;
+      background: #1A6AFF;
+      border: 3px solid #00E0FF;
+    }
+ 
+    .tipo {
+      text-align: center;
+      color: #00FF85;
+      font-size: 1.2rem;
+      margin-bottom: 24px;
+    }
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 24px;
+      margin-bottom: 24px;
+    }
+    .info-label {
+      color: #00E0FF;
+      font-weight: bold;
+      margin-bottom: 6px;
+    }
+    .info-value {
+      margin-bottom: 16px;
+    }
+    .descripcion, .bloque {
+      background: #181A1B;
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 24px;
+      border: 2px solid #00E0FF;
+    }
+    .bloque h2 {
+      margin-top: 0;
+      color: #00E0FF;
+      font-size: 1.2rem;
+    }
+    .galeria {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      justify-content: center;
+    }
+    .galeria img {
+      width: 120px;
+      height: 120px;
+      object-fit: cover;
+      border-radius: 10px;
+      border: 2px solid #00E0FF;
+    }
+
+
+   .volver {
+  display: block;
+  margin: 32px auto 0 auto;
+  padding: 12px 32px;
+  font-size: 1.1rem;
+  font-family: 'Arial Black', Arial, sans-serif;
+  color: #181A1B;
+  background: linear-gradient(90deg, #00E0FF, #00FF85, #1A6AFF);
+  background-size: 200% auto;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  text-align: center;
+  width: fit-content;
+  transition: background-position 0.4s ease, transform 0.2s ease;
+}
+
+.volver:hover {
+  background-position: right center;
+  transform: scale(1.03);
+  color: #0c1524;
+}
+
+    @media (max-width: 900px) {
+      .container { max-width: 95vw; padding: 2vw; }
+      .galeria img { width: 90px; height: 90px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+  <div class="header-content">
+  <div class="logo gradiante-texto">HacerDeporte.Es</div>
+    <nav>
+      <a href="index.html">Inicio</a>
+      <a href="buscarnegocios.html">Negocios</a>
+      <a href="buscarprofesionales.html">Profesionales</a>
+      <a href="blog.html">Blog</a>
+      <a href="registro-negocio.html" id="enlaceRegistro">Registrarse</a>
+      <a href="login.html" id="enlaceLogin">Login</a>
+    </nav>
+    <div id="usuarioArea" style="position:relative;"></div>
+  </div>
+</header>
+
+  <div class="container" id="detalleNegocio">
+    <div style="text-align:center; margin: 40px 0; font-size:1.2rem;" id="cargando">Cargando profesional...</div>
+  </div>
+
+<!-- Firebase -->
+<script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-firestore-compat.js"></script>
+
+<script>
+  const firebaseConfig = {
+    apiKey: "AIzaSyDuwFvZTNedb4qtcAealdHw7PILMepeWSg",
+    authDomain: "hacerdeporte-eb4f7.firebaseapp.com",
+    projectId: "hacerdeporte-eb4f7",
+    storageBucket: "hacerdeporte-eb4f7.appspot.com",
+    messagingSenderId: "201794238755",
+    appId: "1:201794238755:web:2bbca4fba44cb8bd15b496"
+  };
+  firebase.initializeApp(firebaseConfig);
+  const db = firebase.firestore();
+  const auth = firebase.auth();
+
+  // Ocultar botones si está logueado
+  auth.onAuthStateChanged(user => {
+    if (user) {
+      document.getElementById('enlaceRegistro')?.style.setProperty('display', 'none');
+      document.getElementById('enlaceLogin')?.style.setProperty('display', 'none');
+    }
+  });
+
+  function getQueryParam(param) {
+    const urlParams = new URLSearchParams(window.location.search);
+    return urlParams.get(param);
+  }
+
+  async function cargarNegocio() {
+    const id = getQueryParam('id');
+    const contenedor = document.getElementById('detalleNegocio');
+    if (!id) {
+      contenedor.innerHTML = "<div style='color:#FF4F4F;text-align:center;'>Negocio no encontrado.</div>";
+      return;
+    }
+
+    try {
+      const doc = await db.collection('profesionales').doc(id).get();
+      if (!doc.exists) {
+        contenedor.innerHTML = "<div style='color:#FF4F4F;text-align:center;'>Negocio no encontrado.</div>";
+        return;
+      }
+      const data = doc.data();
+      window.negocioData = data;
+
+      renderNegocio(data);
+    } catch (e) {
+      contenedor.innerHTML = "<div style='color:#FF4F4F;text-align:center;'>Error al cargar el negocio.</div>";
+    }
+  }
+
+  function renderNegocio(data) {
+  const logo = data.logoUrl || "https://placehold.co/120x120?text=Logo";
+  const nombre = data.nombre || "Sin nombre";
+  const tipo = data.tipo || "";
+  const ciudad = data.ciudad || "No especificada";
+  const direccion = data.direccion || "No especificada";
+  const telefono = data.telefono ? `<a class="telefono-link" href="tel:${data.telefono}">${data.telefono}</a>` : "No disponible";
+ const hayRedes = data.instagram || data.facebook || data.twitter || data.youtube || data.tiktok || data.web;
+const hayContacto = data.telefonoVisible || data.emailVisible;
+
+const redesBtn = hayRedes ? `<button onclick="abrirModalRedes()" class="btn-ver-redes">Ver redes</button>` : "";
+const contactoBtn = hayContacto ? `<button onclick="abrirModalContacto()" class="btn-ver-redes">Datos de contacto</button>` : "";
+
+const botones = (hayRedes || hayContacto)
+  ? `<div style="display:flex; gap:8px; flex-wrap: wrap;">${redesBtn}${contactoBtn}</div>`
+  : "No disponible";
+
+
+  const descripcion = data.descripcion
+  ? `<em>"${data.descripcion}"</em> - <span class="gradiante-nombre">${nombre}</span>`
+  : "<em style='color:#B0B3B8;'>No especificada</em>";
+
+const actividades = Array.isArray(data.actividades) && data.actividades.length > 0
+  ? `<div class="grid-actividades">${data.actividades.map(a => `<div class="actividad-item">${a}</div>`).join("")}</div>`
+  : "<em style='color:#B0B3B8;'>No especificadas</em>";
+
+ const diasSemana = ['Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado', 'Domingo'];
+const horarios = `
+  <div class="horarios-grid">
+    ${diasSemana.map(dia => {
+      const h = data.horarios?.[dia] || {};
+      const desde = h.desde || '-';
+      const hasta = h.hasta || '-';
+      return `
+        <div class="horario-card">
+          <div class="dia">${dia}</div>
+          <div class="horas">${desde} - ${hasta}</div>
+        </div>`;
+    }).join("")}
+  </div>
+`;
+
+
+  const galeria = Array.isArray(data.galeriaUrls) && data.galeriaUrls.length > 0
+  ? data.galeriaUrls.map(url => `<img src="${url}" alt="Foto galería" onclick="abrirImagenModal('${url}')">`).join("")
+  : "<div style='color:#B0B3B8;text-align:center;width:100%;'>Sin fotos</div>";
+
+const ofertasActivas = Array.isArray(data.ofertas)
+  ? data.ofertas.filter(o => o.activa)
+  : [];
+
+const ofertas = ofertasActivas.length > 0
+  ? `<div class="grid-ofertas">
+      ${ofertasActivas.map(o => `
+        <div class="oferta">
+          <h4 class="oferta-nombre-gradiante">${o.nombre || "Oferta"}</h4>
+          <div>${o.descripcion || ""}</div>
+          <small>💶 ${o.precio || "-"} € · ⏱ ${o.duracion || "-"}</small>
+        </div>`).join("")}
+    </div>`
+  : "<div style='color:#B0B3B8;text-align:center;'>No hay ofertas disponibles.</div>";
+
+
+  // Guardamos las coordenadas globalmente para el mapa
+  window.negocioCoords = { lat: data.lat || 0, lng: data.lng || 0 };
+
+  document.getElementById('detalleNegocio').innerHTML = `
+ <div class="encabezado-negocio" style="display: flex; gap: 24px; flex-wrap: wrap; align-items: flex-start; margin-bottom: 32px;">
+  <!-- IZQUIERDA: Logo + datos -->
+  <div style="flex: 1; min-width: 260px;">
+    <div style="display: flex; align-items: center; gap: 16px; margin-bottom: 16px;">
+      <img src="${logo}" alt="Logo negocio" style="width: 90px; height: 90px; border-radius: 16px; object-fit: cover; border: 2px solid #00E0FF; background: #1A6AFF;">
+      <div style="height: 90px; display: flex; flex-direction: column; justify-content: center;">
+  <h1 style="
+    margin: 0;
+    font-size: 2.5rem;
+    background: linear-gradient(90deg, #00E0FF, #00FF85);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    display: inline-block;
+  ">${nombre}</h1>
+  <div style="color: #00E0FF; font-size: 1rem;">${tipo}</div>
+</div>
+
+    </div>
+    <div style="display: grid; grid-template-columns: auto 1fr; row-gap: 10px; column-gap: 12px; font-size: 0.95rem;">
+      <div style="color:#00E0FF; font-weight: bold;">Ciudad:</div><div>${ciudad}</div>
+      <div style="color:#00E0FF; font-weight: bold;">Dirección:</div><div>${direccion}</div>
+      <div style="color:#00E0FF; font-weight: bold;">Teléfono:</div><div>${telefono}</div>
+      <div style="color:#00E0FF; font-weight: bold;">Web / Redes:</div>
+      <div style="display: flex; align-items: center;">${botones}</div>
+
+
+    </div>
+  </div>
+
+  <!-- DERECHA: Mapa cuadrado -->
+  <div style="width: 220px; min-width: 220px;">
+    
+    <div id="mapaNegocio" style="width: 100%; height: 220px; border-radius:12px; border: 2px solid #00E0FF;"></div>
+  </div>
+</div>
+   <div class="bloque"><h2>Galería</h2><div class="galeria">${galeria}</div></div>
+    <div class="bloque"><h2>Descripción</h2><div>${descripcion}</div></div>
+    <div class="bloque"><h2>Actividades</h2><ul style="padding-left:20px;margin:0;">${actividades}</ul></div>
+    <div class="bloque"><h2>Horarios</h2>${horarios}</div>
+    <div class="bloque"><h2>Ofertas y precios</h2>${ofertas}</div>
+ 
+   ${new URLSearchParams(window.location.search).get('embed') !== 'true'
+  ? `<button class="volver" onclick="window.history.back()">← Volver</button>`
+  : ''}
+
+  `;
+
+  // Esperar un momento para asegurar que el div del mapa exista
+  setTimeout(() => {
+    if (typeof inicializarMapa === "function") {
+      inicializarMapa();
+    }
+  }, 100);
+}
+
+  window.onload = cargarNegocio;
+
+  function inicializarMapa() {
+  if (!window.negocioCoords) return;
+  const map = new google.maps.Map(document.getElementById("mapaNegocio"), {
+    center: window.negocioCoords,
+    zoom: 15,
+    disableDefaultUI: true,
+  });
+
+  new google.maps.Marker({
+    position: window.negocioCoords,
+    map: map,
+  });
+}
+
+ // Usuario conectado en el header
+    auth.onAuthStateChanged(async user => {
+      const usuarioArea = document.getElementById('usuarioArea');
+      if (!usuarioArea) return;
+      if (user) {
+        // Busca los datos del negocio
+        let negocio = null;
+        try {
+          const doc = await db.collection('negocios').doc(user.uid).get();
+          negocio = doc.exists ? doc.data() : null;
+        } catch (e) { negocio = null; }
+
+        // Logo o iniciales
+        let avatarHtml = '';
+        if (negocio && negocio.logoUrl) {
+          avatarHtml = `<img src="${negocio.logoUrl}" alt="Logo negocio">`;
+        } else if (negocio && negocio.nombre) {
+          const iniciales = negocio.nombre.split(' ').map(p => p[0]).join('').substring(0,2).toUpperCase();
+          avatarHtml = iniciales;
+        } else {
+          avatarHtml = '<i class="fa fa-user"></i>';
+        }
+
+        usuarioArea.innerHTML = `
+          <div class="usuario-menu" id="usuarioMenu">
+            <div class="usuario-avatar" id="usuarioAvatar">${avatarHtml}</div>
+            <div class="usuario-toggle" id="usuarioToggle">&#9660;</div>
+            <div class="usuario-dropdown" id="usuarioDropdown">
+              <a href="panel-negocio.html">Ir a panel</a>
+              <button onclick="cerrarSesion()">Cerrar sesión</button>
+            </div>
+          </div>
+        `;
+
+        // Toggle menú
+        const menu = document.getElementById('usuarioMenu');
+        const toggle = document.getElementById('usuarioToggle');
+        toggle.onclick = () => {
+          menu.classList.toggle('open');
+        };
+        // Cerrar menú al hacer click fuera
+        document.addEventListener('click', function(e) {
+          if (!menu.contains(e.target)) menu.classList.remove('open');
+        });
+      } else {
+        usuarioArea.innerHTML = '';
+      }
+    });
+
+    function abrirModalRedes() {
+  const redesHtml = [];
+  const data = window.negocioData;
+  if (data.web) redesHtml.push(`<p><a href="${data.web}" target="_blank">🌐 Sitio web</a></p>`);
+  if (data.instagram) redesHtml.push(`<p><a href="${data.instagram}" target="_blank">📸 Instagram</a></p>`);
+  if (data.facebook) redesHtml.push(`<p><a href="${data.facebook}" target="_blank">📘 Facebook</a></p>`);
+  if (data.twitter) redesHtml.push(`<p><a href="${data.twitter}" target="_blank">🐦 Twitter/X</a></p>`);
+  if (data.tiktok) redesHtml.push(`<p><a href="${data.tiktok}" target="_blank">🎵 TikTok</a></p>`);
+  if (data.youtube) redesHtml.push(`<p><a href="${data.youtube}" target="_blank">📺 YouTube</a></p>`);
+  document.getElementById("contenidoRedes").innerHTML = redesHtml.join("");
+  document.getElementById("modalRedes").classList.add("activo");
+}
+
+function cerrarModalRedes() {
+  document.getElementById("modalRedes").classList.remove("activo");
+}
+
+function abrirModalContacto() {
+  const data = window.negocioData;
+  let html = '';
+  if (data.telefonoVisible) {
+    html += `<p>📞 <a href="tel:${data.telefonoVisible}">${data.telefonoVisible}</a></p>`;
+  }
+  if (data.emailVisible) {
+    html += `<p>✉️ <a href="mailto:${data.emailVisible}">${data.emailVisible}</a></p>`;
+  }
+  if (!html) html = "<p>Sin información disponible.</p>";
+  document.getElementById("contenidoContacto").innerHTML = html;
+  document.getElementById("modalContacto").classList.add("activo");
+}
+
+function cerrarModalContacto() {
+  document.getElementById("modalContacto").classList.remove("activo");
+}
+
+function abrirImagenModal(url) {
+  const modal = document.getElementById("modalImagen");
+  const img = document.getElementById("imagenAmpliada");
+  img.src = url;
+  modal.classList.add("activo");
+}
+
+function cerrarImagenModal() {
+  document.getElementById("modalImagen").classList.remove("activo");
+}
+
+// Mostrar modal de carga inicial por 2 segundos
+window.addEventListener('DOMContentLoaded', () => {
+  const modal = document.getElementById('modalCargaInicial');
+  setTimeout(() => {
+    modal.style.display = 'none';
+  }, 2000);
+});
+
+</script>
+
+<script async defer src="https://maps.googleapis.com/maps/api/js?key=AIzaSyCtB18O_bqJS1QLIlAw2F8LX0GR1R-AtvM&callback=inicializarMapa"></script>
+
+<div class="modal" id="modalRedes">
+  <div class="modal-content">
+    <h2>Redes del profesional</h2>
+    <div id="contenidoRedes"></div>
+    <div class="modal-buttons">
+      <button class="btn cancelar" onclick="cerrarModalRedes()">Cerrar</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal" id="modalContacto">
+  <div class="modal-content">
+    <h2>Datos de contacto</h2>
+    <div id="contenidoContacto"></div>
+    <div class="modal-buttons">
+      <button class="btn cancelar" onclick="cerrarModalContacto()">Cerrar</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal" id="modalImagen">
+  <div class="modal-content" style="background: none; padding: 0; box-shadow: none; max-width: 90vw;">
+    <img id="imagenAmpliada" src="" alt="Imagen ampliada" style="max-width: 90vw; max-height: 80vh; border-radius: 12px; border: 4px solid #00E0FF;">
+   <div class="modal-buttons" style="margin-top: 16px; justify-content: center;">
+  <button class="btn-gradiante" onclick="cerrarImagenModal()">Cerrar</button>
+</div>
+
+  </div>
+</div>
+
+<!-- Modal de carga inicial -->
+<!-- Modal de carga inicial -->
+<div id="modalCargaInicial" style="
+  position: fixed;
+  top: 0; left: 0;
+  width: 100vw; height: 100vh;
+  background: rgba(0, 0, 0, 0.85);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  font-family: 'Arial Black', Arial, sans-serif;
+  text-align: center;
+  flex-direction: column;
+">
+  <div style="
+    background: #1f1f2b;
+    padding: 30px 50px;
+    border-radius: 20px;
+    box-shadow:
+      0 0 5px #00e0ff,
+      0 0 15px #00ffb3,
+      0 0 20px rgba(0, 255, 255, 0.3);
+    border: 3px solid transparent;
+    border-image: linear-gradient(90deg, #00E0FF, #00FF85, #1A6AFF) 1;
+  ">
+    <i class="fas fa-spinner fa-spin" style="font-size: 36px; margin-bottom: 20px; color: #00E0FF;"></i><br>
+    <span style="
+      background: linear-gradient(90deg, #00E0FF, #00FF85, #1A6AFF);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      font-size: 1.1rem;
+      font-weight: bold;
+    ">
+      Cargando perfil...
+    </span>
+  </div>
+</div>
+
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const params = new URLSearchParams(window.location.search);
+    const embed = params.get('embed');
+
+    if (embed === 'true') {
+  const header = document.querySelector('header');
+  const footer = document.querySelector('footer');
+  if (header) header.style.display = 'none';
+  if (footer) footer.style.display = 'none';
+
+  const main = document.querySelector('main') || document.body;
+  main.style.marginTop = '0';
+
+  const botonVolver = document.querySelector('.volver');
+  if (botonVolver) botonVolver.style.display = 'none';
+}
+
+  });
+</script>
+<style>
+  body.embed-mode header,
+  body.embed-mode footer {
+    display: none !important;
+  }
+  body.embed-mode {
+    margin-top: 0 !important;
+    padding-top: 0 !important;
+  }
+</style>
+<script>
+  // Si en la URL hay ?embed=true, añadimos una clase al body
+  if (window.location.search.includes('embed=true')) {
+    document.body.classList.add('embed-mode');
+  }
+</script>
+
+<footer>
+  <div style="text-align: center; padding: 20px; color: white;">
+      <a href="contacto.html">Contacto</a> |
+      <a href="faq.html">FAQ</a> |
+      <a href="terminos.html">Términos y Condiciones</a> |
+      <a href="privacidad.html">Política de Privacidad</a> |
+      <a href="cookies.html">Política de Cookies</a> |
+    <p style="font-size: 0.9em; color: #ccc; margin-top: 40px;">HacerDeporte.es © 2025 – Todos los derechos reservados.</p>
+  </div>
+</footer>
+
+<!-- BANNER DE COOKIES -->
+<div id="bannerCookies" style="position: fixed; bottom: 0; left: 0; right: 0; background: #111827; color: white; padding: 20px; text-align: center; font-size: 14px; box-shadow: 0 -2px 10px rgba(0,224,255,0.3); z-index: 9999;">
+  Este sitio utiliza cookies para mejorar tu experiencia. Puedes <a href="cookies.html" style="color: #00e0ff; text-decoration: underline;">leer nuestra política de cookies</a>.
+  <br><br>
+  <button id="btnAceptarCookies" style="background: #00e0ff; color: black; padding: 8px 16px; border-radius: 6px; border: none; font-weight: bold; cursor: pointer;">Aceptar</button>
+  <button id="btnRechazarCookies" style="background: transparent; color: white; padding: 8px 16px; border: 1px solid #555; border-radius: 6px; margin-left: 10px; cursor: pointer;">Rechazar</button>
+</div>
+
+<script>
+  function activarAnalytics() {
+    const scriptGA = document.createElement('script');
+    scriptGA.setAttribute('async', '');
+    scriptGA.src = 'https://www.googletagmanager.com/gtag/js?id=G-KVZQ0XGQPF';
+    document.head.appendChild(scriptGA);
+
+    const inlineGA = document.createElement('script');
+    inlineGA.innerHTML = `
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-KVZQ0XGQPF');
+    `;
+    document.head.appendChild(inlineGA);
+  }
+
+  document.addEventListener("DOMContentLoaded", function () {
+    const banner = document.getElementById("bannerCookies");
+    const aceptarBtn = document.getElementById("btnAceptarCookies");
+    const rechazarBtn = document.getElementById("btnRechazarCookies");
+    const consentimiento = localStorage.getItem("cookiesConsentimiento");
+
+    if (!consentimiento) {
+      banner.style.display = "block";
+    } else if (consentimiento === "aceptado") {
+      activarAnalytics();
+    }
+
+    aceptarBtn.addEventListener("click", function () {
+      localStorage.setItem("cookiesConsentimiento", "aceptado");
+      activarAnalytics();
+      banner.style.display = "none";
+    });
+
+    rechazarBtn.addEventListener("click", function () {
+      localStorage.setItem("cookiesConsentimiento", "rechazado");
+      banner.style.display = "none";
+    });
+  });
+</script>
+
+</body>
+</html>

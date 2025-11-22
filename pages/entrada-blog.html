@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Entrada de Blog - HacerDeporte.es</title>
+    <link rel="icon" href="../public/favicon.ico" type="image/x-icon">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_ES">
+  <meta property="og:site_name" content="HacerDeporte.es">
+  <meta property="og:title" content="Buscar gimnasios y centros deportivos | HacerDeporte.es">
+  <meta property="og:description" content="Encuentra y compara gimnasios, centros deportivos y profesionales cerca de ti. Filtra por actividad y ciudad y contacta gratis.">
+  <meta property="og:url" content="https://www.hacerdeporte.es/pages/buscarnegocios.html">
+  <meta property="og:image" content="https://www.hacerdeporte.es/img/og/hacerdeporte-buscador-1200x630.webp">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Directorio de gimnasios y centros deportivos en España">
+
+  <!-- Twitter Cards -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Buscar gimnasios y centros deportivos | HacerDeporte.es">
+  <meta name="twitter:description" content="Encuentra y compara gimnasios, centros deportivos y profesionales cerca de ti.">
+  <meta name="twitter:image" content="https://www.hacerdeporte.es/img/og/hacerdeporte-buscador-1200x630.webp">
+  <!-- <meta name="twitter:site" content="@HacerDeporteES"> -->
+
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/choices.js/public/assets/styles/base.min.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/choices.js/public/assets/styles/choices.min.css" />
+  <script src="https://cdn.jsdelivr.net/npm/choices.js/public/assets/scripts/choices.min.js"></script>
+  <link rel="stylesheet" href="../estilos/estilos.css"> <!-- Usa el mismo CSS inline o externo -->
+
+</head>
+<body>
+
+  <header>
+    <div class="header-content">
+      <a href="../index.html" class="logo gradiante-texto">HacerDeporte.Es</a>
+      <button class="menu-toggle" id="menuToggle">
+        <i class="fas fa-bars" aria-hidden="true"></i>
+        <span class="visually-hidden"></span>
+      </button>
+      <nav id="menuPrincipal">
+        <a href="../index.html">Inicio</a>
+        <a href="buscarnegocios.html">Negocios</a>
+        <a href="blog.html">Blog</a>
+        <a href="registro-negocio.html" id="enlaceRegistro">Registrarse</a>
+        <a href="login.html" id="enlaceLogin">Login</a>
+      </nav>
+
+          <div id="usuarioArea" style="position:relative;"></div>
+
+    </div>
+  </header>
+
+  <div class="container-blog">
+    <div class="explicacion-entrada">
+      <h1 class="titulo-destacado gradiante-texto" id="tituloEntrada">Entrada del Blog</h1>
+      <h2 class="subtitulo gradiante-texto">Información completa y consejos útiles</h2>
+    </div>
+
+    <div class="blog-box" id="contenidoEntrada">
+      <!-- Se rellenará con JS -->
+    </div>
+
+    <div class="slider-titulo">
+      <h2 class="gradiante-texto">También te puede interesar</h2>
+    </div>
+
+    <div class="slider-entradas" id="sliderEntradas">
+      <!-- Se rellena por JS -->
+    </div>
+  </div>
+
+
+
+
+<footer>
+  <div style="text-align: center; padding: 20px; color: white;">
+      <a href="contacto.html">Contacto</a> |
+      <a href="faq.html">FAQ</a> |
+      <a href="terminos.html">Términos y Condiciones</a> |
+      <a href="privacidad.html">Política de Privacidad</a> |
+      <a href="cookies.html">Política de Cookies</a> |
+    <p style="font-size: 0.9em; color: #ccc; margin-top: 40px;">HacerDeporte.es © 2025 – Todos los derechos reservados.</p>
+  </div>
+</footer>
+
+
+<!-- CARGA DE FIREBASE -->
+<script src="https://www.gstatic.com/firebasejs/10.1.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.1.0/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.1.0/firebase-firestore-compat.js"></script>
+
+
+<script>
+  const firebaseConfig = {
+    apiKey: "AIzaSyDuwFvZTNedb4qtcAealdHw7PILMepeWSg",
+    authDomain: "hacerdeporte-eb4f7.firebaseapp.com",
+    projectId: "hacerdeporte-eb4f7",
+    storageBucket: "hacerdeporte-eb4f7.firebasestorage.app",
+    messagingSenderId: "201794238755",
+    appId: "1:201794238755:web:2bbca4fba44cb8bd15b496"
+  };
+
+  firebase.initializeApp(firebaseConfig);
+  const db = firebase.firestore();
+  const auth = firebase.auth();
+
+  // Esperar a que el DOM esté listo
+  window.addEventListener("DOMContentLoaded", () => {
+    auth.onAuthStateChanged(async user => {
+      const enlaceRegistro = document.getElementById('enlaceRegistro');
+      const enlaceLogin = document.getElementById('enlaceLogin');
+      const usuarioArea = document.getElementById('usuarioArea');
+
+      if (user) {
+        if (enlaceRegistro) enlaceRegistro.style.display = 'none';
+        if (enlaceLogin) enlaceLogin.style.display = 'none';
+
+        let negocio = null;
+        try {
+          const doc = await db.collection('negocios').doc(user.uid).get();
+          negocio = doc.exists ? doc.data() : null;
+        } catch (e) {
+          negocio = null;
+        }
+
+        let avatarHtml = '';
+        if (negocio && negocio.logoUrl) {
+          avatarHtml = `<img src="${negocio.logoUrl}" alt="Logo negocio">`;
+        } else if (negocio && negocio.nombre) {
+          const iniciales = negocio.nombre.split(' ').map(p => p[0]).join('').substring(0,2).toUpperCase();
+          avatarHtml = iniciales;
+        } else {
+          avatarHtml = '<i class="fa fa-user"></i>';
+        }
+
+        if (usuarioArea) {
+          usuarioArea.innerHTML = `
+            <div class="usuario-menu" id="usuarioMenu">
+              <div class="usuario-avatar" id="usuarioAvatar">${avatarHtml}</div>
+              <div class="usuario-toggle" id="usuarioToggle">&#9660;</div>
+              <div class="usuario-dropdown" id="usuarioDropdown">
+                <a href="panel-negocio.html">Ir a panel</a>
+                <button onclick="cerrarSesion()">Cerrar sesión</button>
+              </div>
+            </div>
+          `;
+
+          const menu = document.getElementById('usuarioMenu');
+          const toggle = document.getElementById('usuarioToggle');
+          toggle.onclick = () => {
+            menu.classList.toggle('open');
+          };
+          document.addEventListener('click', function(e) {
+            if (!menu.contains(e.target)) menu.classList.remove('open');
+          });
+        }
+
+      } else {
+        if (enlaceRegistro) enlaceRegistro.style.display = 'inline-block';
+        if (enlaceLogin) enlaceLogin.style.display = 'inline-block';
+        if (usuarioArea) usuarioArea.innerHTML = '';
+      }
+    });
+
+    window.cerrarSesion = function () {
+      auth.signOut().then(() => {
+        window.location.href = "index.html";
+      });
+    };
+  });
+</script>
+
+
+<script>
+  const entradasBlog = [
+     {
+    id: 1,
+    titulo: "¿Cómo elegir el gimnasio ideal?",
+    imagen: "../img/blog1.jpg",
+    contenido: `
+Elegir el gimnasio perfecto no es cualquier cosa, ¡que esto no es como elegir entre salmorejo o gazpacho! Si vas a sudar la gota gorda, que al menos sea en un sitio donde te sientas a gusto. Aquí te dejo una guía con arte para que no te arrepientas al mes (como con los propósitos de enero).
+
+**1. Ubicación: que esté “a un paso”**  
+Lo ideal es que esté cerquita de tu casa o del curro. Si tienes que coger el coche, el metro y una piragua para llegar... apaga y vámonos. Cuanto más cerca, menos excusas. ¡Vamos, que te cuesta menos ir al gimnasio que a por el pan!
+
+**2. ¿Qué se entrena ahí?**  
+No todos los gimnasios son iguales. ¿Te va más el yoga con incienso o prefieres levantar hierros como si fueras Hulk en feria? Asegúrate de que el sitio tenga lo que te mola: clases, pesas, boxeo, Zumba o lo que te dé la vida.
+
+**3. Horarios que no te hagan sudar antes de entrenar**  
+Mira bien los horarios. Que no te pase como a Manolo, que se apuntó a uno que abría a las 6 de la mañana... ¡y él se acuesta a las 5! Si trabajas todo el día, que al menos puedas ir por la tarde sin pelearte con el reloj.
+
+**4. Las máquinas: que no estén en el museo**  
+Da una vueltecita por allí: ¿las máquinas funcionan o crujen como la puerta del trastero? ¿Hay pesas suficientes o hay que hacer cola como en la pescadería un viernes? Que esté bien equipado es básico.
+
+**5. Limpieza: que no huela a tigre**  
+Importantísimo. Que no parezca el vestuario del Betis tras un derbi. Revisa duchas, baños, salas... y que huela más a eucalipto que a humanidad.
+
+**6. Ambiente: gente apañá y con buen rollo**  
+Un gimnasio con gente simpática y monitores que no te miren como si les debieras dinero, es gloria bendita. Algunos incluso montan retos, quedadas o clases especiales que te animan a volver.
+
+**7. Precio: que no te de un síncope**  
+Haz cuentas y que no te claven. Ojo con matrículas, permanencias o cláusulas más chungas que un contrato de telefonía. Si te dan flexibilidad, mejor que mejor.
+
+**8. Clase de prueba: ¡tira pa’ dentro!**  
+No te cortes, pide una clase de prueba. Si allí te tratan como en casa y no te sientes más perdido que un pulpo en un garaje, puede que hayas encontrado tu templo del sudor.
+
+**En resumen:**  
+Busca un gimnasio que se adapte a ti como un guante de feria. Que te pille cerca, te motive, tenga buen ambiente y no te saque el sueldo. Y si encima ponen musiquita buena, ¡eso ya es gloria bendita!
+
+    `.trim()
+  },
+  {
+    id: 2,
+    titulo: "Top 5 apps para deportistas",
+    imagen: "../img/blog2.jpg",
+    contenido: `
+Hoy en día, el móvil puede ser tu mejor compañero de entreno (bueno, siempre que no te pases más tiempo mirándolo que moviéndote). Estas apps no solo te ayudarán a llevar el control de tu actividad, sino que también te motivarán a superarte día a día. Aquí van nuestras cinco favoritas:
+
+**1. Strava**  
+La reina de las apps para correr, pedalear y hasta caminar con estilo. Registra tus rutas, analiza tus tiempos y compite con otros usuarios. Ojo: engancha más que el pan con aceite.
+
+**2. MyFitnessPal**  
+Ideal para llevar un control de lo que comes (y no engañarte diciendo que solo fue “un trocito” de tarta). Puedes escanear alimentos, calcular calorías y crear tu plan según tus objetivos.
+
+**3. Nike Training Club**  
+Entrenamientos dirigidos por profesionales, con rutinas para todos los niveles. Desde yoga hasta HIIT, hay de todo. Y lo mejor: ¡mucho contenido es gratis!
+
+**4. Adidas Running (antes Runtastic)**  
+Perfecta para runners. Marca tus objetivos, sigue tu evolución y, si quieres, deja que una voz te anime mientras corres (como si te estuviera gritando tu madre desde el balcón).
+
+**5. Fitbod**  
+Una joya para los amantes del gym. Crea entrenamientos personalizados según tu nivel, tus metas y el material que tengas a mano. Si eres de los que dicen “no sé qué entrenar hoy”, esta app es para ti.
+
+**Conclusión:**  
+Estas apps no harán las sentadillas por ti, pero sí te harán el camino más fácil, entretenido y organizado. Elige la que mejor se adapte a tu estilo y... ¡a moverse, que el sofá no adelgaza!
+    `.trim()
+  },
+ {
+  id: 3,
+  titulo: "Errores comunes al iniciar en fitness",
+  imagen: "../img/blog3.jpg",
+  contenido: `
+Empezar en el mundo del fitness es una gran decisión, pero ojo, que la motivación no lo es todo. Muchos comienzan con ganas y acaban con agujetas... del alma. Aquí te contamos los errores más típicos al empezar (para que no tropieces con las mismas mancuernas):
+
+**1. No calentar ni estirar: error de principiante**  
+Llegar al gimnasio y lanzarte a las pesas sin calentar es como arrancar un coche en cuesta sin freno de mano: puede salir mal. Dedica al menos 5-10 minutos a activar el cuerpo y otros tantos a estirar al final. Tu espalda y tus rodillas te lo agradecerán.
+
+**2. Entrenar sin planificación**  
+Ir al gym sin saber qué vas a hacer es como ir al supermercado sin lista: acabas con lo que no necesitas. Ten un plan, aunque sea básico: qué músculos trabajas, cuántas repeticiones, qué días descansas... Organizarte es medio camino hecho.
+
+**3. Compararte con otros**  
+No eres ni el que levanta 100 kilos, ni el que hace dominadas a una mano. Eres tú, y eso está bien. Cada cuerpo es diferente. Si te comparas con los demás, acabarás frustrado… y con agujetas hasta en las pestañas.
+
+**4. Saltarte el descanso**  
+Más no siempre es mejor. El descanso es parte del proceso. Entrenar siete días a la semana sin parar solo te lleva a lesiones y cansancio eterno. Dormir bien y tomarte días libres también es entrenar.
+
+**5. Dietas milagro y cero paciencia**  
+Pensar que en dos semanas vas a tener abdominales como el de la portada del gimnasio es... optimismo de más. El progreso lleva tiempo. Nada de dejar de comer pan o hacer dietas de solo piña. Come bien, con cabeza, y no te obsesiones.
+
+**6. Usar peso sin técnica**  
+Si te lanzas a levantar más peso del que puedes controlar, solo conseguirás lesionarte o dar más espectáculo que rendimiento. Primero, técnica. Después, el peso subirá solo (bueno, casi solo).
+
+**Conclusión:**  
+El fitness no es una carrera de velocidad, es una maratón. Aprende, escucha a tu cuerpo y no te desanimes. Equivocarse es parte del camino, pero con estos consejos, al menos evitarás los clásicos. ¡Ánimo, que estás empezando algo grande!
+  `.trim()
+},
+
+{
+  id: 4,
+  titulo: "Clínicas deportivas: cuándo acudir",
+  imagen: "../img/blog4.jpg",
+  contenido: `
+Sabemos que a veces cuesta pedir ayuda, sobre todo si vienes del “yo me curo solo con hielo y paciencia”, pero las clínicas deportivas están para eso: ayudarte a seguir entrenando sin hacerle un homenaje al dolor. Aquí te contamos cuándo es buena idea dejar el orgullo en casa y visitar una.
+
+**1. Lesiones que van y vienen (y vuelven a ir)**  
+Si tienes una molestia que aparece más veces que tu cuñado en Navidad, ya toca mirársela. Dolor de rodilla, tobillos que se resienten o espalda que se queja cada vez que haces una sentadilla… eso no es normal. Las clínicas deportivas te ayudan a identificar el problema y a tratarlo desde la raíz.
+
+**2. Recuperación post-lesión**  
+Una vez que te lesionas, volver a entrenar no es tan fácil como “me siento bien, pues ya entreno otra vez”. Sin una buena recuperación y plan de readaptación, puedes recaer. En una clínica te marcarán el ritmo adecuado, aunque no te guste ir despacio (spoiler: mejor lento que roto).
+
+**3. Valoraciones biomecánicas**  
+¿Sientes que corres raro? ¿Te duelen las caderas al pedalear? ¿Te chirría algo al saltar? A veces el problema no es la zapatilla, sino cómo te mueves. En las clínicas hacen estudios biomecánicos que detectan desequilibrios y fallos posturales para prevenir lesiones.
+
+**4. Preparación física personalizada**  
+Si te estás preparando para una carrera, un reto deportivo o simplemente quieres entrenar mejor y con cabeza, en la clínica te pueden diseñar un plan adaptado a tu cuerpo, tu nivel y tus objetivos. Nada de copiar la rutina del vecino cachas.
+
+**5. Fisioterapia deportiva de verdad**  
+Un buen fisio no solo te da un masaje y te pone una tirita. Te evalúa, trata y previene. Y si es especialista en deporte, sabrá exactamente lo que necesitas para seguir rindiendo sin machacarte.
+
+**Conclusión:**  
+Ir a una clínica deportiva no es solo para profesionales o deportistas de élite. Es para cualquiera que quiera entrenar con salud, corregir errores, recuperarse bien y cuidarse de verdad. Tu cuerpo es tu herramienta principal, ¡dale el mantenimiento que se merece!
+  `.trim()
+}
+,
+{
+  id: 5,
+  titulo: "Equipamiento deportivo para casa",
+  imagen: "../img/blog5.jpg",
+  contenido: `
+¿No tienes tiempo para ir al gimnasio o simplemente prefieres entrenar en pijama? No pasa nada. Montarte tu propio rincón fitness en casa no requiere hipotecarte ni tirar tabiques. Aquí te contamos qué necesitas para empezar (y no acabar usando la esterilla solo para echar la siesta).
+
+**1. Esterilla: tu mejor aliada**  
+Es el suelo oficial del entrenamiento casero. Sirve para yoga, abdominales, estiramientos o cualquier rutina sin que te dejes las lumbares en el intento. Además, si es antideslizante, mejor, que nadie quiere resbalar en la segunda plancha.
+
+**2. Bandas elásticas: pequeñas pero matonas**  
+Ocupan poco, cuestan menos y sirven para todo: tonificar piernas, glúteos, brazos, espalda… Vamos, que te sacan agujetas sin necesidad de mancuernas. Son como el alioli: lo ponen todo más intenso.
+
+**3. Mancuernas ajustables o juegos de pesas**  
+Si quieres ganar fuerza, aquí no hay escapatoria: necesitas peso. Las mancuernas ajustables te permiten cambiar de carga fácilmente y sin llenar el salón de hierros. Y si ya tienes un par, con eso puedes montar una rutina digna.
+
+**4. Cuerda de saltar: cardio sin moverte del sitio**  
+Saltas, sudas y te pones en forma. Es barata, efectiva y ocupa menos que una silla. Solo asegúrate de no hacerlo al lado del jarrón de tu madre (experiencia propia, no preguntes).
+
+**5. Rueda abdominal o sliders (si quieres ponerte serio)**  
+No son imprescindibles, pero si quieres retar tu core como Dios manda, te vendrán de perlas. La rueda abdominal parece inofensiva… hasta que la pruebas. Avisado quedas.
+
+**6. Altavoces o auriculares: tu motivación extra**  
+Vale, no es material deportivo, pero un buen temazo puede hacer que termines esa serie de burpees que ibas a saltarte. La música no hace milagros, pero casi.
+
+**Consejillo final:**  
+Empieza poco a poco. No hace falta montarte un gimnasio completo de golpe. Con estos básicos ya puedes entrenar fuerza, cardio, flexibilidad y resistencia sin salir de casa… ni de las zapatillas de andar por casa. ¡A darle caña!
+  `.trim()
+}
+,
+{
+  id: 6,
+  titulo: "Nutrición básica para atletas",
+  imagen: "../img/blog6.jpg",
+  contenido: `
+No importa si corres maratones, haces crossfit o simplemente te mueves más que antes: comer bien es tan importante como entrenar. Sin una buena base nutricional, tu rendimiento se queda cojo (como cuando haces pierna un día y ya nunca más). Aquí tienes las claves básicas de una nutrición deportiva sensata:
+
+**1. Hidratación: el agua es tu mejor suplemento**  
+Parece obvio, pero muchos lo olvidan. Beber agua antes, durante y después del ejercicio es esencial. Si sudas como si hubieras salido de la sauna, no vale con un par de sorbitos. Y si el entreno es largo, algún extra con electrolitos te vendrá genial.
+
+**2. Proteínas: tus obreros musculares**  
+Las proteínas ayudan a reparar y construir músculo. Puedes obtenerlas de carne, pescado, huevos, legumbres o suplementos como el famoso batido de proteína (ese que sabe a vainilla… más o menos). No se trata de hincharse a pollo, sino de cubrir tus necesidades diarias.
+
+**3. Carbohidratos: gasolina para rendir**  
+Son tu fuente principal de energía, sobre todo si entrenas fuerte. Apuesta por los carbohidratos complejos: avena, arroz integral, pasta, patatas, frutas... Olvídate del mito de que los “carbos engordan”: lo que engorda es comer de más y moverse de menos.
+
+**4. Grasas saludables: no todas son el coco malo**  
+Aguacate, frutos secos, aceite de oliva, pescado azul… son grasas buenas que tu cuerpo necesita para funcionar bien, producir hormonas y absorber vitaminas. No les tengas miedo (pero tampoco te comas medio bote de crema de cacahuete “por salud”).
+
+**5. Alimentación post-entreno: recupera como un pro**  
+Tras entrenar, tu cuerpo necesita reponer lo perdido. Una buena combinación de proteínas y carbohidratos ayuda a reconstruir músculo y recuperar energía. No hace falta comerse un banquete, pero sí algo más que un café solo.
+
+**6. Suplementos: solo si los necesitas**  
+Antes de llenarte el cajón de botes, asegúrate de que tu dieta ya es buena. Los suplementos están bien, pero no hacen magia. Consulta con un nutricionista si de verdad los necesitas. Y si tomas creatina, tranquilo: no vas a convertirte en Hulk (aunque igual entrenas con más ganas).
+
+**Conclusión:**  
+Comer bien es parte del entrenamiento. No hace falta volverse loco ni pesar el brócoli, pero sí comer con cabeza. Si cuidas tu alimentación, tu cuerpo te lo va a agradecer... y tus entrenos también. ¡Buen provecho y buenos resultados!
+  `.trim()
+}
+
+  ];
+
+  const params = new URLSearchParams(window.location.search);
+  const id = parseInt(params.get("id"));
+  const entrada = entradasBlog.find(e => e.id === id);
+
+  const contenedor = document.getElementById("contenidoEntrada");
+  const tituloPagina = document.getElementById("tituloEntrada");
+
+  if (entrada) {
+    // Mostrar el título arriba
+    tituloPagina.textContent = entrada.titulo;
+
+    let contenidoPlano = entrada.contenido.trim();
+    const titulo = entrada.titulo.trim().toLowerCase();
+
+    // Eliminar el título del contenido si está al principio
+    const regexInicioTitulo = new RegExp(`^${titulo}[:\\-–—\\s"]*`, 'i');
+    contenidoPlano = contenidoPlano.replace(regexInicioTitulo, "").trim();
+
+    // Solo mostrar el contenido, sin imagen ni título repetido
+    const contenidoHTML = `
+  <h1 class="titulo-destacado gradiante-texto">${entrada.titulo}</h1>
+  ${formatearContenido(contenidoPlano)}
+`;
+contenedor.innerHTML = contenidoHTML;
+
+// Slider de otras entradas solo con imágenes
+const sliderContenedor = document.getElementById("sliderEntradas");
+const otrasEntradas = entradasBlog.filter(e => e.id !== id);
+
+otrasEntradas.forEach(entrada => {
+  const div = document.createElement("div");
+  div.className = "entrada-slider";
+  div.innerHTML = `<img src="../img/blog${entrada.id}.png" alt="Entrada ${entrada.id}">`;
+  div.addEventListener("click", () => {
+    window.location.href = `entrada-blog.html?id=${entrada.id}`;
+  });
+  sliderContenedor.appendChild(div);
+});
+
+  } else {
+    tituloPagina.textContent = "Entrada no encontrada";
+    contenedor.innerHTML = `<p style="color: #ff8080;">Lo sentimos, no se encontró esta entrada del blog.</p>`;
+  }
+
+  function formatearContenido(texto) {
+  // 1. Convertir títulos marcados con **n. Título** en <h2>
+  texto = texto.replace(/\n?\*\*(\d+\.\s.+?)\*\*/g, '<h2>$1</h2>');
+
+  // 2. Convertir **texto** en <strong>
+  texto = texto.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+
+  // 3. Convertir líneas dobles en párrafos
+  texto = texto.split(/\n\s*\n/).map(parrafo => `<p>${parrafo.trim()}</p>`).join('\n');
+
+  return texto;
+}
+
+</script>
+
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    const toggle = document.getElementById("menuToggle");
+    const menu = document.getElementById("menuPrincipal");
+
+    toggle.addEventListener("click", () => {
+      menu.classList.toggle("mostrar");
+    });
+
+    document.addEventListener("click", function (event) {
+      if (
+        menu.classList.contains("mostrar") &&
+        !menu.contains(event.target) &&
+        !toggle.contains(event.target)
+      ) {
+        menu.classList.remove("mostrar");
+      }
+    });
+
+    // Cerrar al hacer clic en enlace
+    document.querySelectorAll('#menuPrincipal a').forEach(link => {
+      link.addEventListener('click', () => {
+        menu.classList.remove('mostrar');
+      });
+    });
+  });
+
+
+</script>
+
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    const banner = document.getElementById("bannerCookies");
+    const btnAceptar = document.getElementById("btnAceptarCookies");
+    const btnRechazar = document.getElementById("btnRechazarCookies");
+
+    // Verificar si ya se aceptaron o rechazaron las cookies
+    const cookiesGuardadas = localStorage.getItem("cookiesHacerDeporte");
+    if (cookiesGuardadas === "aceptadas" || cookiesGuardadas === "rechazadas") {
+      banner.style.display = "none";
+    }
+
+    // Aceptar cookies
+    btnAceptar.addEventListener("click", () => {
+      localStorage.setItem("cookiesHacerDeporte", "aceptadas");
+      banner.style.display = "none";
+    });
+
+    // Rechazar cookies
+    btnRechazar.addEventListener("click", () => {
+      localStorage.setItem("cookiesHacerDeporte", "rechazadas");
+      banner.style.display = "none";
+    });
+  });
+</script>
+
+
+
+
+
+<!-- BANNER DE COOKIES -->
+<div id="bannerCookies" style="position: fixed; bottom: 0; left: 0; right: 0; background: #111827; color: white; padding: 20px; text-align: center; font-size: 14px; box-shadow: 0 -2px 10px rgba(0,224,255,0.3); z-index: 9999999;">
+  Este sitio utiliza cookies para mejorar tu experiencia. Puedes <a href="cookies.html" style="color: #00e0ff; text-decoration: underline;">leer nuestra política de cookies</a>.
+  <br><br>
+  <button id="btnAceptarCookies" style="background: #00e0ff; color: black; padding: 8px 16px; border-radius: 6px; border: none; font-weight: bold; cursor: pointer;">Aceptar</button>
+  <button id="btnRechazarCookies" style="background: transparent; color: white; padding: 8px 16px; border: 1px solid #555; border-radius: 6px; margin-left: 10px; cursor: pointer;">Rechazar</button>
+</div>
+
+<script src="/js/cookies.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,854 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Buscar gimnasios y centros deportivos | HacerDeporte.es</title>
+  <meta name="description" content="Encuentra gimnasios, centros deportivos y profesionales del deporte en tu ciudad. Busca, compara y contacta gratis en HacerDeporte.es.">
+
+  <!-- Canonical -->
+  <link rel="canonical" href="https://hacerdeporte.es/">
+
+  <!-- Icons (en raíz) -->
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <meta name="apple-mobile-web-app-title" content="HacerDeporte.es">
+  <meta name="application-name" content="HacerDeporte.es">
+  <meta name="theme-color" content="#0b0f1c">
+
+  <!-- Preconnect (opcionales) -->
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="preconnect" href="https://www.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://maps.googleapis.com" crossorigin>
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_ES">
+  <meta property="og:site_name" content="HacerDeporte.es">
+  <meta property="og:title" content="Buscar gimnasios y centros deportivos | HacerDeporte.es">
+  <meta property="og:description" content="Encuentra y compara gimnasios, centros deportivos y profesionales cerca de ti. Filtra por actividad y ciudad y contacta gratis.">
+  <meta property="og:url" content="https://hacerdeporte.es/">
+  <meta property="og:image" content="https://hacerdeporte.es/img/og/hacerdeporte-buscador-1200x630.webp">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Directorio de gimnasios y centros deportivos en España">
+
+  <!-- Twitter Cards -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Buscar gimnasios y centros deportivos | HacerDeporte.es">
+  <meta name="twitter:description" content="Encuentra y compara gimnasios, centros deportivos y profesionales cerca de ti.">
+  <meta name="twitter:image" content="https://hacerdeporte.es/img/og/hacerdeporte-buscador-1200x630.webp">
+  <meta name="twitter:image:alt" content="Directorio de gimnasios y centros deportivos en España">
+
+  <!-- CSS/JS UI -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="/estilos/estilos.css">
+  <script src="https://cdn.jsdelivr.net/npm/choices.js/public/assets/scripts/choices.min.js" defer></script>
+
+  <!-- Google Maps (solo Autocomplete en home) -->
+  <script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyCtB18O_bqJS1QLIlAw2F8LX0GR1R-AtvM&libraries=places&callback=initAutocomplete" async defer></script>
+
+  <!-- JSON-LD: Organization -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "HacerDeporte.es",
+    "url": "https://hacerdeporte.es",
+    "logo": "https://hacerdeporte.es/img/logo.webp",
+    "description": "Directorio de centros deportivos, gimnasios, clínicas y profesionales del deporte.",
+    "sameAs": [
+      "https://www.facebook.com/profile.php?id=61578957429459"
+    ]
+  }
+  </script>
+
+  <!-- JSON-LD: WebSite + SearchAction -->
+  <script type="application/ld+json">
+  {
+    "@context":"https://schema.org",
+    "@type":"WebSite",
+    "name":"HacerDeporte.es",
+    "url":"https://hacerdeporte.es",
+    "potentialAction":{
+      "@type":"SearchAction",
+      "target":"https://hacerdeporte.es/pages/buscarnegocios.html?ciudad={ciudad}&categoria={categoria}",
+      "query-input":"required name=ciudad, required name=categoria"
+    }
+  }
+  </script>
+
+  <!-- GA4 + Consent Mode (default denied) -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){ dataLayer.push(arguments); }
+    gtag('consent', 'default', {
+      ad_storage: 'denied',
+      analytics_storage: 'denied',
+      ad_user_data: 'denied',
+      ad_personalization: 'denied',
+      functionality_storage: 'granted',
+      security_storage: 'granted'
+    });
+  </script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-KVZQ0XGQPF"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      try {
+        if (localStorage.getItem('cookiesConsentimiento') === 'aceptado' && typeof gtag === 'function') {
+          gtag('consent', 'update', {
+            analytics_storage: 'granted',
+            ad_storage: 'denied',
+            ad_user_data: 'denied',
+            ad_personalization: 'denied'
+          });
+          gtag('js', new Date());
+          gtag('config', 'G-KVZQ0XGQPF', { anonymize_ip: true });
+        }
+      } catch(e){}
+    });
+  </script>
+</head>
+
+
+<body>
+  <header>
+    <div class="header-content">
+      <a href="index.html" class="logo gradiante-texto">HacerDeporte.Es</a>
+      <button class="menu-toggle" id="menuToggle">
+        <i class="fas fa-bars" aria-hidden="true"></i>
+        <span class="visually-hidden"></span>
+      </button>
+      <nav id="menuPrincipal">
+        <a href="index.html">Inicio</a>
+        <a href="/pages/buscarnegocios.html">Negocios</a>
+        <a href="/pages/blog.html">Blog</a>
+        <a href="/pages/registro-negocio.html" id="enlaceRegistro">Registrarse</a>
+        <a href="/pages/login.html" id="enlaceLogin">Login</a>
+      </nav>
+      <div id="usuarioArea" style="position:relative;"></div>
+    </div>
+  </header>
+
+  <main class="containerhome">
+    <section class="explicacion">
+      <h1 class="titulo-destacado">
+        Encuentra <span class="gradiante">gimnasios</span>, <span class="gradiante">clínicas</span>,
+        <span class="gradiante">tiendas deportivas</span>
+        y <span class="gradiante">profesionales del deporte</span> cerca de ti.
+      </h1>
+      <h2 class="subtitulo">Compara precios, servicios y reserva fácil.</h2>
+    </section>
+
+    <!-- 🔍 Buscador móvil -->
+    <section id="busqueda-movil" class="busqueda-movil">
+      <form onsubmit="buscarDesdeMovil(); return false;" role="search" aria-label="Buscador de centros y profesionales">
+        <div class="campo-ciudad">
+          <label for="ciudadInputMovil" class="visually-hidden">Ciudad</label>
+          <i class="fas fa-map-marker-alt" aria-hidden="true"></i>
+          <input type="text" id="ciudadInputMovil" name="ciudad" placeholder="¿En qué ciudad buscas?" autocomplete="off">
+        </div>
+
+        <div class="busqueda-opciones-movil">
+          <h2 class="titulo-opciones">¿Qué estás buscando?</h2>
+          <div class="grid-opciones-movil-index">
+            <div class="opcion" data-categoria="Gimnasio"><i class="fas fa-dumbbell"></i><span>Gimnasio</span></div>
+            <div class="opcion" data-categoria="Clínica"><i class="fas fa-clinic-medical"></i><span>Clínica</span></div>
+            <div class="opcion" data-categoria="Tienda"><i class="fas fa-store"></i><span>Tienda</span></div>
+            <div class="opcion" data-categoria="Centro de entrenamiento funcional"><i class="fas fa-running"></i><span>Entreno funcional</span></div>
+            <div class="opcion" data-categoria="Box de CrossFit"><i class="fas fa-dumbbell"></i><span>Box CrossFit</span></div>
+            <div class="opcion" data-categoria="Centro de actividades al aire libre"><i class="fas fa-tree"></i><span>Al aire libre</span></div>
+            <div class="opcion" data-categoria="Entrenador personal"><i class="fas fa-user"></i><span>Entrenador</span></div>
+            <div class="opcion" data-categoria="Estética"><i class="fas fa-star"></i><span>Estética</span></div>
+            <div class="opcion" data-categoria="Nutricionista"><i class="fas fa-apple-alt"></i><span>Nutricionista</span></div>
+            <div class="opcion" data-categoria="Monitor de pilates"><i class="fas fa-child"></i><span>Pilates</span></div>
+            <div class="opcion" data-categoria="Monitor de yoga"><i class="fas fa-leaf"></i><span>Yoga</span></div>
+            <div class="opcion" data-categoria="Preparador físico"><i class="fas fa-stopwatch"></i><span>Preparador</span></div>
+          </div>
+        </div>
+
+        <button class="boton-buscar-movil" type="submit">Buscar</button>
+
+        <p class="registro-negocio">
+          ¿Eres un negocio o profesional del deporte?
+          <a href="pages/registro-negocio.html">Da de alta tu negocio o tu actividad</a>
+        </p>
+      </form>
+      <div class="separador-gradiente-movil" aria-hidden="true"></div>
+    </section>
+
+    <!-- 🔎 Buscador escritorio -->
+    <section id="busqueda-escritorio" class="busqueda-escritorio">
+      <form onsubmit="buscarDesdeEscritorio(); return false;" role="search" aria-label="Buscador escritorio">
+        <div class="busqueda-escritorio-contenedor">
+          <div class="campo-ciudad">
+            <label for="ciudad" class="visualmente-oculto"></label>
+            <i class="fas fa-map-marker-alt" aria-hidden="true"></i>
+            <input type="text" id="ciudad" name="ciudad" placeholder="¿En qué ciudad buscas?" autocomplete="off">
+          </div>
+
+          <div class="bloque-busqueda">
+            <div class="grid-opciones-escritorio">
+              <div class="opcion" data-categoria="Gimnasio"><i class="fas fa-dumbbell"></i> Gimnasio</div>
+              <div class="opcion" data-categoria="Clínica"><i class="fas fa-clinic-medical"></i> Clínica</div>
+              <div class="opcion" data-categoria="Tienda"><i class="fas fa-store"></i> Tienda</div>
+
+              <div class="opcion" data-categoria="Centro de entrenamiento funcional"><i class="fas fa-running"></i> Entreno funcional</div>
+              <div class="opcion" data-categoria="Box de CrossFit"><i class="fas fa-dumbbell"></i> Box CrossFit</div>
+              <div class="opcion" data-categoria="Centro de actividades al aire libre"><i class="fas fa-tree"></i> Al aire libre</div>
+
+              <div class="opcion" data-categoria="Entrenador personal"><i class="fas fa-user"></i> Entrenador</div>
+              <div class="opcion" data-categoria="Fisioterapeuta"><i class="fas fa-user-md"></i> Fisioterapeuta</div>
+              <div class="opcion" data-categoria="Nutricionista"><i class="fas fa-apple-alt"></i> Nutricionista</div>
+
+              <div class="opcion" data-categoria="Monitor de yoga"><i class="fas fa-spa"></i> Yoga</div>
+              <div class="opcion" data-categoria="Preparador físico"><i class="fas fa-dumbbell"></i> Preparador</div>
+              <div class="opcion" data-categoria="Estética"><i class="fas fa-star"></i> Estética</div>
+
+              <button class="boton-buscar" type="submit">Buscar</button>
+            </div>
+          </div>
+
+          <p class="registro-negocio">
+            ¿Eres un negocio o profesional del deporte?
+            <a href="pages/registro-negocio.html">Da de alta tu negocio o tu actividad</a>
+          </p>
+        </div>
+      </form>
+    </section>
+
+    <!-- ⬇️ Bloque SEO informativo -->
+    <section class="texto-seo align-center" id="textoSeoHome">
+      <div class="seo-body">
+        <p><strong>Encuentra gimnasios, clínicas, tiendas deportivas y profesionales del deporte cerca de ti</strong> con filtros por ciudad, categoría y actividad.</p>
+
+        <p>
+          En <strong>HacerDeporte.es</strong> te ayudamos a localizar <strong>gimnasios</strong>,
+          <strong>centros deportivos</strong> y <strong>profesionales del deporte</strong> cerca de ti.
+          Busca por ciudad, categoría o actividad y contacta con entrenadores personales, fisioterapeutas,
+          nutricionistas, monitores de pilates y yoga, y más.
+        </p>
+        <p>
+          ¿Buscas un <strong>gimnasio con clases dirigidas</strong>, un <strong>centro de entrenamiento funcional</strong>
+          o actividades <strong>al aire libre</strong>? Compara servicios, precios, valoraciones y ubicación en el mapa.
+          Cada ficha incluye datos de contacto, ofertas y galería de fotos para decidir mejor.
+        </p>
+        <p>
+          Descubre opciones en <strong>Granada</strong>, <strong>Madrid</strong>, <strong>Barcelona</strong>,
+          <strong>Sevilla</strong>, <strong>Málaga</strong> y el resto de España.
+          Empieza ahora y encuentra tu actividad ideal para ponerte en forma.
+        </p>
+        <p>
+  Además, actualizamos a diario el directorio con nuevas altas y ofertas. Filtra por horarios de apertura, instalaciones (duchas, taquillas, parking) o servicios como fisioterapia, entrenamientos personales, pilates o yoga. Mira reseñas verificadas y localiza centros cercanos en el mapa. Comparar es gratis: guarda tus favoritos y contáctalos cuando quieras, siempre.
+</p>
+
+      </div>
+
+
+    </section>
+
+
+
+    <!-- 🏆 Negocios destacados -->
+    <section class="seccion-negocios">
+      <h2 class="destacados-title">Negocios destacados</h2>
+      <div class="slider-negocios-container">
+        <button class="slider-btn left" onclick="moverSlider(-1)">&#10094;</button>
+        <div class="slider-negocios-lista" id="sliderNegocios"></div>
+        <button class="slider-btn right" onclick="moverSlider(1)">&#10095;</button>
+      </div>
+    </section>
+
+    <div class="separador-gradiente-movil" aria-hidden="true"></div>
+
+    <!-- 📰 Blog y noticias -->
+    <section class="blog-grid">
+      <article class="blog-item">
+        <h3>Blog</h3>
+        <div id="blogEntradas" class="rss-noticias"></div>
+      </article>
+      <article class="blog-item">
+        <h3>Oferta</h3>
+        <div class="rss-noticias" id="productosAmazonAfiliados"></div>
+      </article>
+      <article class="blog-item blog-noticias">
+        <h3>Noticias</h3>
+        <div class="rss-noticias" id="rssNoticias"></div>
+      </article>
+    </section>
+  </main>
+
+  <footer>
+    <div style="text-align: center; padding: 20px; color: white;">
+      <a href="/pages/contacto.html">Contacto</a> |
+      <a href="/pages/faq.html">FAQ</a> |
+      <a href="/pages/terminos.html">Términos y Condiciones</a> |
+      <a href="/pages/privacidad.html">Política de Privacidad</a> |
+      <a href="/pages/cookies.html">Política de Cookies</a>
+      <div class="footer-social">
+  <a class="social-link fb"
+     href="https://www.facebook.com/profile.php?id=61578957429459"
+     target="_blank" rel="noopener noreferrer"
+     aria-label="Facebook de HacerDeporte.es">
+    <i class="fa-brands fa-facebook-f" aria-hidden="true"></i>
+    <span>Síguenos en Facebook</span>
+  </a>
+</div>
+
+      <p style="font-size: 0.9em; color: #ccc; margin-top: 40px;">HacerDeporte.es © 2025 – Todos los derechos reservados.</p>
+    </div>
+  </footer>
+
+  <!-- Firebase -->
+  <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-firestore-compat.js"></script>
+  <script>
+    const firebaseConfig = {
+      apiKey: "AIzaSyDuwFvZTNedb4qtcAealdHw7PILMepeWSg",
+      authDomain: "hacerdeporte-eb4f7.firebaseapp.com",
+      projectId: "hacerdeporte-eb4f7",
+      storageBucket: "hacerdeporte-eb4f7.firebasestorage.app",
+      messagingSenderId: "201794238755",
+      appId: "1:201794238755:web:2bbca4fba44cb8bd15b496"
+    };
+
+    firebase.initializeApp(firebaseConfig);
+    const db = firebase.firestore();
+    const auth = firebase.auth();
+
+    window.addEventListener("DOMContentLoaded", () => {
+      auth.onAuthStateChanged(async user => {
+        const enlaceRegistro = document.getElementById('enlaceRegistro');
+        const enlaceLogin = document.getElementById('enlaceLogin');
+        const usuarioArea = document.getElementById('usuarioArea');
+
+        if (user) {
+          if (enlaceRegistro) enlaceRegistro.style.display = 'none';
+          if (enlaceLogin) enlaceLogin.style.display = 'none';
+
+          let negocio = null;
+          try {
+            const doc = await db.collection('negocios').doc(user.uid).get();
+            negocio = doc.exists ? doc.data() : null;
+          } catch (e) { negocio = null; }
+
+          let avatarHtml = '';
+          if (negocio && negocio.logoUrl) {
+            avatarHtml = `<img src="${negocio.logoUrl}" alt="Logo negocio">`;
+          } else if (negocio && negocio.nombre) {
+            const iniciales = negocio.nombre.split(' ').map(p => p[0]).join('').substring(0,2).toUpperCase();
+            avatarHtml = iniciales;
+          } else {
+            avatarHtml = '<i class="fa fa-user"></i>';
+          }
+
+          if (usuarioArea) {
+            usuarioArea.innerHTML = `
+              <div class="usuario-menu" id="usuarioMenu">
+                <div class="usuario-avatar" id="usuarioAvatar">${avatarHtml}</div>
+                <div class="usuario-toggle" id="usuarioToggle">&#9660;</div>
+                <div class="usuario-dropdown" id="usuarioDropdown">
+                  <a href="pages/panel-negocio.html">Ir a panel</a>
+                  <button onclick="cerrarSesion()">Cerrar sesión</button>
+                </div>
+              </div>
+            `;
+            const menu = document.getElementById('usuarioMenu');
+            const toggle = document.getElementById('usuarioToggle');
+            toggle.onclick = () => menu.classList.toggle('open');
+            document.addEventListener('click', e => { if (!menu.contains(e.target)) menu.classList.remove('open'); });
+          }
+        } else {
+          if (enlaceRegistro) { enlaceRegistro.style.visibility = 'visible'; enlaceRegistro.style.position = 'static'; }
+          if (enlaceLogin) { enlaceLogin.style.visibility = 'visible'; enlaceLogin.style.position = 'static'; }
+          if (usuarioArea) usuarioArea.innerHTML = '';
+        }
+      });
+
+      window.cerrarSesion = function () {
+        auth.signOut().then(() => { window.location.href = "index.html"; });
+      };
+    });
+  </script>
+
+  <script>
+    // Flags de dispositivo
+    let esMovil = false, esTablet = false, esEscritorio = false;
+    function detectarDispositivo() {
+      const w = window.innerWidth;
+      esMovil = w <= 768;
+      esTablet = w > 768 && w <= 1024;
+      esEscritorio = w > 1024;
+      console.log("📱 Dispositivo:", esMovil ? "Móvil" : esTablet ? "Tablet" : "Escritorio");
+    }
+    detectarDispositivo();
+    window.addEventListener('resize', detectarDispositivo);
+
+    // —— GA helpers ——
+    function canTrack() {
+      return localStorage.getItem('cookiesConsentimiento') === 'aceptado' && typeof gtag === 'function';
+    }
+    function trackCategorySelect(cat, location) {
+      if (!canTrack()) return;
+      gtag('event', 'select_content', {
+        content_type: 'category',
+        item_id: cat,
+        location,
+        device_type: esMovil ? 'mobile' : (esTablet ? 'tablet' : 'desktop')
+      });
+    }
+
+    // === Helpers de clave/slug (añadir aquí) ===
+const toKey = s => (s||'')
+  .normalize('NFD').replace(/[\u0300-\u036f]/g,'')
+  .toLowerCase()
+  .replace(/[-_]+/g,' ')
+  .replace(/\s+/g,' ')
+  .trim();
+
+const toSlug = s => toKey(s).replace(/\s+/g,'-');
+
+
+// Buscar — escritorio (URL amigable)
+function buscarDesdeEscritorio() {
+  const ciudad = (document.getElementById('ciudad')?.value || '').trim();
+  const opcionSeleccionada = document
+    .querySelector('.grid-opciones-escritorio .opcion.seleccionada')
+    ?.getAttribute('data-categoria') || '';
+
+  // Helpers locales
+  const toKey = s => (s||'')
+    .normalize('NFD').replace(/[\u0300-\u036f]/g,'')
+    .toLowerCase()
+    .replace(/[-_]+/g,' ')
+    .replace(/\s+/g,' ')
+    .trim();
+  const toSlug = s => toKey(s).replace(/\s+/g,'-');
+
+  // GA4: evento de búsqueda
+  try {
+    if (canTrack()) {
+      gtag('event', 'search', {
+        search_term: ciudad || '(sin ciudad)',
+        category: opcionSeleccionada || '(todas)',
+        source: 'home_escritorio',
+        device_type: esMovil ? 'mobile' : (esTablet ? 'tablet' : 'desktop')
+      });
+    }
+  } catch(e){}
+
+  // Construir destino (siempre URL amigable cuando hay ciudad o categoría)
+  let destino = '';
+  const ciudadBase = ciudad ? toSlug(ciudad.split(',')[0].trim()) : 'todas';
+
+  if (opcionSeleccionada) {
+    const tipoRuta = categoriasProfesional.includes(opcionSeleccionada) ? 'profesionales' : 'negocios';
+    const categoriaSlug = toSlug(opcionSeleccionada);
+    destino = `${tipoRuta}/${ciudadBase}/${categoriaSlug}`;
+  } else if (ciudad) {
+    // Solo ciudad -> categoría "todas"
+    destino = `negocios/${ciudadBase}/todas`;
+  } else {
+    // Sin ciudad ni categoría -> cae a la página de búsqueda
+    destino = `pages/buscarnegocios.html`;
+  }
+
+  setTimeout(() => { window.location.href = destino; }, 120);
+  return false;
+}
+
+
+// Buscar — móvil (URL amigable)
+function buscarDesdeMovil() {
+  const input = document.getElementById('ciudadInputMovil');
+  const ciudad = (input?.value || '').trim();
+  const nodoSpan = document.querySelector('.grid-opciones-movil-index .opcion.seleccionada span');
+  const opcionSpan = nodoSpan?.textContent?.trim() || '';
+  const opcionSeleccionada = equivalenciasCategorias[opcionSpan] || opcionSpan;
+
+  // Helpers locales
+  const toKey = s => (s||'')
+    .normalize('NFD').replace(/[\u0300-\u036f]/g,'')
+    .toLowerCase()
+    .replace(/[-_]+/g,' ')
+    .replace(/\s+/g,' ')
+    .trim();
+  const toSlug = s => toKey(s).replace(/\s+/g,'-');
+
+  // GA4: búsqueda
+  try {
+    if (canTrack()) {
+      gtag('event', 'search', {
+        search_term: ciudad || '(sin ciudad)',
+        category: opcionSeleccionada || '(todas)',
+        source: 'home_movil',
+        device_type: esMovil ? 'mobile' : (esTablet ? 'tablet' : 'desktop')
+      });
+    }
+  } catch(e){}
+
+  // Construir destino (siempre URL amigable cuando hay ciudad o categoría)
+  let destino = '';
+  const ciudadBase = ciudad ? toSlug(ciudad.split(',')[0].trim()) : 'todas';
+
+  if (opcionSeleccionada) {
+    const tipoRuta = categoriasProfesional.includes(opcionSeleccionada) ? 'profesionales' : 'negocios';
+    const categoriaSlug = toSlug(opcionSeleccionada);
+    destino = `${tipoRuta}/${ciudadBase}/${categoriaSlug}`;
+  } else if (ciudad) {
+    destino = `negocios/${ciudadBase}/todas`;
+  } else {
+    destino = `pages/buscarnegocios.html`;
+  }
+
+  setTimeout(() => { window.location.href = destino; }, 120);
+  return false;
+}
+
+
+    // Slider destacados (simple scroll)
+    function moverSlider(dir) {
+      const cont = document.getElementById('sliderNegocios');
+      if (!cont) return;
+      const ancho = cont.clientWidth;
+      cont.scrollBy({ left: dir * (ancho * 0.8), behavior: 'smooth' });
+    }
+
+    // Carga de destacados (negocios)
+    async function cargarNegociosDestacados() {
+      const container = document.getElementById('sliderNegocios');
+      if (!container) return;
+      container.innerHTML = '';
+      const snapshot = await db.collection('negocios')
+        .where('numValoraciones', '>=', 100)
+        .orderBy('numValoraciones')
+        .orderBy('rating', 'desc')
+        .limit(20)
+        .get();
+
+      snapshot.forEach(doc => {
+        const n = doc.data();
+        container.innerHTML += `
+          <div class="negocio-card">
+            <div class="negocio-foto">
+              ${n.logoUrl ? `<img src="${n.logoUrl}" style="width:100%;height:100%;object-fit:cover;border-radius:12px;">` : (n.nombre?.substring(0,2) || '')}
+            </div>
+            <div class="negocio-nombre">${n.nombre || ''}</div>
+            <div class="negocio-tipo">${n.ciudad || ''} · ${n.tipo || ''}</div>
+            <button class="ver-perfil-btn" onclick="window.location.href='pages/detalle-negocio.html?id=${doc.id}'">
+              Ver <span class="solo-escritorio">Centro</span>
+            </button>
+          </div>
+        `;
+      });
+    }
+
+    // Noticias (ejemplo rápido con rss2json)
+    async function cargarNoticiasRSS() {
+      const contenedor = document.getElementById('rssNoticias');
+      if (!contenedor) return;
+      const url = "https://api.rss2json.com/v1/api.json?rss_url=https://www.marca.com/rss/futbol.xml";
+      try {
+        const res = await fetch(url);
+        const data = await res.json();
+        contenedor.innerHTML = '';
+        (data.items || []).slice(0, 6).forEach(item => {
+          const imageUrl = item.thumbnail || "https://via.placeholder.com/300x180?text=Sin+imagen";
+          contenedor.innerHTML += `
+            <div class="rss-bloque">
+              <div class="rss-img"><img src="${imageUrl}" alt="Noticia"></div>
+              <div class="rss-texto">
+                <h4>${item.title}</h4>
+                <a href="${item.link}" target="_blank" rel="noopener">Leer más</a>
+              </div>
+            </div>
+          `;
+        });
+      } catch (err) {
+        contenedor.innerHTML = "<p style='color: gray;'>Error al cargar noticias</p>";
+        console.error(err);
+      }
+    }
+
+    // Productos afiliados (mock)
+    function cargarProductosAfiliados() {
+      const contenedor = document.getElementById("productosAmazonAfiliados");
+      if (!contenedor) return;
+      const productos = [
+        { titulo: "Chaleco de Natación para Niños", imagen: "https://firebasestorage.googleapis.com/v0/b/hacerdeporte-eb4f7.firebasestorage.app/o/img%2Fchaleco.jpg?alt=media&token=7f2382e5-9d32-4af8-884a-43d9f8d5e8fb", enlace: "https://www.amazon.es/dp/B09SZ4XD97?tag=44UU3eb" },
+        { titulo: "Mochila para Actividades al Aire Libre", imagen: "https://firebasestorage.googleapis.com/v0/b/hacerdeporte-eb4f7.firebasestorage.app/o/img%2Fmochila.jpg?alt=media&token=3ec9d1b3-8938-4f33-a557-7e423a709401", enlace: "https://amzn.to/40LCEn8" },
+        { titulo: "Máquina de Remo Resistencia Ajustable", imagen: "https://firebasestorage.googleapis.com/v0/b/hacerdeporte-eb4f7.firebasestorage.app/o/img%2Fremo.jpg?alt=media&token=9fd35e4a-0139-458b-9efb-470f8494ef3a", enlace: "https://amzn.to/41jb0hp" },
+        { titulo: "Linterna tipo frontal resistente al agua", imagen: "https://firebasestorage.googleapis.com/v0/b/hacerdeporte-eb4f7.firebasestorage.app/o/img%2Fdiademaluz.jpg?alt=media&token=a0bcc4e3-3304-4a6f-b93a-a458d0e50eb0", enlace: "https://amzn.to/3UHElhG" },
+        { titulo: "Bicicleta Estática Plegable Silenciosa", imagen: "https://firebasestorage.googleapis.com/v0/b/hacerdeporte-eb4f7.firebasestorage.app/o/img%2Fbicicleta.jpg?alt=media&token=e77eb6f6-662a-44b6-b456-4cdd7c0edeeb", enlace: "https://amzn.to/4mkccZR" },
+        { titulo: "Gafas Buceo Adulto Mascara Snorkel", imagen: "https://firebasestorage.googleapis.com/v0/b/hacerdeporte-eb4f7.firebasestorage.app/o/img%2Fgafasbuceo.jpg?alt=media&token=695befc3-59b3-42d2-b1d7-341961ffecd4", enlace: "https://amzn.to/4ojrsZ2" }
+      ];
+      contenedor.innerHTML = '';
+      productos.forEach(p => {
+        contenedor.innerHTML += `
+          <div class="rss-bloque">
+            <div class="rss-img"><img src="${p.imagen}" alt="${p.titulo}"></div>
+            <div class="rss-texto">
+              <h4>${p.titulo}</h4>
+              <a href="${p.enlace}" target="_blank" rel="nofollow noopener sponsored">Ver en Amazon</a>
+            </div>
+          </div>
+        `;
+      });
+    }
+
+    // (Opcional) Ofertas/profesionales — funciones seguras si no existen contenedores
+    async function cargarOfertasDestacadas(){ /* no-op si no hay secciones */ }
+    function moverSliderOfertas(){ /* no-op si no hay secciones */ }
+
+    // Catálogos
+    const categoriasNegocio = [
+      "Gimnasio", "Clínica", "Tienda",
+      "Centro de entrenamiento funcional", "Box de CrossFit", "Centro de actividades al aire libre"
+    ];
+    const categoriasProfesional = [
+      "Entrenador personal", "Fisioterapeuta", "Nutricionista",
+      "Monitor de pilates", "Monitor de yoga", "Preparador físico"
+    ];
+    const equivalenciasCategorias = {
+      "Entrenador": "Entrenador personal",
+      "Fisioterapeuta": "Fisioterapeuta",
+      "Nutricionista": "Nutricionista",
+      "Pilates": "Monitor de pilates",
+      "Yoga": "Monitor de yoga",
+      "Preparador": "Preparador físico",
+      "Gimnasio": "Gimnasio",
+      "Clínica": "Clínica",
+      "Tienda": "Tienda",
+      "Entreno funcional": "Centro de entrenamiento funcional",
+      "Box CrossFit": "Box de CrossFit",
+      "Al aire libre": "Centro de actividades al aire libre",
+      "Estética": "Estética"
+    };
+
+    // Autocomplete (solo inputs de ciudad)
+    function initAutocomplete() {
+      const inputEscritorio = document.getElementById('ciudad');
+      if (inputEscritorio) {
+        const acDesk = new google.maps.places.Autocomplete(inputEscritorio, {
+          types: ['(cities)'],
+          componentRestrictions: { country: 'es' }
+        });
+        acDesk.addEventListener?.('place_changed', () => {}); // no necesario
+        acDesk.addListener('place_changed', () => {
+          const place = acDesk.getPlace();
+          if (place) inputEscritorio.classList.add('input-gradiante');
+        });
+        inputEscritorio.addEventListener('input', () => {
+          if (!inputEscritorio.value.trim()) inputEscritorio.classList.remove('input-gradiante');
+        });
+      }
+
+      const inputMovil = document.getElementById('ciudadInputMovil');
+      if (inputMovil) {
+        const acMov = new google.maps.places.Autocomplete(inputMovil, {
+          types: ['(cities)'],
+          componentRestrictions: { country: 'es' }
+        });
+        acMov.addListener('place_changed', () => {
+          const place = acMov.getPlace();
+          if (place) inputMovil.classList.add('input-gradiante');
+        });
+        inputMovil.addEventListener('input', () => {
+          if (!inputMovil.value.trim()) inputMovil.classList.remove('input-gradiante');
+        });
+      }
+    }
+    window.initAutocomplete = initAutocomplete; // expone callback
+
+    // DOM Ready
+    document.addEventListener("DOMContentLoaded", () => {
+      detectarDispositivo();
+
+      // Mostrar bloque correcto según dispositivo
+      if (esMovil || esTablet) {
+        document.getElementById('busqueda-movil').style.display = 'block';
+      } else {
+        document.getElementById('busqueda-escritorio').style.display = 'block';
+        document.getElementById('busqueda-movil').style.display = 'none';
+      }
+
+      // Clicks categorías — escritorio (tracking + selección)
+      document.querySelectorAll('.grid-opciones-escritorio .opcion').forEach(opcion => {
+        opcion.addEventListener('click', () => {
+          if (opcion.classList.contains('disabled') || opcion.getAttribute('aria-disabled') === 'true') return;
+          document.querySelectorAll('.grid-opciones-escritorio .opcion').forEach(o => o.classList.remove('seleccionada'));
+          opcion.classList.add('seleccionada');
+          const cat = opcion.getAttribute('data-categoria') || '';
+          trackCategorySelect(cat, 'home_escritorio');
+        });
+      });
+
+      // Clicks categorías — móvil (tracking + selección)
+      document.querySelectorAll('.grid-opciones-movil-index .opcion').forEach(opcion => {
+        opcion.addEventListener('click', () => {
+          if (opcion.classList.contains('disabled') || opcion.getAttribute('aria-disabled') === 'true') return;
+          document.querySelectorAll('.grid-opciones-movil-index .opcion').forEach(o => o.classList.remove('seleccionada'));
+          opcion.classList.add('seleccionada');
+          const cat = opcion.getAttribute('data-categoria') || '';
+          trackCategorySelect(cat, 'home_movil');
+        });
+      });
+
+      // Cargas varias
+      cargarNoticiasRSS();
+      cargarNegociosDestacados();
+      cargarOfertasDestacadas();
+      cargarProductosAfiliados();
+      cargarEntradasBlog?.();
+
+      // Menú responsive
+      const toggle = document.getElementById("menuToggle");
+      const menu = document.getElementById("menuPrincipal");
+      const cerrarMenu = () => menu.classList.remove("mostrar");
+      toggle.addEventListener("click", () => menu.classList.toggle("mostrar"));
+      document.addEventListener("click", (event) => {
+        if (menu.classList.contains("mostrar") && !menu.contains(event.target) && !toggle.contains(event.target)) cerrarMenu();
+      });
+      document.querySelectorAll('#menuPrincipal a').forEach(link => link.addEventListener('click', cerrarMenu));
+    });
+
+    // Blog mock
+    function cargarEntradasBlog() {
+      const contenedor = document.getElementById('blogEntradas');
+      if (!contenedor) return;
+      const titulos = [
+        "¿Cómo elegir el gimnasio ideal?",
+        "Top 5 apps para deportistas",
+        "Errores comunes al iniciar en fitness",
+        "Clínicas deportivas: cuándo acudir",
+        "Equipamiento deportivo para casa",
+        "Nutrición básica para atletas"
+      ];
+      contenedor.innerHTML = '';
+      for (let i = 1; i <= 6; i++) {
+        contenedor.innerHTML += `
+          <div class="rss-bloque">
+            <div class="rss-img"><img src="img/blog${i}.webp" alt="${titulos[i - 1]}"></div>
+            <div class="rss-texto">
+              <h4>${titulos[i - 1]}</h4>
+              <a href="pages/entrada-blog.html?id=${i}">Leer más</a>
+            </div>
+          </div>
+        `;
+      }
+    }
+
+    // Deshabilitar categorías aún no disponibles
+    const CATS_DESHABILITADAS = [
+      "Entrenador personal",
+      "Fisioterapeuta",
+      "Nutricionista",
+      "Monitor de yoga",
+      "Preparador físico",
+      "Monitor de pilates",
+      "Estética"
+    ];
+    function deshabilitarCategoriasNoDisponibles() {
+      document.querySelectorAll('.grid-opciones-movil-index .opcion, .grid-opciones-escritorio .opcion').forEach(el => {
+        const cat = el.getAttribute('data-categoria') || '';
+        if (CATS_DESHABILITADAS.includes(cat)) {
+          el.classList.add('disabled');
+          el.setAttribute('aria-disabled', 'true');
+          el.setAttribute('tabindex', '-1');
+          el.setAttribute('title', 'Próximamente');
+        }
+      });
+    }
+    document.addEventListener('DOMContentLoaded', deshabilitarCategoriasNoDisponibles);
+
+    // Alt automáticos (accesibilidad)
+    document.addEventListener('DOMContentLoaded', () => {
+      const limpiar = s => s.replace(/[_\-]+/g, ' ')
+        .replace(/\.(webp|jpg|jpeg|png|gif|svg)$/i, '')
+        .replace(/\b(img|image|foto|logo)\b/gi, '')
+        .trim();
+      document.querySelectorAll('img').forEach((img, i) => {
+        if (img.hasAttribute('alt')) return;
+        if (img.classList.contains('decorativa')) { img.alt = ''; img.setAttribute('aria-hidden', 'true'); return; }
+        const nombre = img.dataset.nombre || img.dataset.alt || img.getAttribute('title');
+        const card = img.closest('.negocio-lista-item, .usuario-menu, .card, .negocio');
+        const nombreCercano = card?.querySelector('.negocio-nombre')?.textContent?.trim();
+        const deSrc = img.src ? limpiar(img.src.split('/').pop() || '') : '';
+        let alt = nombre || nombreCercano || deSrc || `HacerDeporte.es imagen ${i+1}`;
+        if (/logo/i.test(img.src) || img.classList.contains('logo')) {
+          const quien = (nombre || nombreCercano || deSrc || '').trim() || 'Negocio';
+          alt = `Logo de ${quien}`;
+        }
+        img.alt = alt;
+      });
+    });
+  </script>
+
+  <!-- Banner de cookies -->
+  <div id="bannerCookies" style="position: fixed; bottom: 0; left: 0; right: 0; background: #111827; color: white; padding: 20px; text-align: center; font-size: 14px; box-shadow: 0 -2px 10px rgba(0,224,255,0.3); z-index: 9999999;">
+    Este sitio utiliza cookies para mejorar tu experiencia. Puedes <a href="pages/cookies.html" style="color: #00e0ff; text-decoration: underline;">leer nuestra política de cookies</a>.
+    <br><br>
+    <button id="btnAceptarCookies" style="background: #00e0ff; color: black; padding: 8px 16px; border-radius: 6px; border: none; font-weight: bold; cursor: pointer;">Aceptar</button>
+    <button id="btnRechazarCookies" style="background: transparent; color: white; padding: 8px 16px; border: 1px solid #555; border-radius: 6px; margin-left: 10px; cursor: pointer;">Rechazar</button>
+  </div>
+
+  <!-- Cookies (debe hacer consent update + config GA4 al aceptar) -->
+  <script src="/js/cookies.js" defer></script>
+
+<!-- Badge de seguridad -->
+<a class="secure-badge"
+   href="#seguridad"
+   onclick="openSeguridadModal();return false;"
+   aria-label="Conexión segura: más información"
+   role="button">
+  <i class="fa-solid fa-lock" aria-hidden="true"></i>
+  <span class="secure-label">Sitio seguro</span>
+</a>
+
+<!-- Modal Seguridad -->
+<div id="seguridadModal" class="modal-sec" role="dialog" aria-modal="true" aria-labelledby="seguridadTitle" aria-hidden="true" style="display:none;" onclick="closeSeguridadModal()">
+  <div class="modal-sec__box" onclick="event.stopPropagation()">
+    <button class="modal-sec__close" aria-label="Cerrar" onclick="closeSeguridadModal()">×</button>
+    <h3 id="seguridadTitle">Seguridad y privacidad</h3>
+    <p>
+      HacerDeporte.es utiliza <strong>HTTPS</strong> con cifrado <strong>TLS</strong> en todas las páginas.
+      Aplicamos cabeceras de seguridad (<strong>HSTS</strong>, <strong>X-Content-Type-Options</strong>,
+      <strong>Referrer-Policy</strong>, <strong>Permissions-Policy</strong>) y un <strong>Consent Mode</strong>
+      para cookies y analítica. Evitamos contenido mixto y mantenemos los recursos servidos por HTTPS.
+    </p>
+    <p>¿Tienes dudas? Escríbenos en <a href="/pages/contacto.html">Contacto</a>.</p>
+    <div class="modal-sec__actions">
+      <button class="btn-gradiante" onclick="closeSeguridadModal()">Entendido</button>
+    </div>
+  </div>
+</div>
+<script>
+  function openSeguridadModal(){
+    const m = document.getElementById('seguridadModal');
+    if(!m) return;
+    m.classList.add('activo');
+    m.style.display = 'flex';
+    m.setAttribute('aria-hidden','false');
+    // foco al botón cerrar
+    m.querySelector('.modal-sec__close')?.focus();
+  }
+  function closeSeguridadModal(){
+    const m = document.getElementById('seguridadModal');
+    if(!m) return;
+    m.classList.remove('activo');
+    m.style.display = 'none';
+    m.setAttribute('aria-hidden','true');
+  }
+  // ESC para cerrar
+  document.addEventListener('keydown', e => {
+    if(e.key === 'Escape') closeSeguridadModal();
+  });
+</script>
+
+</body>
+</html>

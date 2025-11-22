@@ -1,0 +1,993 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Buscar Profesionales - HacerDeporte.es</title>
+  <meta name="viewport" content="width=1200, initial-scale=1.0">
+   <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/choices.js/public/assets/styles/base.min.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/choices.js/public/assets/styles/choices.min.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/choices.js/public/assets/styles/choices.min.css" />
+  <script src="https://cdn.jsdelivr.net/npm/choices.js/public/assets/scripts/choices.min.js"></script>
+  <link rel="stylesheet" href="estilos.css"> <!-- ENLACE AL CSS GLOBAL -->
+
+    <style>
+
+
+    .filtro-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .filtro-group label {
+      font-size: 1.05rem;
+      color: #fff;
+      margin-bottom: 2px;
+    }
+    .filtro-group select {
+      background: #181A1B;
+      color: #B0B3B8;
+      border: 2px solid #00E0FF;
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 1rem;
+      min-width: 120px;
+    }
+    .filtro-btn {
+      background: #00E0FF;
+      color: #181A1B;
+      font-family: 'Arial Black', Arial, sans-serif;
+      font-size: 1.1rem;
+      border: none;
+      border-radius: 10px;
+      padding: 12px 32px;
+      cursor: pointer;
+      transition: background 0.2s;
+      margin-left: 12px;
+      margin-bottom: 2px;
+    }
+    .filtro-btn:hover {
+      background: #00FF85;
+      color: #181A1B;
+    }
+   .listado-negocios {
+  width: 1000px;
+  margin-top: 20px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+.negocio-lista-item {
+  display: flex;
+    height: 280px; /* Ajusta este valor si necesitas más o menos espacio */
+
+  flex-direction: column;
+  background: #1e1f21;
+  border: 1px solid #2c2f33;
+  border-radius: 16px;
+  padding: 14px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.negocio-img {
+  width: 100%;
+  height: 120px;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #1A6AFF;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 12px;
+}
+.negocio-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.negocio-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.negocio-nombre,
+.negocio-categoria,
+.negocio-ciudad {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.negocio-nombre {
+  color: #fff;
+  font-size: 1rem;
+  font-weight: bold;
+}
+.negocio-categoria {
+  color: #00E0FF;
+  font-size: 0.95rem;
+}
+.negocio-ciudad {
+  color: #B0B3B8;
+  font-size: 0.9rem;
+
+}
+.detalle-btn {
+  margin-top: 14px;
+  background: linear-gradient(to right, #00E0FF, #00FF85);
+  color: #000;
+  border: none;
+  border-radius: 10px;
+  padding: 8px 16px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.detalle-btn:hover {
+   background: linear-gradient(to left, #00b5ff, #00ffd0);
+
+}
+
+    footer {
+      background: #23272A;
+      color: #fff;
+      text-align: center;
+      padding: 32px 0 24px 0;
+      font-size: 1.1rem;
+      margin-top: 60px;
+    }
+    #mapa {
+      width: 1000px;
+      height: 400px;
+      border-radius: 18px;
+      margin-top: 24px;
+      margin-bottom: 24px;
+      border: 3px solid #00E0FF;
+      position: relative;
+      z-index: 1;
+    }
+    .filtros {
+      display: flex;
+      gap: 18px;
+      margin-bottom: 24px;
+      flex-wrap: wrap;
+
+    }
+    .filtros label {
+      color: #fff;
+      margin-right: 6px;
+    }
+    .filtros select, .filtros input {
+      border-radius: 8px;
+      border: 2px solid #00E0FF;
+      padding: 6px 12px;
+      background: #181A1B;
+      color: #B0B3B8;
+
+    }
+
+    #enlaceRegistro, #enlaceLogin {
+    display: none;
+     }
+
+     .gm-style-iw {
+        background-color: #181A1B !important;
+        border: none !important;
+        border-radius: 10px !important;
+        box-shadow: none !important;
+        padding: 0 !important;
+        overflow: hidden !important;
+        max-height: none !important;
+      }
+
+      .gm-style-iw-d {
+        overflow: hidden !important;
+        max-height: none !important;
+      }
+
+      .search-group input,
+.search-group select,
+.choices__inner {
+  height: 44px;
+  padding: 8px 12px;
+  font-size: 1rem;
+  border-radius: 10px;
+  box-sizing: border-box;
+}
+#ciudadInput {
+  background: #181A1B;
+  color: #B0B3B8;
+  border: 2px solid #00E0FF;
+  width: 100%;
+}
+.search-group label {
+  margin-bottom: 4px;
+  font-size: 1rem;
+}
+
+/* Contenedor del autocompletado */
+.pac-container {
+  z-index: 9999 !important;
+  background-color: #1A1A1A; /* fondo oscuro como tu página */
+  color: #fff;
+  font-family: 'Arial', sans-serif;
+  border-radius: 8px;
+  border: 1px solid #00E0FF;
+  box-shadow: 0px 4px 10px rgba(0,0,0,0.4);
+}
+
+/* Texto de cada sugerencia */
+.pac-item {
+  padding: 10px;
+  cursor: pointer;
+  border-bottom: 1px solid #333;
+}
+
+.pac-item:hover {
+  background-color: #00E0FF;
+  color: #000;
+}
+
+/* Nombre de ciudad destacado */
+.pac-item .pac-item-query {
+  font-weight: bold;
+  color: #00E0FF;
+}
+
+/* Sombra del contenedor de autocompletado */
+.pac-container:after {
+  content: none !important;
+}
+
+  </style>
+
+
+</head>
+<body>
+  <header>
+  <div class="header-content">
+  <div class="logo gradiante-texto">HacerDeporte.Es</div>
+    <nav>
+      <a href="index.html">Inicio</a>
+      <a href="buscarnegocios.html">Negocios</a>
+      <a href="buscarprofesionales.html">Profesionales</a>
+      <a href="blog.html">Blog</a>
+      <a href="registro-negocio.html" id="enlaceRegistro">Registrarse</a>
+      <a href="login.html" id="enlaceLogin">Login</a>
+    </nav>
+    <div id="usuarioArea" style="position:relative;"></div>
+  </div>
+</header>
+
+  <div class="containersearch">
+    
+        <div class="contenedor-filtros-z">
+
+            <form class="search-box" id="filtrosForm" onsubmit="return false;">
+            <div class="search-filtros">
+              <div class="search-group" style="position: relative;">
+                <label for="ciudadInput">Ciudad:</label>
+                <input type="text" id="ciudadInput" placeholder="Escribe una ciudad" autocomplete="off">
+              </div>
+
+
+              <div class="search-group">
+                <label for="categoria">Categoría:</label>
+                <select id="categoria">
+                    <option value="">Selecciona...</option>
+                        <option>Entrenador personal</option>
+                        <option>Fisioterapeuta</option>
+                        <option>Nutricionista</option>
+                        <option>Monitor de pilates</option>
+                        <option>Monitor de yoga</option>
+                        <option>Preparador físico</option>
+                </select>
+              </div>
+
+              <div class="search-group">
+                <label for="distancia">Distancia:</label>
+                <select id="distancia">
+                  <option value="">Cualquiera</option>
+                  <option value="5">5 km</option>
+                  <option value="10">10 km</option>
+                  <option value="20">20 km</option>
+                </select>
+              </div>
+
+              <div class="search-group">
+                <label for="actividad">Actividad:</label>
+                <select id="actividad" disabled>
+                  <option value="">Selecciona una categoría</option>
+                </select>
+              </div>
+
+            </div>
+            </form>
+        </div>
+          
+
+        <div id="mapa"></div>
+
+        <div class="listado-negocios" id="listadoProfesionales">
+          <!-- Aquí se cargará la lista de Profesionales -->
+        </div>
+
+  </div>
+
+  <!-- Firebase App (core) -->
+  <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-app-compat.js"></script>
+  <!-- Firebase Auth -->
+  <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-auth-compat.js"></script>
+  <!-- Firebase Firestore -->
+  <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-firestore-compat.js"></script>
+  <script>
+    // Configuración Firebase
+    const firebaseConfig = {
+      apiKey: "AIzaSyDuwFvZTNedb4qtcAealdHw7PILMepeWSg",
+      authDomain: "hacerdeporte-eb4f7.firebaseapp.com",
+      projectId: "hacerdeporte-eb4f7",
+      storageBucket: "hacerdeporte-eb4f7.appspot.com",
+      messagingSenderId: "201794238755",
+      appId: "1:201794238755:web:2bbca4fba44cb8bd15b496"
+    };
+   firebase.initializeApp(firebaseConfig);
+    const db = firebase.firestore();
+    const auth = firebase.auth(); // <- ¡FALTA ESTO!
+
+
+     const actividadesPorCategoria  = {
+  gimnasio: [
+    "Musculación", "Cardio", "Spinning", "CrossFit", "Pilates", "Yoga", "Zumba", "Boxeo",
+    "Entrenamiento funcional", "TRX", "HIIT", "Step", "BodyPump", "Ciclo indoor", "Stretching",
+    "Artes marciales", "Aeróbic", "Escalada indoor", "Calistenia", "Entrenamiento personal"
+  ],
+  clinica: [
+    "Fisioterapia", "Rehabilitación", "Podología", "Osteopatía", "Nutrición", "Psicología deportiva",
+    "Acupuntura", "Pilates terapéutico", "Terapia ocupacional", "Masajes", "Readaptación deportiva",
+    "Electroterapia", "Reeducación postural", "Estudio biomecánico", "Terapia manual",
+    "Kinesiología", "Neurorehabilitación", "Terapia con ondas de choque", "Punción seca", "Tratamientos articulares"
+  ],
+  tienda: [
+    "Ropa deportiva", "Calzado deportivo", "Accesorios fitness", "Suplementos", "Equipamiento para gimnasios",
+    "Bicicletas y accesorios", "Material de yoga/pilates", "Nutrición deportiva", "Balones y pelotas",
+    "Protecciones deportivas", "Guantes y vendajes", "Gorras y mochilas", "Tecnología deportiva",
+    "Textil técnico", "Ropa de montaña", "Raquetas y palas", "Nadadores y trajes", "Skate y patines",
+    "Camisetas de equipos", "Outlet deportivo"
+  ],
+  "centro entrenamiento funcional": [
+    "Entrenamiento funcional", "HIIT", "CrossFit", "TRX", "Kettlebell", "Bodyweight", "Movilidad articular",
+    "Prevención de lesiones", "Core training", "Circuit training", "Trabajo postural", "Powerlifting",
+    "Strongman", "Halterofilia", "Velocidad y agilidad", "Resistencia metabólica", "Estabilidad y equilibrio",
+    "Entrenamiento por intervalos", "Técnica de levantamiento", "Reeducación motora"
+  ],
+  "box de crossfit": [
+    "CrossFit", "WOD", "Halterofilia", "Gimnásticos", "Endurance", "Open Box", "Mobility", "Open Gym",
+    "Strongman", "MetCon", "Entrenamiento funcional", "Levantamiento olímpico", "EMOM", "AMRAP",
+    "Partner WOD", "Skills", "Competición interna", "Adaptive WOD", "Benchmark WODs", "Hero WODs"
+  ],
+  "centro actividades al aire libre": [
+    "Senderismo", "Ciclismo", "Trail running", "Marcha nórdica", "Kayak", "Escalada", "Rafting", "Yoga al aire libre",
+    "Bootcamp", "Juegos cooperativos", "Trekking", "Paddle surf", "Orientación", "Campamentos deportivos",
+    "Running grupal", "Outdoor training", "Entrenamiento funcional en parques", "Mindfulness al aire libre",
+    "Fotografía de naturaleza activa", "Eventos deportivos en la naturaleza"
+  ]
+};
+
+    auth.onAuthStateChanged(async user => {
+      const usuarioArea = document.getElementById('usuarioArea');
+      if (!usuarioArea) return;
+
+      if (user) {
+        // Ocultar login/registro
+        const enlaceRegistro = document.getElementById('enlaceRegistro');
+        const enlaceLogin = document.getElementById('enlaceLogin');
+        if (enlaceRegistro) enlaceRegistro.style.display = 'none';
+        if (enlaceLogin) enlaceLogin.style.display = 'none';
+
+        // Obtener datos del negocio
+        let negocio = null;
+        try {
+          const doc = await db.collection('profesionales').doc(user.uid).get();
+          negocio = doc.exists ? doc.data() : null;
+        } catch (e) { negocio = null; }
+
+        // Mostrar avatar
+        let avatarHtml = '';
+        if (negocio && negocio.logoUrl) {
+          avatarHtml = `<img src="${negocio.logoUrl}" alt="Logo negocio">`;
+        } else if (negocio && negocio.nombre) {
+          const iniciales = negocio.nombre.split(' ').map(p => p[0]).join('').substring(0,2).toUpperCase();
+          avatarHtml = iniciales;
+        } else {
+          avatarHtml = '<i class="fa fa-user"></i>';
+        }
+
+        usuarioArea.innerHTML = `
+          <div class="usuario-menu" id="usuarioMenu">
+            <div class="usuario-avatar" id="usuarioAvatar">${avatarHtml}</div>
+            <div class="usuario-toggle" id="usuarioToggle">&#9660;</div>
+            <div class="usuario-dropdown" id="usuarioDropdown">
+              <a href="panel-negocio.html">Ir a panel</a>
+              <button onclick="cerrarSesion()">Cerrar sesión</button>
+            </div>
+          </div>
+        `;
+
+        // Menú desplegable
+        const menu = document.getElementById('usuarioMenu');
+        const toggle = document.getElementById('usuarioToggle');
+        toggle.onclick = () => menu.classList.toggle('open');
+        document.addEventListener('click', e => {
+          if (!menu.contains(e.target)) menu.classList.remove('open');
+        });
+
+      } else {
+        usuarioArea.innerHTML = '';
+        document.getElementById('enlaceRegistro').style.display = 'inline-block';
+        document.getElementById('enlaceLogin').style.display = 'inline-block';
+      }
+    });
+
+  // Función cerrar sesión global
+  function cerrarSesion() {
+    auth.signOut().then(() => {
+      window.location.href = "index.html";
+    });
+  }
+
+    let mapa, marcadorUsuario, marcadoresProfesionales = [];
+    let Profesionales = [];
+
+    // Inicializar mapa centrado en España
+    function initMapa() {
+      mapa = new google.maps.Map(document.getElementById('mapa'), {
+        center: { lat: 40.4168, lng: -3.7038 }, // Madrid
+        zoom: 6,
+        styles: [
+          { elementType: "geometry", stylers: [{ color: "#212121" }] },
+          { elementType: "labels.icon", stylers: [{ visibility: "off" }] },
+          { elementType: "labels.text.fill", stylers: [{ color: "#757575" }] },
+          { elementType: "labels.text.stroke", stylers: [{ color: "#212121" }] },
+          {
+            featureType: "administrative",
+            elementType: "geometry",
+            stylers: [{ color: "#757575" }]
+          },
+          {
+            featureType: "poi",
+            elementType: "geometry",
+            stylers: [{ color: "#181818" }]
+          },
+          {
+            featureType: "road",
+            elementType: "geometry",
+            stylers: [{ color: "#383838" }]
+          },
+          {
+            featureType: "road",
+            elementType: "geometry.stroke",
+            stylers: [{ color: "#212121" }]
+          },
+          {
+            featureType: "road",
+            elementType: "labels.text.fill",
+            stylers: [{ color: "#8a8a8a" }]
+          },
+          {
+            featureType: "transit",
+            elementType: "geometry",
+            stylers: [{ color: "#2f3948" }]
+          },
+          {
+            featureType: "water",
+            elementType: "geometry",
+            stylers: [{ color: "#000000" }]
+          },
+          {
+            featureType: "water",
+            elementType: "labels.text.fill",
+            stylers: [{ color: "#3d3d3d" }]
+          }
+        ]
+
+      });
+
+      // Intentar obtener ubicación del usuario
+      if (navigator.geolocation) {
+        navigator.geolocation.getCurrentPosition(pos => {
+          const userPos = { lat: pos.coords.latitude, lng: pos.coords.longitude };
+          marcadorUsuario = new google.maps.Marker({
+            position: userPos,
+            map: mapa,
+            title: "Tu ubicación",
+            icon: "https://maps.google.com/mapfiles/ms/icons/blue-dot.png"
+          });
+          mapa.setCenter(userPos);
+          mapa.setZoom(12);
+        });
+      }
+
+      cargarProfesionales();
+    }
+
+    let ciudadesDisponibles = [];
+
+    async function cargarProfesionales() {
+      const snapshot = await db.collection('profesionales').get();
+      Profesionales = [];
+      let ciudades = new Set();
+
+      snapshot.forEach(doc => {
+        const data = doc.data();
+        if (data.lat && data.lng) {
+          Profesionales.push({ id: doc.id, ...data });
+          if (data.ciudad) ciudades.add(data.ciudad);
+        }
+      });
+
+      ciudadesDisponibles = Array.from(ciudades).sort();
+
+
+      // Escuchar cambios en el resto de filtros
+      document.getElementById('distancia').addEventListener('change', mostrarProfesionalesEnMapa);
+      document.getElementById('actividad').addEventListener('change', mostrarProfesionalesEnMapa);
+
+      mostrarProfesionalesEnMapa();
+    }
+
+
+    function normalizar(str) {
+      return (str || '').toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+    }
+
+
+    // Mostrar Profesionales en el mapa según filtros
+    function mostrarProfesionalesEnMapa() {
+        // Eliminar marcadores anteriores
+        marcadoresProfesionales.forEach(m => m.setMap(null));
+        marcadoresProfesionales = [];
+
+        // Filtros
+        const ciudad = normalizar(document.getElementById('ciudadInput').value);
+
+        const categoria = normalizar(document.getElementById('categoria').value);
+
+        const distancia = document.getElementById('distancia').value;
+        let ProfesionalesFiltrados = Profesionales;
+
+        const actividad = document.getElementById('actividad').value;
+        if (actividad) {
+          ProfesionalesFiltrados = ProfesionalesFiltrados.filter(n =>
+            (n.actividades || []).some(a => normalizar(a) === normalizar(actividad))
+          );
+        }
+
+
+        // Filtrar por ciudad
+     // Filtrar por ciudad o localidad
+        if (ciudad) {
+          ProfesionalesFiltrados = ProfesionalesFiltrados.filter(n =>
+            normalizar(n.ciudad) === ciudad || normalizar(n.localidad) === ciudad
+          );
+
+          if (ProfesionalesFiltrados.length > 0) {
+            mapa.setCenter({ lat: ProfesionalesFiltrados[0].lat, lng: ProfesionalesFiltrados[0].lng });
+            mapa.setZoom(12);
+          }
+        }
+
+        // Filtrar por categoría
+        if (categoria) {
+          ProfesionalesFiltrados = ProfesionalesFiltrados.filter(n => normalizar(n.tipo) === categoria);
+        }
+
+        // Filtrar por distancia (si hay ubicación de usuario)
+        if (distancia && marcadorUsuario) {
+          const userPos = marcadorUsuario.getPosition();
+          ProfesionalesFiltrados = ProfesionalesFiltrados.filter(n => {
+            const d = google.maps.geometry.spherical.computeDistanceBetween(
+              new google.maps.LatLng(n.lat, n.lng),
+              userPos
+            );
+            return d <= parseInt(distancia) * 1000;
+          });
+        }
+
+        // Añadir marcadores
+        // Añadir marcadores
+ProfesionalesFiltrados.forEach(n => {
+  let icono = "https://maps.google.com/mapfiles/ms/icons/red-dot.png"; // Icono por defecto
+
+  if (normalizar(n.tipo) === "entrenador personal") {
+    icono = "https://firebasestorage.googleapis.com/v0/b/hacerdeporte-eb4f7.firebasestorage.app/o/img%2Fentrenador.png?alt=media";
+  } else if (normalizar(n.tipo) === "fisioterapeuta") {
+    icono = "https://firebasestorage.googleapis.com/v0/b/hacerdeporte-eb4f7.firebasestorage.app/o/img%2Ffisioterapeuta.png?alt=media";
+  }else if (normalizar(n.tipo) === "nutricionista") {
+    icono = "https://firebasestorage.googleapis.com/v0/b/hacerdeporte-eb4f7.firebasestorage.app/o/img%2Fnutricionista.png?alt=media";
+  }else if (normalizar(n.tipo) === "monitor de pilates") {
+    icono = "https://firebasestorage.googleapis.com/v0/b/hacerdeporte-eb4f7.firebasestorage.app/o/img%2Fpilates.png?alt=media";
+  }else if (normalizar(n.tipo) === "monitor de yoga") {
+    icono = "https://firebasestorage.googleapis.com/v0/b/hacerdeporte-eb4f7.firebasestorage.app/o/img%2Fyoga.png?alt=media";
+  }else if (normalizar(n.tipo) === "preparador físico") {
+    icono = "https://firebasestorage.googleapis.com/v0/b/hacerdeporte-eb4f7.firebasestorage.app/o/img%2Fpreparador.png?alt=media";
+  }
+
+
+
+  const marker = new google.maps.Marker({
+    position: { lat: n.lat, lng: n.lng },
+    map: mapa,
+    title: n.nombre,
+    icon: {
+      url: icono,
+      scaledSize: new google.maps.Size(32, 32)
+    }
+  });
+
+  const info = new google.maps.InfoWindow({
+    content: `
+      <div style="
+        background:#181A1B;
+        padding: 10px 12px;
+        border-radius: 10px;
+        color: #fff;
+        width: 210px;
+        font-family: Arial, sans-serif;
+        box-sizing: border-box;
+      ">
+        ${n.logoUrl ? `<img src="${n.logoUrl}" alt="Logo" style="
+          width: 100%;
+          height: 80px;
+          object-fit: cover;
+          border-radius: 6px;
+          margin-bottom: 8px;
+        ">` : ''}
+        <div style="
+          font-size: 1rem;
+          font-weight: bold;
+          color: #fff;
+          white-space: nowrap;
+          overflow: hidden;
+          text-overflow: ellipsis;
+          margin-bottom: 4px;
+        ">${n.nombre || 'Negocio'}</div>
+        <div style="
+          font-size: 0.85rem;
+          color: #00E0FF;
+          white-space: nowrap;
+          overflow: hidden;
+          text-overflow: ellipsis;
+          margin-bottom: 10px;
+        ">${n.tipo || ''} · ${n.ciudad || ''}</div>
+        <button onclick="irADetalle('${n.id}')"
+          style="
+            padding: 6px 10px;
+            font-size: 0.85rem;
+            background: #00E0FF;
+            color: #181A1B;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+          ">
+          Ver ficha
+        </button>
+      </div>
+    `,
+    pixelOffset: new google.maps.Size(0, -35)
+  });
+
+  marker.addListener('click', () => info.open(mapa, marker));
+  marcadoresProfesionales.push(marker);
+});
+
+        // Mostrar listado debajo de los filtros
+        const listado = document.getElementById('listadoProfesionales');
+        if (ProfesionalesFiltrados.length === 0) {
+          listado.innerHTML = '<div style="color:#B0B3B8; margin:24px 0;">No hay Profesionales que coincidan con los filtros.</div>';
+          return;
+        }
+        listado.innerHTML = ProfesionalesFiltrados.map(n => `
+          <div class="negocio-lista-item">
+            <div class="negocio-img">
+              ${n.logoUrl ? `<img src="${n.logoUrl}" alt="Logo" style="width:100%;height:100%;object-fit:cover;border-radius:10px;">` : (n.nombre ? n.nombre.split(' ').map(p => p[0]).join('').substring(0,2).toUpperCase() : '<i class="fa fa-user"></i>')}
+            </div>
+            <div class="negocio-info">
+              <div class="negocio-nombre">${n.nombre || 'Negocio'}</div>
+              <div class="negocio-categoria">${n.tipo || ''}</div>
+              <div class="negocio-ciudad">${n.ciudad || ''}</div>
+            </div>
+            <button class="detalle-btn" onclick="irADetalle('${n.id}')">Ver perfil</button>
+
+          </div>
+        `).join('');
+      }
+
+
+    // Filtros
+    document.addEventListener('DOMContentLoaded', () => {
+          initMapa();
+
+          // Inicializar Choices en los filtros base
+          const filtros = ['#categoria', '#distancia'];
+          filtros.forEach(id => {
+            const el = document.querySelector(id);
+            el._choices = new Choices(id, {
+              searchEnabled: false,
+              itemSelectText: '',
+              shouldSort: false
+            });
+          });
+
+          const ciudadInput = document.getElementById('ciudadInput');
+          const autocomplete = new google.maps.places.Autocomplete(ciudadInput, {
+            types: ['(cities)'], // Solo sugerencias de ciudades
+            componentRestrictions: { country: 'es' } // Solo ciudades de España (opcional)
+          });
+
+          autocomplete.addListener('place_changed', () => {
+            const place = autocomplete.getPlace();
+            if (place && place.name) {
+              ciudadInput.value = place.name; // Asegura nombre de ciudad limpia
+              mostrarProfesionalesEnMapa(); // Filtra los Profesionales
+            }
+          });
+
+
+// Actualizar Choices si están activos
+document.querySelectorAll('select').forEach(sel => {
+  if (sel._choices) {
+    sel._choices.setChoiceByValue(sel.value);
+  }
+});
+
+
+          // ✅ 1. Actualizar al cambiar ACTIVIDAD
+  document.getElementById('actividad').addEventListener('change', mostrarProfesionalesEnMapa);
+
+  // ✅ 2. Actualizar al salir del input de ciudad
+  document.getElementById('ciudadInput').addEventListener('blur', mostrarProfesionalesEnMapa);
+
+  // ✅ 3. Actualizar cuando cambie cualquier filtro de categoría, actividad o distancia
+  ['categoria', 'actividad', 'distancia'].forEach(id => {
+    document.getElementById(id).addEventListener('change', mostrarProfesionalesEnMapa);
+  });
+
+
+
+const actividadesPorTipoProfesional = {
+  "entrenador personal": [
+    "Entrenamiento funcional", "Entrenamiento de fuerza", "HIIT", "Cardio", "Pérdida de peso",
+    "Coaching deportivo", "Preparación de oposiciones", "Tonificación", "Entrenamiento para mayores", "Entrenamiento online",
+    "Movilidad articular", "Core y estabilidad", "Entrenamiento en suspensión", "Rutinas personalizadas", "Control de progreso",
+    "Entrenamiento en pareja", "Entrenamiento con pesas libres",
+    "Evaluación inicial", "Entrenamiento con bandas elásticas", "Asesoramiento personalizado"
+  ],
+  "fisioterapeuta": [
+    "Fisioterapia deportiva", "Rehabilitación", "Punción seca", "Masaje terapéutico", "Terapia manual",
+    "Readaptación funcional", "Ejercicio terapéutico", "Vendaje neuromuscular", "Electroterapia", "Pilates terapéutico",
+    "Fisioterapia respiratoria", "Recuperación postquirúrgica", "Neuromodulación", "Terapia miofascial", "Ultrasonidos",
+    "Estiramientos asistidos", "Escuela de espalda",
+    "Drenaje linfático", "Terapias combinadas", "Valoración funcional"
+  ],
+  "nutricionista": [
+    "Nutrición deportiva", "Pérdida de peso", "Nutrición clínica", "Educación alimentaria", "Planes personalizados",
+    "Seguimiento nutricional", "Nutrición infantil", "Control de colesterol", "Dietas vegetarianas/veganas",
+    "Nutrición hormonal", "Control de diabetes", "Reeducación digestiva", "Planificación semanal", "Etiqueta nutricional",
+    "Suplementación", "Intolerancias alimentarias", "Asesoramiento online",
+    "Nutrición antiinflamatoria", "Nutrición para embarazo", "Nutrición digestiva"
+  ],
+  "monitor de pilates": [
+    "Pilates suelo", "Pilates máquina", "Pilates postural", "Pilates embarazo", "Pilates tercera edad",
+    "Pilates terapéutico", "Pilates en grupo", "Pilates individual", "Pilates con accesorios", "Pilates espalda sana",
+    "Pilates dinámico", "Pilates para deportistas", "Pilates para niños", "Pilates al aire libre", "Control postural",
+    "Respiración y movimiento", "Reeducación corporal",
+    "Pilates consciente", "Pilates nivel avanzado", "Pilates para embarazadas con experiencia"
+  ],
+  "monitor de yoga": [
+    "Hatha Yoga", "Vinyasa Yoga", "Yoga terapéutico", "Yoga embarazadas", "Yoga al aire libre",
+    "Meditación", "Mindfulness", "Yoga restaurativo", "Yoga infantil", "Ashtanga Yoga",
+    "Yoga para mayores", "Respiración consciente (Pranayama)", "Yoga en pareja", "Yoga Nidra", "Chakra Yoga",
+    "Yoga para la espalda", "Yoga con música",
+    "Yoga dinámico", "Yoga con velas", "Yoga para reducir el estrés"
+  ],
+  "preparador físico": [
+    "Preparación física general", "Fuerza y resistencia", "Entrenamiento para deportistas", "Prevención de lesiones", "Velocidad y agilidad",
+    "Rehabilitación deportiva", "Entrenamiento funcional avanzado", "Evaluación de rendimiento", "Planificación deportiva", "Test de condición física",
+    "Coordinación y equilibrio", "Entrenamiento en campo", "Entrenamiento indoor", "Biomecánica aplicada", "Control de cargas",
+    "Trabajo con TRX", "Periodización del entrenamiento",
+    "Entrenamiento con propiocepción", "Sesiones de recuperación", "Técnicas de activación muscular"
+  ]
+};
+
+          // Escuchar cambios en el filtro de categoría
+        document.getElementById('categoria').addEventListener('change', () => {
+          const categoria = normalizar(document.getElementById('categoria').value);
+          const actividadSelect = document.getElementById('actividad');
+          actividadSelect.innerHTML = '<option value="">Todas</option>';
+
+          const actividades = actividadesPorTipoProfesional[categoria] || [];
+          actividades.forEach(act => {
+            actividadSelect.innerHTML += `<option value="${act}">${act}</option>`;
+          });
+
+          actividadSelect.disabled = actividades.length === 0;
+
+          // Reiniciar Choices.js si ya estaba activado
+          if (actividadSelect._choices) {
+            actividadSelect._choices.destroy();
+          }
+          actividadSelect._choices = new Choices('#actividad', {
+            searchEnabled: false,
+            itemSelectText: '',
+            shouldSort: false
+          });
+
+          mostrarProfesionalesEnMapa(); // Actualiza resultados
+        });
+
+          // Otros filtros
+          document.getElementById('distancia').addEventListener('change', mostrarProfesionalesEnMapa);
+        });
+
+
+    function renderProfesionales(lista) {
+        const cont = document.getElementById('listadoProfesionales');
+        cont.innerHTML = '';
+        if (lista.length === 0) {
+          cont.innerHTML = '<div style="color:#FF4F4F;text-align:center;margin:32px 0;">No se encontraron Profesionales con esos filtros.</div>';
+          return;
+        }
+        lista.forEach(negocio => {
+          cont.innerHTML += `
+            <div class="negocio-lista-item">
+              <div class="negocio-img">${negocio.logoUrl ? `<img src="${negocio.logoUrl}" style="width:100%;height:100%;object-fit:cover;border-radius:8px;">` : (negocio.nombre ? negocio.nombre.substring(0,2).toUpperCase() : 'ND')}</div>
+              <div class="negocio-info">
+                <div class="negocio-nombre">${negocio.nombre || ''}</div>
+                <div class="negocio-categoria">${negocio.tipo || ''}</div>
+                <div class="negocio-ciudad">${negocio.ciudad || ''}</div>
+              </div>
+              <button class="detalle-btn" onclick="irADetalle('${negocio.id}')">Ir a detalle</button>
+            </div>
+          `;
+        });
+      }
+
+      function irADetalle(id) {
+        window.location.href = `detalle-profesional.html?id=${id}`;
+      }
+
+
+
+  </script>
+  <!-- Google Maps Geometry library para calcular distancias -->
+
+<script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyCtB18O_bqJS1QLIlAw2F8LX0GR1R-AtvM&libraries=places,geometry"></script>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const urlParams = new URLSearchParams(window.location.search);
+const ciudad = urlParams.get('ciudad');
+const categoria = urlParams.get('categoria');
+const actividad = urlParams.get('actividad');
+
+if (ciudad) {
+  const inputCiudad = document.getElementById('ciudad');
+  inputCiudad.value = ciudad;
+  inputCiudad.dispatchEvent(new Event('change'));
+}
+
+if (categoria) {
+  const categoriaSelect = document.getElementById('categoria');
+  categoriaSelect.value = categoria;
+  categoriaSelect.dispatchEvent(new Event('change'));
+
+  setTimeout(() => {
+    const actividadSelect = document.getElementById('actividad');
+    if (actividad) {
+      actividadSelect.value = actividad;
+      if (actividadSelect._choices) {
+        actividadSelect._choices.setChoiceByValue(actividad);
+      }
+    }
+    mostrarProfesionalesEnMapa(); 
+  }, 400);
+
+} else if (actividad) {
+  // Si hay actividad sin categoría, se carga igual
+  const actividadSelect = document.getElementById('actividad');
+  actividadSelect.innerHTML += `<option value="${actividad}">${actividad}</option>`;
+  actividadSelect.disabled = false;
+
+  if (actividadSelect._choices) {
+    actividadSelect._choices.destroy();
+  }
+
+  actividadSelect._choices = new Choices('#actividad', {
+    searchEnabled: false,
+    itemSelectText: '',
+    shouldSort: false
+  });
+
+  actividadSelect._choices.setChoiceByValue(actividad);
+
+  setTimeout(() => {
+    mostrarProfesionalesEnMapa();
+  }, 400);
+
+} else {
+  setTimeout(() => {
+    mostrarProfesionalesEnMapa(); 
+  }, 400);
+}
+
+  
+});
+
+</script>
+
+<footer>
+  <div style="text-align: center; padding: 20px; color: white;">
+      <a href="contacto.html">Contacto</a> |
+      <a href="faq.html">FAQ</a> |
+      <a href="terminos.html">Términos y Condiciones</a> |
+      <a href="privacidad.html">Política de Privacidad</a> |
+      <a href="cookies.html">Política de Cookies</a> |
+    <p style="font-size: 0.9em; color: #ccc; margin-top: 40px;">HacerDeporte.es © 2025 – Todos los derechos reservados.</p>
+  </div>
+</footer>
+
+<!-- BANNER DE COOKIES -->
+<div id="bannerCookies" style="position: fixed; bottom: 0; left: 0; right: 0; background: #111827; color: white; padding: 20px; text-align: center; font-size: 14px; box-shadow: 0 -2px 10px rgba(0,224,255,0.3); z-index: 9999;">
+  Este sitio utiliza cookies para mejorar tu experiencia. Puedes <a href="cookies.html" style="color: #00e0ff; text-decoration: underline;">leer nuestra política de cookies</a>.
+  <br><br>
+  <button id="btnAceptarCookies" style="background: #00e0ff; color: black; padding: 8px 16px; border-radius: 6px; border: none; font-weight: bold; cursor: pointer;">Aceptar</button>
+  <button id="btnRechazarCookies" style="background: transparent; color: white; padding: 8px 16px; border: 1px solid #555; border-radius: 6px; margin-left: 10px; cursor: pointer;">Rechazar</button>
+</div>
+
+<script>
+  function activarAnalytics() {
+    const scriptGA = document.createElement('script');
+    scriptGA.setAttribute('async', '');
+    scriptGA.src = 'https://www.googletagmanager.com/gtag/js?id=G-KVZQ0XGQPF';
+    document.head.appendChild(scriptGA);
+
+    const inlineGA = document.createElement('script');
+    inlineGA.innerHTML = `
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-KVZQ0XGQPF');
+    `;
+    document.head.appendChild(inlineGA);
+  }
+
+  document.addEventListener("DOMContentLoaded", function () {
+    const banner = document.getElementById("bannerCookies");
+    const aceptarBtn = document.getElementById("btnAceptarCookies");
+    const rechazarBtn = document.getElementById("btnRechazarCookies");
+    const consentimiento = localStorage.getItem("cookiesConsentimiento");
+
+    if (!consentimiento) {
+      banner.style.display = "block";
+    } else if (consentimiento === "aceptado") {
+      activarAnalytics();
+    }
+
+    aceptarBtn.addEventListener("click", function () {
+      localStorage.setItem("cookiesConsentimiento", "aceptado");
+      activarAnalytics();
+      banner.style.display = "none";
+    });
+
+    rechazarBtn.addEventListener("click", function () {
+      localStorage.setItem("cookiesConsentimiento", "rechazado");
+      banner.style.display = "none";
+    });
+  });
+</script>
+</body>
+</html>

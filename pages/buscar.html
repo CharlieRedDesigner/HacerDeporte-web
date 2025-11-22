@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Buscar Negocios - HacerDeporte.es</title>
+  <meta name="viewport" content="width=1200, initial-scale=1.0">
+   <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/choices.js/public/assets/styles/base.min.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/choices.js/public/assets/styles/choices.min.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/choices.js/public/assets/scripts/choices.min.js"></script>
+  <link rel="stylesheet" href="estilos.css"> <!-- ENLACE AL CSS GLOBAL -->
+
+    <style>
+
+
+    .filtro-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .filtro-group label {
+      font-size: 1.05rem;
+      color: #fff;
+      margin-bottom: 2px;
+    }
+    .filtro-group select {
+      background: #181A1B;
+      color: #B0B3B8;
+      border: 2px solid #00E0FF;
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 1rem;
+      min-width: 120px;
+    }
+    .filtro-btn {
+      background: #00E0FF;
+      color: #181A1B;
+      font-family: 'Arial Black', Arial, sans-serif;
+      font-size: 1.1rem;
+      border: none;
+      border-radius: 10px;
+      padding: 12px 32px;
+      cursor: pointer;
+      transition: background 0.2s;
+      margin-left: 12px;
+      margin-bottom: 2px;
+    }
+    .filtro-btn:hover {
+      background: #00FF85;
+      color: #181A1B;
+    }
+    .listado-negocios {
+      width: 1000px;
+      margin-top: 10px;
+    }
+    .negocio-lista-item {
+      display: flex;
+      align-items: center;
+      background: #23272A;
+      border-radius: 12px;
+      margin-bottom: 18px;
+      padding: 14px 18px;
+      border-left: 6px solid #00FF85;
+      box-shadow: 0 2px 8px #0002;
+      transition: box-shadow 0.2s;
+    }
+    .negocio-lista-item:hover {
+      box-shadow: 0 4px 16px #00E0FF33;
+    }
+    .negocio-img {
+      width: 60px;
+      height: 60px;
+      border-radius: 10px;
+      background: #1A6AFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-size: 1.3rem;
+      font-weight: bold;
+      margin-right: 24px;
+      flex-shrink: 0;
+      overflow: hidden;
+    }
+    .negocio-info {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .negocio-nombre {
+      color: #fff;
+      font-size: 1.1rem;
+      font-weight: bold;
+    }
+    .negocio-categoria {
+      color: #00E0FF;
+      font-size: 1rem;
+    }
+    .negocio-ciudad {
+      color: #B0B3B8;
+      font-size: 0.98rem;
+    }
+    .detalle-btn {
+      background: #1A6AFF;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 8px 24px;
+      font-size: 1rem;
+      font-family: 'Arial Black', Arial, sans-serif;
+      cursor: pointer;
+      transition: background 0.2s;
+      margin-left: 24px;
+    }
+    .detalle-btn:hover {
+      background: #00E0FF;
+      color: #181A1B;
+    }
+    footer {
+      background: #23272A;
+      color: #fff;
+      text-align: center;
+      padding: 32px 0 24px 0;
+      font-size: 1.1rem;
+      margin-top: 60px;
+    }
+    #mapa {
+      width: 1000px;
+      height: 400px;
+      border-radius: 18px;
+      margin-top: 24px;
+      margin-bottom: 24px;
+      border: 3px solid #00E0FF;
+    }
+    .filtros {
+      display: flex;
+      gap: 18px;
+      margin-bottom: 24px;
+      flex-wrap: wrap;
+
+    }
+    .filtros label {
+      color: #fff;
+      margin-right: 6px;
+    }
+    .filtros select, .filtros input {
+      border-radius: 8px;
+      border: 2px solid #00E0FF;
+      padding: 6px 12px;
+      background: #181A1B;
+      color: #B0B3B8;
+
+    }
+
+    #enlaceRegistro, #enlaceLogin {
+    display: none;
+     }
+
+     .gm-style-iw {
+        background-color: #181A1B !important;
+        border: none !important;
+        border-radius: 10px !important;
+        box-shadow: none !important;
+        padding: 0 !important;
+        overflow: hidden !important;
+        max-height: none !important;
+      }
+
+      .gm-style-iw-d {
+        overflow: hidden !important;
+        max-height: none !important;
+      }
+
+
+  </style>
+
+
+</head>
+<body>
+    <header>
+    <div class="header-content">
+    <div class="logo gradiante-texto">HacerDeporte.Es</div>
+      <nav>
+        <a href="index.html">Inicio</a>
+        <a href="buscar.html">Buscar</a>
+        <a href="negocios.html">Negocios</a>
+        <a href="profesionales.html">Profesionales</a>
+        <a href="blog.html">Blog</a>
+        <a href="registro-negocio.html" id="enlaceRegistro">Registrarse</a>
+        <a href="login.html" id="enlaceLogin">Login</a>
+      </nav>
+      <div id="usuarioArea" style="position:relative;"></div>
+    </div>
+  </header>
+  <div class="containersearch">
+    
+        <div id="mapa"></div>
+          <form class="search-box" id="filtrosForm" onsubmit="return false;">
+            <div class="search-filtros">
+              <div class="search-group">
+                <label for="ciudad">Ciudad:</label>
+                <select id="ciudad">
+                  <option value="">Todas</option>
+                  <!-- Opciones dinámicas -->
+                </select>
+              </div>
+
+              <div class="search-group">
+                <label for="categoria">Categoría:</label>
+                <select id="categoria">
+                  <option value="">Todas</option>
+                  <option value="Gimnasio">Gimnasio</option>
+                  <option value="Clínica">Clínica</option>
+                  <option value="Tienda">Tienda</option>
+                </select>
+              </div>
+
+              <div class="search-group">
+                <label for="distancia">Distancia:</label>
+                <select id="distancia">
+                  <option value="">Cualquiera</option>
+                  <option value="5">5 km</option>
+                  <option value="10">10 km</option>
+                  <option value="20">20 km</option>
+                </select>
+              </div>
+            </div>
+            </form>
+
+
+        <div class="listado-negocios" id="listadoNegocios">
+          <!-- Aquí se cargará la lista de negocios -->
+        </div>
+
+  </div>
+  <footer>
+    Contacto | FAQ | Términos | Redes sociales
+  </footer>
+
+  <!-- Google Maps API (pon tu API KEY) -->
+  <script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyCtB18O_bqJS1QLIlAw2F8LX0GR1R-AtvM"></script>
+  <!-- Firebase App (core) -->
+  <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-app-compat.js"></script>
+  <!-- Firebase Auth -->
+  <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-auth-compat.js"></script>
+  <!-- Firebase Firestore -->
+  <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-firestore-compat.js"></script>
+  <script>
+    // Configuración Firebase
+    const firebaseConfig = {
+      apiKey: "AIzaSyDuwFvZTNedb4qtcAealdHw7PILMepeWSg",
+      authDomain: "hacerdeporte-eb4f7.firebaseapp.com",
+      projectId: "hacerdeporte-eb4f7",
+      storageBucket: "hacerdeporte-eb4f7.appspot.com",
+      messagingSenderId: "201794238755",
+      appId: "1:201794238755:web:2bbca4fba44cb8bd15b496"
+    };
+   firebase.initializeApp(firebaseConfig);
+    const db = firebase.firestore();
+    const auth = firebase.auth(); // <- ¡FALTA ESTO!
+
+    auth.onAuthStateChanged(async user => {
+      const usuarioArea = document.getElementById('usuarioArea');
+      if (!usuarioArea) return;
+
+      if (user) {
+        // Ocultar login/registro
+        const enlaceRegistro = document.getElementById('enlaceRegistro');
+        const enlaceLogin = document.getElementById('enlaceLogin');
+        if (enlaceRegistro) enlaceRegistro.style.display = 'none';
+        if (enlaceLogin) enlaceLogin.style.display = 'none';
+
+        // Obtener datos del negocio
+        let negocio = null;
+        try {
+          const doc = await db.collection('negocios').doc(user.uid).get();
+          negocio = doc.exists ? doc.data() : null;
+        } catch (e) { negocio = null; }
+
+        // Mostrar avatar
+        let avatarHtml = '';
+        if (negocio && negocio.logoUrl) {
+          avatarHtml = `<img src="${negocio.logoUrl}" alt="Logo negocio">`;
+        } else if (negocio && negocio.nombre) {
+          const iniciales = negocio.nombre.split(' ').map(p => p[0]).join('').substring(0,2).toUpperCase();
+          avatarHtml = iniciales;
+        } else {
+          avatarHtml = '<i class="fa fa-user"></i>';
+        }
+
+        usuarioArea.innerHTML = `
+          <div class="usuario-menu" id="usuarioMenu">
+            <div class="usuario-avatar" id="usuarioAvatar">${avatarHtml}</div>
+            <div class="usuario-toggle" id="usuarioToggle">&#9660;</div>
+            <div class="usuario-dropdown" id="usuarioDropdown">
+              <a href="panel-negocio.html">Ir a panel</a>
+              <button onclick="cerrarSesion()">Cerrar sesión</button>
+            </div>
+          </div>
+        `;
+
+        // Menú desplegable
+        const menu = document.getElementById('usuarioMenu');
+        const toggle = document.getElementById('usuarioToggle');
+        toggle.onclick = () => menu.classList.toggle('open');
+        document.addEventListener('click', e => {
+          if (!menu.contains(e.target)) menu.classList.remove('open');
+        });
+
+      } else {
+        usuarioArea.innerHTML = '';
+        document.getElementById('enlaceRegistro').style.display = 'inline-block';
+        document.getElementById('enlaceLogin').style.display = 'inline-block';
+      }
+    });
+
+  // Función cerrar sesión global
+  function cerrarSesion() {
+    auth.signOut().then(() => {
+      window.location.href = "index.html";
+    });
+  }
+
+    let mapa, marcadorUsuario, marcadoresNegocios = [];
+    let negocios = [];
+
+    // Inicializar mapa centrado en España
+    function initMapa() {
+      mapa = new google.maps.Map(document.getElementById('mapa'), {
+        center: { lat: 40.4168, lng: -3.7038 }, // Madrid
+        zoom: 6,
+        styles: [
+          { elementType: "geometry", stylers: [{ color: "#212121" }] },
+          { elementType: "labels.icon", stylers: [{ visibility: "off" }] },
+          { elementType: "labels.text.fill", stylers: [{ color: "#757575" }] },
+          { elementType: "labels.text.stroke", stylers: [{ color: "#212121" }] },
+          {
+            featureType: "administrative",
+            elementType: "geometry",
+            stylers: [{ color: "#757575" }]
+          },
+          {
+            featureType: "poi",
+            elementType: "geometry",
+            stylers: [{ color: "#181818" }]
+          },
+          {
+            featureType: "road",
+            elementType: "geometry",
+            stylers: [{ color: "#383838" }]
+          },
+          {
+            featureType: "road",
+            elementType: "geometry.stroke",
+            stylers: [{ color: "#212121" }]
+          },
+          {
+            featureType: "road",
+            elementType: "labels.text.fill",
+            stylers: [{ color: "#8a8a8a" }]
+          },
+          {
+            featureType: "transit",
+            elementType: "geometry",
+            stylers: [{ color: "#2f3948" }]
+          },
+          {
+            featureType: "water",
+            elementType: "geometry",
+            stylers: [{ color: "#000000" }]
+          },
+          {
+            featureType: "water",
+            elementType: "labels.text.fill",
+            stylers: [{ color: "#3d3d3d" }]
+          }
+        ]
+
+      });
+
+      // Intentar obtener ubicación del usuario
+      if (navigator.geolocation) {
+        navigator.geolocation.getCurrentPosition(pos => {
+          const userPos = { lat: pos.coords.latitude, lng: pos.coords.longitude };
+          marcadorUsuario = new google.maps.Marker({
+            position: userPos,
+            map: mapa,
+            title: "Tu ubicación",
+            icon: "https://maps.google.com/mapfiles/ms/icons/blue-dot.png"
+          });
+          mapa.setCenter(userPos);
+          mapa.setZoom(12);
+        });
+      }
+
+      cargarNegocios();
+    }
+
+    // Cargar negocios de Firestore
+    async function cargarNegocios() {
+      const snapshot = await db.collection('negocios').get();
+      negocios = [];
+      let ciudades = new Set();
+      snapshot.forEach(doc => {
+        const data = doc.data();
+        if (data.lat && data.lng) {
+          negocios.push({ id: doc.id, ...data });
+          if (data.ciudad) ciudades.add(data.ciudad);
+        }
+      });
+      // Rellenar select de ciudades
+      const ciudadSelect = document.getElementById('ciudad');
+      ciudadSelect.innerHTML = '<option value="">Todas</option>';
+      Array.from(ciudades).sort().forEach(ciudad => {
+        ciudadSelect.innerHTML += `<option value="${ciudad}">${ciudad}</option>`;
+      });
+      mostrarNegociosEnMapa();
+      document.getElementById('ciudad').addEventListener('change', mostrarNegociosEnMapa);
+      document.getElementById('categoria').addEventListener('change', mostrarNegociosEnMapa);
+      document.getElementById('distancia').addEventListener('change', mostrarNegociosEnMapa);
+
+    }
+
+    function normalizar(str) {
+      return (str || '').toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+    }
+
+
+    // Mostrar negocios en el mapa según filtros
+    function mostrarNegociosEnMapa() {
+        // Eliminar marcadores anteriores
+        marcadoresNegocios.forEach(m => m.setMap(null));
+        marcadoresNegocios = [];
+
+        // Filtros
+        const ciudad = normalizar(document.getElementById('ciudad').value);
+        const categoria = normalizar(document.getElementById('categoria').value);
+
+        const distancia = document.getElementById('distancia').value;
+        let negociosFiltrados = negocios;
+
+        // Filtrar por ciudad
+        if (ciudad) {
+          negociosFiltrados = negociosFiltrados.filter(n => normalizar(n.ciudad) === ciudad);
+          if (negociosFiltrados.length > 0) {
+            mapa.setCenter({ lat: negociosFiltrados[0].lat, lng: negociosFiltrados[0].lng });
+            mapa.setZoom(12);
+          }
+        }
+
+        // Filtrar por categoría
+        if (categoria) {
+          negociosFiltrados = negociosFiltrados.filter(n => normalizar(n.tipo) === categoria);
+        }
+
+        // Filtrar por distancia (si hay ubicación de usuario)
+        if (distancia && marcadorUsuario) {
+          const userPos = marcadorUsuario.getPosition();
+          negociosFiltrados = negociosFiltrados.filter(n => {
+            const d = google.maps.geometry.spherical.computeDistanceBetween(
+              new google.maps.LatLng(n.lat, n.lng),
+              userPos
+            );
+            return d <= parseInt(distancia) * 1000;
+          });
+        }
+
+        // Añadir marcadores
+        // Añadir marcadores
+negociosFiltrados.forEach(n => {
+  let icono = "https://maps.google.com/mapfiles/ms/icons/red-dot.png"; // Icono por defecto
+
+  if (normalizar(n.tipo) === "gimnasio") {
+    icono = "https://firebasestorage.googleapis.com/v0/b/hacerdeporte-eb4f7.firebasestorage.app/o/img%2Fmancuerna.png?alt=media";
+  } else if (normalizar(n.tipo) === "clinica") {
+    icono = "https://firebasestorage.googleapis.com/v0/b/hacerdeporte-eb4f7.firebasestorage.app/o/img%2Fclinica.png?alt=media";
+  } else if (normalizar(n.tipo) === "tienda") {
+    icono = "https://firebasestorage.googleapis.com/v0/b/hacerdeporte-eb4f7.firebasestorage.app/o/img%2Ftienda.png?alt=media";
+  }
+
+  const marker = new google.maps.Marker({
+    position: { lat: n.lat, lng: n.lng },
+    map: mapa,
+    title: n.nombre,
+    icon: {
+      url: icono,
+      scaledSize: new google.maps.Size(32, 32)
+    }
+  });
+
+  const info = new google.maps.InfoWindow({
+    content: `
+      <div style="
+        background:#181A1B;
+        padding: 10px 12px;
+        border-radius: 10px;
+        color: #fff;
+        width: 210px;
+        font-family: Arial, sans-serif;
+        box-sizing: border-box;
+      ">
+        ${n.logoUrl ? `<img src="${n.logoUrl}" alt="Logo" style="
+          width: 100%;
+          height: 80px;
+          object-fit: cover;
+          border-radius: 6px;
+          margin-bottom: 8px;
+        ">` : ''}
+        <div style="
+          font-size: 1rem;
+          font-weight: bold;
+          color: #fff;
+          white-space: nowrap;
+          overflow: hidden;
+          text-overflow: ellipsis;
+          margin-bottom: 4px;
+        ">${n.nombre || 'Negocio'}</div>
+        <div style="
+          font-size: 0.85rem;
+          color: #00E0FF;
+          white-space: nowrap;
+          overflow: hidden;
+          text-overflow: ellipsis;
+          margin-bottom: 10px;
+        ">${n.tipo || ''} · ${n.ciudad || ''}</div>
+        <button onclick="irADetalle('${n.id}')"
+          style="
+            padding: 6px 10px;
+            font-size: 0.85rem;
+            background: #00E0FF;
+            color: #181A1B;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+          ">
+          Ver ficha
+        </button>
+      </div>
+    `,
+    pixelOffset: new google.maps.Size(0, -35)
+  });
+
+  marker.addListener('click', () => info.open(mapa, marker));
+  marcadoresNegocios.push(marker);
+});
+
+        // Mostrar listado debajo de los filtros
+        const listado = document.getElementById('listadoNegocios');
+        if (negociosFiltrados.length === 0) {
+          listado.innerHTML = '<div style="color:#B0B3B8; margin:24px 0;">No hay negocios que coincidan con los filtros.</div>';
+          return;
+        }
+        listado.innerHTML = negociosFiltrados.map(n => `
+          <div class="negocio-lista-item">
+            <div class="negocio-img">
+              ${n.logoUrl ? `<img src="${n.logoUrl}" alt="Logo" style="width:100%;height:100%;object-fit:cover;border-radius:10px;">` : (n.nombre ? n.nombre.split(' ').map(p => p[0]).join('').substring(0,2).toUpperCase() : '<i class="fa fa-user"></i>')}
+            </div>
+            <div class="negocio-info">
+              <div class="negocio-nombre">${n.nombre || 'Negocio'}</div>
+              <div class="negocio-categoria">${n.tipo || ''}</div>
+              <div class="negocio-ciudad">${n.ciudad || ''}</div>
+            </div>
+            <button class="detalle-btn" onclick="irADetalle('${n.id}')">Ver perfil</button>
+
+          </div>
+        `).join('');
+      }
+
+
+    // Filtros
+    document.addEventListener('DOMContentLoaded', () => {
+      initMapa();
+      document.getElementById('ciudad').addEventListener('change', mostrarNegociosEnMapa);
+      document.getElementById('categoria').addEventListener('change', mostrarNegociosEnMapa);
+      document.getElementById('distancia').addEventListener('change', mostrarNegociosEnMapa);
+    });
+
+    function renderNegocios(lista) {
+        const cont = document.getElementById('listadoNegocios');
+        cont.innerHTML = '';
+        if (lista.length === 0) {
+          cont.innerHTML = '<div style="color:#FF4F4F;text-align:center;margin:32px 0;">No se encontraron negocios con esos filtros.</div>';
+          return;
+        }
+        lista.forEach(negocio => {
+          cont.innerHTML += `
+            <div class="negocio-lista-item">
+              <div class="negocio-img">${negocio.logoUrl ? `<img src="${negocio.logoUrl}" style="width:100%;height:100%;object-fit:cover;border-radius:8px;">` : (negocio.nombre ? negocio.nombre.substring(0,2).toUpperCase() : 'ND')}</div>
+              <div class="negocio-info">
+                <div class="negocio-nombre">${negocio.nombre || ''}</div>
+                <div class="negocio-categoria">${negocio.tipo || ''}</div>
+                <div class="negocio-ciudad">${negocio.ciudad || ''}</div>
+              </div>
+              <button class="detalle-btn" onclick="irADetalle('${negocio.id}')">Ir a detalle</button>
+            </div>
+          `;
+        });
+      }
+
+      function irADetalle(id) {
+        window.location.href = `detalle-negocio.html?id=${id}`;
+      }
+
+
+
+  </script>
+  <!-- Google Maps Geometry library para calcular distancias -->
+  <script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyCtB18O_bqJS1QLIlAw2F8LX0GR1R-AtvM&libraries=geometry"></script>
+</body>
+</html>

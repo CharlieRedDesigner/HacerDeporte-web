@@ -1,0 +1,1213 @@
+no es tema de css, es como que no se inicia cuando es movil y no se renderiza:<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Buscar gimnasios y centros deportivos | HacerDeporte.es</title>
+  <meta name="description" content="Encuentra y compara gimnasios, centros deportivos y profesionales del deporte. Filtra por ciudad y categoría y contacta gratis.">
+  <link rel="icon" href="/public/favicon.ico" type="image/x-icon">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Canonical de la página de búsqueda -->
+  <link rel="canonical" href="https://www.hacerdeporte.es/pages/buscarnegocios.html">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_ES">
+  <meta property="og:site_name" content="HacerDeporte.es">
+  <meta property="og:title" content="Buscar gimnasios y centros deportivos | HacerDeporte.es">
+  <meta property="og:description" content="Encuentra y compara gimnasios, centros deportivos y profesionales cerca de ti. Filtra por actividad y ciudad y contacta gratis.">
+  <meta property="og:url" content="https://www.hacerdeporte.es/pages/buscarnegocios.html">
+  <meta property="og:image" content="https://www.hacerdeporte.es/img/og/hacerdeporte-buscador-1200x630.webp">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Directorio de gimnasios y centros deportivos en España">
+
+  <!-- Twitter Cards -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Buscar gimnasios y centros deportivos | HacerDeporte.es">
+  <meta name="twitter:description" content="Encuentra y compara gimnasios, centros deportivos y profesionales cerca de ti.">
+  <meta name="twitter:image" content="https://www.hacerdeporte.es/img/og/hacerdeporte-buscador-1200x630.webp">
+
+  <!-- Preconnect -->
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="preconnect" href="https://www.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://maps.googleapis.com" crossorigin>
+  <link rel="preconnect" href="https://firebasestorage.googleapis.com" crossorigin>
+
+  <!-- Choices CSS (seguimos usando para otros selects) -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/choices.js/public/assets/styles/choices.min.css">
+
+  <!-- UI -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="/estilos/estilos.css">
+  <script src="https://cdn.jsdelivr.net/npm/choices.js/public/assets/scripts/choices.min.js" defer></script>
+
+  <!-- Estilos mínimos para el botón y el modal de categorías (escritorio + móvil) -->
+  <style>
+    .btn-categoria {
+      width: 100%;
+      height: 44px;
+      border-radius: 8px;
+      border: 2px solid #00E0FF;
+      background: linear-gradient(90deg, #00E0FF, #00FF85);
+      color: #000;
+      font-size: 1rem;
+      font-style: bold;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding-left: 16px;
+      gap: 8px;
+    }
+
+    .btn-categoria #txtBtnCategoria{
+  flex: 1 1 auto;   /* que pueda encogerse */
+  min-width: 0;     /* CLAVE en flex para que funcione el ellipsis */
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  text-align: left; /* opcional */
+}
+
+    	.btn-categoria[data-empty="1"] {
+			background: #000E1A;
+			color: #fff;
+			border: 1px solid #00E0FF;
+		}
+
+    /* Modal categorías/actividades reutilizable en todas las vistas */
+    .modal-categorias {
+      position: fixed; inset: 0;
+      background: rgba(0,0,0,0.7);
+      display: none;
+      justify-content: center; align-items: center;
+      z-index: 99999;
+    }
+    .modal-categorias .modal-contenido {
+      background: #111827;
+      padding: 28px;
+      border-radius: 16px;
+      width: min(780px, 92vw);
+      max-height: 70vh;
+      overflow-y: auto;
+      border: 2px solid #00E0FF;
+      box-shadow: 0 0 20px rgba(0,224,255,.35);
+      position: relative;
+    }
+    .modal-categorias .cerrar-x{
+      position:absolute; top:10px; right:14px; color:#fff; font-size:22px; cursor:pointer;
+    }
+    .modal-categorias h3{
+      margin: 0 0 16px; font-size:1.2rem;
+      background: linear-gradient(90deg, #00E0FF, #00FF85);
+      -webkit-background-clip:text; -webkit-text-fill-color:transparent; font-weight:600;
+    }
+    .lista-categorias{
+      display:grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap:12px;
+    }
+    .lista-categorias button{
+      padding:10px 12px;
+      background:#0b0f1c;
+      color:#fff;
+      border:2px solid #00E0FF;
+      border-radius:10px;
+      cursor:pointer;
+      font-weight:600;
+      transition: transform .15s ease, background .2s ease, color .2s ease, border-color .2s ease;
+      text-align: left;
+    }
+    .lista-categorias button:hover{
+      transform: translateY(-1px);
+      background: linear-gradient(90deg, #00E0FF, #00FF85);
+      color:#000;
+      border-color: transparent;
+    }
+
+    /* móvil */
+@media (max-width:768px){
+  #busqueda-movil{ display:block; }
+  .contenedor-filtros-z{ display:none; }
+}
+/* escritorio */
+@media (min-width:769px){
+  #busqueda-movil{ display:none; }
+  .contenedor-filtros-z{ display:block; }
+}
+
+
+  </style>
+
+  <!-- GA4 + Consent Mode (default denied) -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){ dataLayer.push(arguments); }
+    gtag('consent', 'default', {
+      ad_storage: 'denied',
+      analytics_storage: 'denied',
+      ad_user_data: 'denied',
+      ad_personalization: 'denied',
+      functionality_storage: 'granted',
+      security_storage: 'granted'
+    });
+  </script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-KVZQ0XGQPF"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      try {
+        if (localStorage.getItem('cookiesConsentimiento') === 'aceptado' && typeof gtag === 'function') {
+          gtag('consent', 'update', {
+            analytics_storage: 'granted',
+            ad_storage: 'denied',
+            ad_user_data: 'denied',
+            ad_personalization: 'denied'
+          });
+          gtag('js', new Date());
+          gtag('config', 'G-KVZQ0XGQPF', { anonymize_ip: true });
+        }
+      } catch(e){}
+    });
+  </script>
+</head>
+
+<body>
+  <header>
+    <div class="header-content">
+      <a href="/index.html" class="logo gradiante-texto">HacerDeporte.Es</a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú">
+        <i class="fas fa-bars" aria-hidden="true"></i>
+      </button>
+      <nav id="menuPrincipal">
+        <a href="/index.html">Inicio</a>
+        <a href="/pages/buscarnegocios.html" aria-current="page">Negocios</a>
+        <a href="/pages/blog.html">Blog</a>
+        <a href="/pages/registro-negocio.html" id="enlaceRegistro">Registrarse</a>
+        <a href="/pages/login.html" id="enlaceLogin">Login</a>
+      </nav>
+      <div id="usuarioArea" style="position:relative;"></div>
+    </div>
+  </header>
+
+  <div class="layout-total">
+    <div class="containersearch">
+
+      <!-- 🔍 MÓVIL -->
+      <section id="busqueda-movil" class="busqueda-movil">
+        <div class="campo-ciudad">
+          <i class="fas fa-map-marker-alt" aria-hidden="true"></i>
+          <input type="text" id="ciudadInputMovil" placeholder="¿En qué ciudad buscas?" autocomplete="off">
+        </div>
+
+        <div class="busqueda-opciones-movil">
+          <div class="grid-opciones-movil">
+            <div class="opcion" data-tipo="centro" id="opcionCentro"><span>Centro</span></div>
+            <div class="opcion" data-tipo="profesional" id="opcionProfesional" onclick="mostrarAlertaProfesional()"><span>Profesional</span></div>
+          </div>
+        </div>
+
+        <div id="mapa" role="region" aria-label="Mapa de negocios"></div>
+
+        <div class="filtros-movil-extra">
+          <div class="opcion" data-tipo="categoria" id="opcionCategoriaMovil" role="button" tabindex="0"><span>Categoría</span></div>
+          <div class="opcion" data-tipo="actividad" id="opcionActividadMovil" role="button" tabindex="0"><span>Actividad</span></div>
+          <div class="opcion" data-tipo="instalaciones" id="opcionInstalacionesMovil" role="button" tabindex="0"><span>Instalaciones</span></div>
+        </div>
+      </section>
+
+      <!-- 🖥️ ESCRITORIO -->
+      <div class="contenedor-filtros-z">
+        <form class="search-box" id="filtrosForm" onsubmit="return false;" role="search" aria-label="Filtros de búsqueda">
+          <div class="search-filtros-buscador">
+            <div class="search-group" style="position: relative;">
+              <label for="ciudadInput">Ciudad:</label>
+              <input type="text" id="ciudadInput" placeholder="Busca por ciudad" autocomplete="off">
+            </div>
+
+            <div class="search-group">
+              <label for="tipo">Tipo:</label>
+              <select id="tipo"></select>
+            </div>
+
+            <!-- 🔁 cambio categoría a modal: botón + hidden -->
+            <div class="search-group">
+              <label for="btnAbrirCategorias">Categoría:</label>
+              <button type="button" id="btnAbrirCategorias" class="btn-categoria" data-empty="1">
+                <span id="txtBtnCategoria">Selecciona</span>
+              </button>
+              <input type="hidden" id="categoria" value="">
+            </div>
+
+            <div class="search-group">
+              <label for="actividad">Actividad:</label>
+              <select id="actividad" disabled>
+                <option value="">Busca por actividad</option>
+              </select>
+            </div>
+
+            <div class="search-group">
+              <label for="instalaciones">Instalaciones:</label>
+              <select id="instalaciones" disabled>
+                <option value="">Busca por instalaciones</option>
+              </select>
+            </div>
+          </div>
+        </form>
+      </div>
+
+      <div id="mapaEscritorio" role="region" aria-label="Mapa de negocios (escritorio)"></div>
+
+      <!-- Loader listado -->
+      <div id="loaderListado" style="display: none; margin-top: 40px; text-align: center;">
+        <div style="width: 100%; max-width: 400px; margin: 0 auto; background-color: #333; border-radius: 10px; overflow: hidden;">
+          <div id="barraProgresoListado" style="height: 12px; width: 0%; background: linear-gradient(to right, #00f0ff, #00ffb3); transition: width 0.4s;"></div>
+        </div>
+        <div style="margin-top: 12px; color: #aaa; font-size: 14px;">Buscando centros...</div>
+      </div>
+
+      <div class="listado-negocios" id="listadoNegocios" aria-live="polite"></div>
+    </div>
+  </div>
+
+  <footer>
+    <div style="text-align: center; padding: 20px; color: white;">
+      <a href="/pages/contacto.html">Contacto</a> |
+      <a href="/pages/faq.html">FAQ</a> |
+      <a href="/pages/terminos.html">Términos y Condiciones</a> |
+      <a href="/pages/privacidad.html">Política de Privacidad</a> |
+      <a href="/pages/cookies.html">Política de Cookies</a>
+      <p style="font-size: 0.9em; color: #ccc; margin-top: 40px;">HacerDeporte.es © 2025 – Todos los derechos reservados.</p>
+    </div>
+  </footer>
+
+  <!-- Firebase -->
+  <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-firestore-compat.js"></script>
+
+<script>
+  const PAGE_SIZE = 24;
+  let paginaListado = 1;
+  let listaCompletaUI = [];
+</script>
+
+  <script>
+
+
+    // === Dispositivo ===
+    let esMovil=false, esTablet=false, esEscritorio=false;
+    function detectarDispositivo(){
+      const w = window.innerWidth;
+      esMovil = w <= 768;
+      esTablet = w > 768 && w <= 1024;
+      esEscritorio = w > 1024;
+      console.log("📱 Dispositivo:", esMovil ? "Móvil" : esTablet ? "Tablet" : "Escritorio");
+    }
+    detectarDispositivo();
+    window.addEventListener('resize', () => {
+  detectarDispositivo();
+  aplicarEstilosSegunDispositivo();
+
+  const cont = getContenedorMapa();
+  if (mapa && cont && mapa.getDiv() !== cont) {
+    const center = mapa.getCenter(), zoom = mapa.getZoom();
+    mapa = new google.maps.Map(cont, { center, zoom, styles: mapa.styles || [] });
+    mostrarNegociosEnMapa();
+    setTimeout(() => google.maps.event.trigger(mapa, 'resize'), 0);
+  }
+});
+
+
+    // === Firebase ===
+    const firebaseConfig = {
+      apiKey: "AIzaSyDuwFvZTNedb4qtcAealdHw7PILMepeWSg",
+      authDomain: "hacerdeporte-eb4f7.firebaseapp.com",
+      projectId: "hacerdeporte-eb4f7",
+      storageBucket: "hacerdeporte-eb4f7.firebasestorage.app",
+      messagingSenderId: "201794238755",
+      appId: "1:201794238755:web:2bbca4fba44cb8bd15b496"
+    };
+    firebase.initializeApp(firebaseConfig);
+    const db = firebase.firestore();
+    const auth = firebase.auth();
+
+    // === Estado usuario (header) ===
+    window.addEventListener('DOMContentLoaded', () => {
+      auth.onAuthStateChanged(async user => {
+        const usuarioArea = document.getElementById('usuarioArea');
+        const enlaceRegistro = document.getElementById('enlaceRegistro');
+        const enlaceLogin = document.getElementById('enlaceLogin');
+
+        if (!usuarioArea) return;
+
+        if (user) {
+          if (enlaceRegistro) enlaceRegistro.style.display = 'none';
+          if (enlaceLogin) enlaceLogin.style.display = 'none';
+
+          let negocio = null;
+          try { const doc = await db.collection('negocios').doc(user.uid).get(); negocio = doc.exists ? doc.data() : null; } catch(e){}
+
+          let avatarHtml = '';
+          if (negocio?.logoUrl) avatarHtml = `<img src="${negocio.logoUrl}" alt="Logo negocio">`;
+          else if (negocio?.nombre) avatarHtml = negocio.nombre.split(' ').map(p=>p[0]).join('').substring(0,2).toUpperCase();
+          else avatarHtml = '<i class="fa fa-user"></i>';
+
+          usuarioArea.innerHTML = `
+            <div class="usuario-menu" id="usuarioMenu">
+              <div class="usuario-avatar" id="usuarioAvatar">${avatarHtml}</div>
+              <div class="usuario-toggle" id="usuarioToggle">&#9660;</div>
+              <div class="usuario-dropdown" id="usuarioDropdown">
+                <a href="/pages/panel-negocio.html">Ir a panel</a>
+                <button onclick="cerrarSesion()">Cerrar sesión</button>
+              </div>
+            </div>
+          `;
+          const menu = document.getElementById('usuarioMenu');
+          const toggle = document.getElementById('usuarioToggle');
+          toggle.onclick = () => menu.classList.toggle('open');
+          document.addEventListener('click', e => { if (!menu.contains(e.target)) menu.classList.remove('open'); });
+        } else {
+          if (enlaceRegistro) enlaceRegistro.style.display = 'inline-block';
+          if (enlaceLogin) enlaceLogin.style.display = 'inline-block';
+          usuarioArea.innerHTML = '';
+        }
+      });
+    });
+    function cerrarSesion(){ auth.signOut().then(()=>{ window.location.href="/index.html"; }); }
+
+    // === Catálogos ===
+    const categoriasNegocio = [
+      "Gimnasio", "Clínica", "Tienda",
+      "Centro de entrenamiento funcional", "Box de CrossFit", "Centro de actividades al aire libre"
+    ];
+    const categoriasProfesional = [
+      "Entrenador personal", "Fisioterapeuta", "Nutricionista",
+      "Monitor de pilates", "Monitor de yoga", "Preparador físico"
+    ];
+    const actividadesPorTipo = {
+      gimnasio: ["Musculación","Cardio","Spinning","CrossFit","Pilates","Yoga","Zumba","Boxeo","Entrenamiento funcional","TRX","HIIT","Step","BodyPump","Ciclo indoor","Stretching","Artes marciales","Aeróbic","Escalada indoor","Calistenia","Entrenamiento personal"],
+      clinica: ["Fisioterapia","Rehabilitación","Podología","Osteopatía","Nutrición","Psicología deportiva","Acupuntura","Pilates terapéutico","Terapia ocupacional","Masajes","Readaptación deportiva","Electroterapia","Reeducación postural","Estudio biomecánico","Terapia manual","Kinesiología","Neurorehabilitación","Terapia con ondas de choque","Punción seca","Tratamientos articulares"],
+      tienda: ["Ropa deportiva","Calzado deportivo","Accesorios fitness","Suplementos","Equipamiento para gimnasios","Bicicletas y accesorios","Material de yoga/pilates","Nutrición deportiva","Balones y pelotas","Protecciones deportivas","Guantes y vendajes","Gorras y mochilas","Tecnología deportiva","Textil técnico","Ropa de montaña","Raquetas y palas","Nadadores y trajes","Skate y patines","Camisetas de equipos","Outlet deportivo"],
+      "centro de entrenamiento funcional": ["Entrenamiento funcional","HIIT","CrossFit","TRX","Kettlebell","Bodyweight","Movilidad articular","Prevención de lesiones","Core training","Circuit training","Trabajo postural","Powerlifting","Strongman","Halterofilia","Velocidad y agilidad","Resistencia metabólica","Estabilidad y equilibrio","Entrenamiento por intervalos","Técnica de levantamiento","Reeducación motora"],
+      "box de crossfit": ["CrossFit","WOD","Halterofilia","Gimnásticos","Endurance","Open Box","Mobility","Open Gym","Strongman","MetCon","Entrenamiento funcional","Levantamiento olímpico","EMOM","AMRAP","Partner WOD","Skills","Competición interna","Adaptive WOD","Benchmark WODs","Hero WODs"],
+      "centro de actividades al aire libre": ["Senderismo","Ciclismo","Trail running","Marcha nórdica","Kayak","Escalada","Rafting","Yoga al aire libre","Bootcamp","Juegos cooperativos","Trekking","Paddle surf","Orientación","Campamentos deportivos","Running grupal","Outdoor training","Entrenamiento funcional en parques","Mindfulness al aire libre","Fotografía de naturaleza activa","Eventos deportivos en la naturaleza"],
+      estetica: ["Tratamientos faciales","Limpieza de cutis","Microdermoabrasión","Peeling químico","Radiofrecuencia facial","Higiene facial profunda","Tratamientos antiacné","Rejuvenecimiento facial","Depilación láser","Fotodepilación","Cavitación","Presoterapia","Masajes relajantes","Masajes reductores","Drenaje linfático","Tratamientos corporales reafirmantes","Manicura y pedicura","Uñas acrílicas o gel","Diseño de cejas y pestañas","Maquillaje profesional"]
+    };
+    const actividadesPorTipoProfesional = {
+      "entrenador personal": ["Entrenamiento funcional","Entrenamiento de fuerza","HIIT","Cardio","Pérdida de peso","Coaching deportivo","Preparación de oposiciones","Tonificación","Entrenamiento para mayores","Entrenamiento online","Movilidad articular","Core y estabilidad","Entrenamiento en suspensión","Rutinas personalizadas","Control de progreso","Entrenamiento en pareja","Entrenamiento con pesas libres","Evaluación inicial","Entrenamiento con bandas elásticas","Asesoramiento personalizado"],
+      "fisioterapeuta": ["Fisioterapia deportiva","Rehabilitación","Punción seca","Masaje terapéutico","Terapia manual","Readaptación funcional","Ejercicio terapéutico","Vendaje neuromuscular","Electroterapia","Pilates terapéutico","Fisioterapia respiratoria","Recuperación postquirúrgica","Neuromodulación","Terapia miofascial","Ultrasonidos","Estiramientos asistidos","Escuela de espalda","Drenaje linfático","Terapias combinadas","Valoración funcional"],
+      "nutricionista": ["Nutrición deportiva","Pérdida de peso","Nutrición clínica","Educación alimentaria","Planes personalizados","Seguimiento nutricional","Nutrición infantil","Control de colesterol","Dietas vegetarianas/veganas","Nutrición hormonal","Control de diabetes","Reeducación digestiva","Planificación semanal","Etiqueta nutricional","Suplementación","Intolerancias alimentarias","Asesoramiento online","Nutrición antiinflamatoria","Nutrición para embarazo","Nutrición digestiva"],
+      "monitor de pilates": ["Pilates suelo","Pilates máquina","Pilates postural","Pilates embarazo","Pilates tercera edad","Pilates terapéutico","Pilates en grupo","Pilates individual","Pilates con accesorios","Pilates espalda sana","Pilates dinámico","Pilates para deportistas","Pilates para niños","Pilates al aire libre","Control postural","Respiración y movimiento","Reeducación corporal","Pilates consciente","Pilates nivel avanzado","Pilates para embarazadas con experiencia"],
+      "monitor de yoga": ["Hatha Yoga","Vinyasa Yoga","Yoga terapéutico","Yoga embarazadas","Yoga al aire libre","Meditación","Mindfulness","Yoga restaurativo","Yoga infantil","Ashtanga Yoga","Yoga para mayores","Respiración consciente (Pranayama)","Yoga en pareja","Yoga Nidra","Chakra Yoga","Yoga para la espalda","Yoga con música","Yoga dinámico","Yoga con velas","Yoga para reducir el estrés"],
+      "preparador físico": ["Preparación física general","Fuerza y resistencia","Entrenamiento para deportistas","Prevención de lesiones","Velocidad y agilidad","Rehabilitación deportiva","Entrenamiento funcional avanzado","Evaluación de rendimiento","Planificación deportiva","Test de condición física","Coordinación y equilibrio","Entrenamiento en campo","Entrenamiento indoor","Biomecánica aplicada","Control de cargas","Trabajo con TRX","Periodización del entrenamiento","Entrenamiento con propiocepción","Sesiones de recuperación","Técnicas de activación muscular"]
+    };
+
+    // === Utils ===
+
+    
+async function inferirCiudadDesdePos(userPos){
+  return new Promise((resolve) => {
+    const geocoder = new google.maps.Geocoder();
+    geocoder.geocode({ location: userPos }, (results, status) => {
+      if (status === "OK" && results?.[0]?.address_components) {
+        const comps = results[0].address_components;
+        const city =
+          comps.find(c => c.types.includes("locality")) ||
+          comps.find(c => c.types.includes("administrative_area_level_2")) ||
+          comps.find(c => c.types.includes("administrative_area_level_1"));
+        resolve(city?.long_name || "");
+      } else {
+        resolve("");
+      }
+    });
+  });
+}
+
+
+    const toKey = s => (s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[-_]+/g,' ').replace(/\s+/g,' ').trim();
+    const fromSlug = s => toKey((s||'').replace(/-/g,' '));
+    const toSlug   = s => toKey(s).replace(/\s+/g,'-');
+    const normalizar = toKey;
+
+    // 🔁 helper: label visible de categoría desde su key
+   function tituloDesdeKey(key){
+  if (!key) return 'Todas';
+  const hit = categoriasNegocio.find(c => toKey(c) === key);
+  return hit || key.split(' ').map(w=>w.charAt(0).toUpperCase()+w.slice(1)).join(' ');
+}
+
+    // === GA helpers ===
+    function canTrack(){ return localStorage.getItem('cookiesConsentimiento') === 'aceptado' && typeof gtag === 'function'; }
+    function trackFilterChange(name, value){
+      if (!canTrack()) return;
+      gtag('event','filter_change',{ filter_name:name, filter_value:String(value||''), device_type: esMovil?'mobile':(esTablet?'tablet':'desktop'), location:'buscarnegocios' });
+    }
+    function trackMarkerClick(item){
+      if (!canTrack()) return;
+      gtag('event','select_content',{ content_type:'map_marker', item_id:item.id, item_category:item.tipo||'', city:item.ciudad||'', source:'map', device_type: esMovil?'mobile':(esTablet?'tablet':'desktop') });
+    }
+    function trackListClick(item){
+      if (!canTrack()) return;
+      gtag('event','select_content',{ content_type:'listing_item', item_id:item.id, item_category:item.tipo||'', city:item.ciudad||'', source:'list', device_type: esMovil?'mobile':(esTablet?'tablet':'desktop') });
+    }
+
+
+    // === Estado buscador ===
+    let tipoUsuarioMovil = ''; // 'negocio' | 'profesional'
+    let mapa, marcadorUsuario, marcadoresNegocios = [];
+    let negocios = [];
+
+		    // Devuelve el contenedor realmente visible (#mapa en móvil o #mapaEscritorio en desktop)
+		function getContenedorMapa(){
+		  const m = document.getElementById('mapa');
+		  const d = document.getElementById('mapaEscritorio');
+		  const visible = el => el && getComputedStyle(el).display !== 'none' && el.offsetWidth > 0 && el.offsetHeight > 0;
+		  return visible(m) ? m : (visible(d) ? d : (m || d));
+		}
+
+
+    // === Mapa ===
+    async function initMapa(){
+      aplicarEstilosSegunDispositivo();
+		    const cont = getContenedorMapa();
+  			if (!cont) { console.warn('No hay contenedor visible para el mapa'); return; }
+	
+			  // Crea o “muda” el mapa si el contenedor cambió (rotación / resize)
+		  if (mapa && mapa.getDiv() !== cont) {
+		    const center = mapa.getCenter(), zoom = mapa.getZoom();
+		    mapa = new google.maps.Map(cont, { center, zoom, styles: mapa.styles || [] });
+		  } else if (!mapa) {
+		    mapa = new google.maps.Map(cont, {
+      center: { lat: 40.4168, lng: -3.7038 }, zoom: 6,
+      styles: [
+          { elementType: "geometry", stylers: [{ color: "#212121" }] },
+          { elementType: "labels.icon", stylers: [{ visibility: "off" }] },
+          { elementType: "labels.text.fill", stylers: [{ color: "#757575" }] },
+          { elementType: "labels.text.stroke", stylers: [{ color: "#212121" }] },
+          { featureType: "poi", elementType: "geometry", stylers: [{ color: "#181818" }] },
+          { featureType: "road", elementType: "geometry", stylers: [{ color: "#383838" }] },
+          { featureType: "road", elementType: "geometry.stroke", stylers: [{ color: "#212121" }] },
+          { featureType: "water", elementType: "geometry", stylers: [{ color: "#000000" }] }
+        ]
+      });
+			}
+			  // 👇 esto debe ejecutarse SIEMPRE
+			  setTimeout(() => google.maps.event.trigger(mapa, 'resize'), 0);
+			  initAutocomplete();
+
+      const ciudadInputValor = document.getElementById('ciudadInput')?.value?.trim();
+      mostrarLoaderListado();
+      if (!ciudadInputValor && navigator.geolocation) {
+        navigator.geolocation.getCurrentPosition(async pos => {
+          const userPos = { lat: pos.coords.latitude, lng: pos.coords.longitude };
+          marcadorUsuario = new google.maps.Marker({
+            position: userPos,
+            map: mapa,
+            title: "Tu ubicación",
+            icon: "https://maps.google.com/mapfiles/ms/icons/blue-dot.png"
+          });
+          mapa.setCenter(userPos);
+          mapa.setZoom(12);
+            // 🔹 setear ciudad por geolocalización
+				  const ciudadInferida = await inferirCiudadDesdePos(userPos);
+				  if (ciudadInferida) {
+				    const cap = ciudadInferida.charAt(0).toUpperCase() + ciudadInferida.slice(1).toLowerCase();
+				    const desk = document.getElementById('ciudadInput');
+				    const mov  = document.getElementById('ciudadInputMovil');
+				    if (desk) desk.value = cap;
+				    if (mov)  mov.value  = cap;
+				  }
+
+          await cargarNegocios(userPos);
+          ocultarLoaderListado();
+        }, async () => {
+          await cargarNegocios();
+          ocultarLoaderListado();
+        }, { timeout: 8000 });
+      } else {
+        await cargarNegocios();
+        ocultarLoaderListado();
+      }
+    }
+    window.initMapa = initMapa; // callback para Google Maps
+
+    function initAutocomplete(){
+      const opts = { types: ['(cities)'], componentRestrictions:{ country:'es' } };
+      const inputDesk = document.getElementById('ciudadInput');
+      if (inputDesk) {
+        const acDesk = new google.maps.places.Autocomplete(inputDesk, opts);
+        acDesk.addListener('place_changed', () => {
+          const place = acDesk.getPlace();
+          if (place?.name) {
+            inputDesk.value = place.name;
+            trackFilterChange('city', place.name);
+            mostrarNegociosEnMapa();
+          }
+        });
+      }
+      const inputMov = document.getElementById('ciudadInputMovil');
+      if (inputMov) {
+        const acMov = new google.maps.places.Autocomplete(inputMov, opts);
+        acMov.addListener('place_changed', () => {
+          const place = acMov.getPlace();
+          if (place?.name) {
+            inputMov.value = place.name;
+            const desk = document.getElementById('ciudadInput');
+            if (desk) desk.value = place.name;
+            trackFilterChange('city', place.name);
+            mostrarNegociosEnMapa();
+          }
+        });
+      }
+    }
+
+    // === Datos ===
+    async function cargarNegocios(posUsuario = null){
+      const negociosSnap = await db.collection('negocios').get();
+      const profesionalesSnap = await db.collection('profesionales').get();
+
+      negocios = [];
+      const ciudades = new Set();
+
+      negociosSnap.forEach(doc => {
+        const d = doc.data();
+        if (d.lat && d.lng) {
+          negocios.push({ id: doc.id, ...d, origen:'negocio' });
+          if (d.ciudad) ciudades.add(d.ciudad);
+        }
+      });
+      profesionalesSnap.forEach(doc => {
+        const d = doc.data();
+        if (d.lat && d.lng) {
+          negocios.push({ id: doc.id, ...d, origen:'profesional' });
+          if (d.ciudad) ciudades.add(d.ciudad);
+        }
+      });
+
+      // Ciudad inferida
+      const params = new URLSearchParams(window.location.search);
+      const ciudadParam = params.get('ciudad');
+      const ciudadInput = document.getElementById('ciudadInput');
+      let ciudadManual = ciudadInput?.value?.trim();
+
+      if (!ciudadParam && !ciudadManual && posUsuario && window.google?.maps?.geometry) {
+        let closest = null, min = Infinity;
+        negocios.forEach(n => {
+          const dist = google.maps.geometry.spherical.computeDistanceBetween(
+            new google.maps.LatLng(n.lat, n.lng),
+            new google.maps.LatLng(posUsuario.lat, posUsuario.lng)
+          );
+          if (dist < min) { min = dist; closest = n; }
+        });
+        if (closest?.ciudad) ciudadManual = closest.ciudad;
+      }
+
+      if (ciudadParam) {
+        const c = ciudadParam.split(',')[0].trim();
+        const cCap = c.charAt(0).toUpperCase() + c.slice(1).toLowerCase();
+        if (ciudadInput) ciudadInput.value = cCap;
+        const mov = document.getElementById('ciudadInputMovil'); if (mov) mov.value = cCap;
+      } else if (ciudadManual) {
+        if (ciudadInput) ciudadInput.value = ciudadManual;
+        const mov = document.getElementById('ciudadInputMovil'); if (mov) mov.value = ciudadManual;
+      }
+
+      // Listeners de filtros (una vez)
+      engancharFiltros();
+
+      // Set filtros desde URL amigable / query
+      aplicarFiltrosDesdeURL();
+
+      // Pintar resultados
+      mostrarNegociosEnMapa();
+    }
+
+    function engancharFiltros(){
+      const elTipo = document.getElementById('tipo');
+      const elActividad = document.getElementById('actividad');
+      const elCiudad = document.getElementById('ciudadInput');
+      const btnCat = document.getElementById('btnAbrirCategorias'); // 🔁
+
+      // Tipo
+      if (elTipo && !elTipo._hooked) {
+        elTipo._hooked = true;
+        elTipo.innerHTML = `
+          <option value="">Centros</option>
+        `;
+        elTipo._choices && elTipo._choices.destroy();
+        elTipo._choices = new Choices('#tipo', { searchEnabled:false, itemSelectText:'', shouldSort:false });
+
+        elTipo.addEventListener('change', () => {
+          tipoUsuarioMovil = elTipo.value;
+          trackFilterChange('type', tipoUsuarioMovil);
+
+          // 🔁 al cambiar tipo, limpiamos categoría seleccionada
+          setCategoria('', 'Todas');
+
+          mostrarNegociosEnMapa();
+        });
+      }
+
+      // 🔁 botón abrir modal categorías
+      if (btnCat && !btnCat._hooked) {
+        btnCat._hooked = true;
+        btnCat.addEventListener('click', () => abrirModalCategorias());
+      }
+
+      // Actividad
+      if (elActividad && !elActividad._hooked) {
+        elActividad._hooked = true;
+        elActividad.addEventListener('change', () => {
+          trackFilterChange('activity', elActividad.value);
+          mostrarNegociosEnMapa();
+        });
+      }
+
+      // Ciudad
+      if (elCiudad && !elCiudad._hooked) {
+        elCiudad._hooked = true;
+        elCiudad.addEventListener('change', () => { trackFilterChange('city', elCiudad.value); mostrarNegociosEnMapa(); });
+      }
+
+      // Móvil: opciones grid
+      document.querySelectorAll(".grid-opciones-movil .opcion").forEach(op => {
+        if (op._hooked) return; op._hooked = true;
+        op.addEventListener("click", (event) => {
+          event.stopPropagation();
+          const tipo = op.dataset.tipo;
+          let nuevoTipo = tipo === "centro" ? "negocio" : (tipo === "profesional" ? "profesional" : '');
+          if (nuevoTipo && tipoUsuarioMovil !== nuevoTipo) {
+            tipoUsuarioMovil = nuevoTipo;
+            trackFilterChange('type', tipoUsuarioMovil);
+            document.querySelectorAll(".grid-opciones-movil .opcion").forEach(el => el.classList.remove("activa"));
+            op.classList.add("activa");
+            // reset cat/act
+            setCategoria('', 'Todas');
+            const aSel = document.getElementById('actividad');
+            if (aSel){ aSel.value = ''; aSel.disabled = true; aSel._choices && aSel._choices.destroy(); }
+            mostrarNegociosEnMapa();
+          }
+          if (tipo === "categoria") abrirModalCategorias();
+          if (tipo === "actividad") {
+            abrirModalAlerta("El filtro de actividad está deshabilitado por ahora.");
+            return;
+          }
+
+        });
+      });
+
+      // Chips de la fila extra en móvil (Categoría / Actividad / Instalaciones)
+			document.querySelectorAll(".filtros-movil-extra .opcion").forEach(op => {
+			  if (op._hooked) return; op._hooked = true;
+			  op.addEventListener("click", () => {
+			    const tipo = op.dataset.tipo;
+			    if (tipo === "categoria")      abrirModalCategorias();
+			    else if (tipo === "actividad") abrirModalAlerta("El filtro de actividad está deshabilitado por ahora.");
+			    else if (tipo === "instalaciones") abrirModalAlerta("El filtro de instalaciones estará disponible pronto.");
+			  });
+			});
+
+    }
+
+    // === URL amigables / query ===
+  function aplicarFiltrosDesdeURL(){
+  let ciudad = "", categoriaKey = "", tipo = "";
+
+  const parts = window.location.pathname.toLowerCase().split("/").filter(Boolean);
+  const isPretty = (parts[0] === "negocios" || parts[0] === "profesionales");
+
+  if (isPretty) {
+    tipo = parts[0] === "negocios" ? "negocio" : "profesional";
+    const slugCiudad = decodeURIComponent(parts[1] || "");
+    const slugCat    = parts[2] || "";
+    const isAllCity = slugCiudad === "todas" || slugCiudad === "-";
+    const isAllCat  = slugCat === "todas" || slugCat === "-";
+    ciudad       = isAllCity ? "" : slugCiudad;
+    categoriaKey = isAllCat  ? "" : fromSlug(slugCat);
+  } else {
+    const params = new URLSearchParams(window.location.search);
+    const qpCiudad    = (params.get('ciudad') || "").trim();
+    const qpCategoria = (params.get('categoria') || "").trim();
+    ciudad       = (/^(todas|-)?$/i.test(qpCiudad))    ? "" : qpCiudad;
+    categoriaKey = (/^(todas|-)?$/i.test(qpCategoria)) ? "" : toKey(qpCategoria);
+  }
+
+  const desk = document.getElementById('ciudadInput');
+  const mov  = document.getElementById('ciudadInputMovil');
+
+  // 👇 Solo escribir si realmente viene ciudad desde URL
+  if (ciudad) {
+    const nice = ciudad.charAt(0).toUpperCase() + ciudad.slice(1).toLowerCase();
+    if (desk) desk.value = nice;
+    if (mov)  mov.value  = nice;
+  }
+
+  // tipo desde URL, si llega
+  const tSel = document.getElementById('tipo');
+  if (tSel && tipo) {
+    tSel.value = tipo;
+    tSel._choices && tSel._choices.setChoiceByValue(tipo);
+    tipoUsuarioMovil = tipo;
+  }
+
+  const label = tituloDesdeKey(categoriaKey, tipoUsuarioMovil || (tSel?.value||''));
+  setCategoria(categoriaKey, label);
+}
+
+    function mostrarNegociosEnMapa(){
+      // Limpiar marcadores
+      marcadoresNegocios.forEach(m => m.setMap(null));
+      marcadoresNegocios = [];
+
+      const ciudadKey    = toKey(document.getElementById('ciudadInput')?.value || '');
+      const categoriaKey = toKey(document.getElementById('categoria')?.value || '');
+      const elAct = document.getElementById('actividad');
+      const actividadVal = (elAct && !elAct.disabled) ? elAct.value : '';
+
+
+      const isAllCity = !ciudadKey || ciudadKey === 'todas' || ciudadKey === '-';
+      const isAllCat  = !categoriaKey || categoriaKey === 'todas' || categoriaKey === '-';
+
+      let lista = negocios.slice();
+
+      if (tipoUsuarioMovil === 'profesional') lista = lista.filter(n => n.origen === 'profesional');
+      else if (tipoUsuarioMovil === 'negocio') lista = lista.filter(n => n.origen === 'negocio');
+
+      if (!isAllCity) {
+        lista = lista.filter(n => toKey(n.ciudad) === ciudadKey || toKey(n.localidad) === ciudadKey);
+        if (lista.length) {
+          mapa.setCenter({ lat: lista[0].lat, lng: lista[0].lng });
+          mapa.setZoom(12);
+        }
+      }
+
+      if (!isAllCat) {
+        lista = lista.filter(n => toKey(n.tipo) === categoriaKey);
+      }
+
+      if (actividadVal) {
+        lista = lista.filter(n => (n.actividades || []).some(a => toKey(a) === toKey(actividadVal)));
+      }
+
+      lista.forEach(n => {
+        let icono = "https://maps.google.com/mapfiles/ms/icons/red-dot.png";
+        const t = toKey(n.tipo);
+        if (t === "gimnasio") icono = "https://firebasestorage.googleapis.com/v0/b/hacerdeporte-eb4f7.firebasestorage.app/o/img%2Fgim.png?alt=media&token=2c92b1a0-cea1-4f7b-a687-e9ab42f59995";
+        else if (t === "clinica") icono = "https://firebasestorage.googleapis.com/v0/b/hacerdeporte-eb4f7.firebasestorage.app/o/img%2Fclinik.png?alt=media&token=ea4489c1-387e-4c6e-a599-efa0e36459a5";
+        else if (t === "tienda") icono = "https://firebasestorage.googleapis.com/v0/b/hacerdeporte-eb4f7.firebasestorage.app/o/img%2Fshop.png?alt=media&token=6b3c551f-ced8-44d1-bc55-3dee38ebab09";
+        else if (t === "centro de entrenamiento funcional") icono = "https://firebasestorage.googleapis.com/v0/b/hacerdeporte-eb4f7.firebasestorage.app/o/img%2Ftraining.png?alt=media&token=98c25d10-755d-4a8b-bd0a-3e61f0211e43";
+        else if (t === "box de crossfit") icono = "https://firebasestorage.googleapis.com/v0/b/hacerdeporte-eb4f7.firebasestorage.app/o/img%2Fcrossfit.png?alt=media&token=ff6ba800-7bb0-4e34-b2d5-e4eae2c623ea";
+        else if (t === "centro de actividades al aire libre") icono = "https://firebasestorage.googleapis.com/v0/b/hacerdeporte-eb4f7.firebasestorage.app/o/img%2Fcampo.png?alt=media&token=c38c0cc6-b00f-45be-9f4d-b85c74d79438";
+        else if (t === "estetica") icono = "https://firebasestorage.googleapis.com/v0/b/hacerdeporte-eb4f7.firebasestorage.app/o/img%2Ftag_estetica_placeholder.png?alt=media&token=c3218f8a-03b4-4816-ad7f-a743c1807e95";
+
+        const marker = new google.maps.Marker({
+          position: { lat: n.lat, lng: n.lng },
+          map: mapa,
+          title: n.nombre,
+          icon: { url: icono, scaledSize: new google.maps.Size(32,32) }
+        });
+
+        const info = new google.maps.InfoWindow({
+          content: `
+            <div style="background:#181A1B;padding:10px 12px;border-radius:10px;color:#fff;width:210px;box-sizing:border-box;">
+              ${n.logoUrl ? `<img class="img-cover" src="${n.logoUrl}" alt="Logo de ${n.nombre||'Negocio'}" width="210" height="80" loading="lazy" decoding="async" style="width:100%;height:80px;object-fit:cover;border-radius:6px;margin-bottom:8px;">` : ''}
+              <div style="font-size:1rem;font-weight:bold;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-bottom:4px;">${n.nombre||'Negocio'}</div>
+              <div style="font-size:0.85rem;color:#00E0FF;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-bottom:10px;">${n.tipo||''} · ${n.ciudad||''}</div>
+              <button onclick="irADetalle('${n.id}')" style="padding:6px 10px;font-size:0.85rem;background:#00E0FF;color:#181A1B;border:none;border-radius:6px;cursor:pointer;font-weight:bold;">Ver ficha</button>
+            </div>
+          `,
+          pixelOffset: new google.maps.Size(0,-35)
+        });
+
+        marker.addListener('click', () => {
+          info.open(mapa, marker);
+          trackMarkerClick(n);
+        });
+
+        marcadoresNegocios.push(marker);
+      });
+
+
+			listaCompletaUI = lista.slice(); // todos los resultados para el listado
+			paginaListado = 1;
+			renderNegocios();
+    }
+
+    function renderNegocios(){
+  const cont = document.getElementById('listadoNegocios');
+  if (!cont) return;
+
+  const total = (listaCompletaUI || []).length;
+
+  if (!total) {
+    cont.innerHTML = '<div style="color:#B0B3B8; margin:24px 0;">No hay negocios que coincidan con los filtros.</div>';
+    toggleVerMas(false);
+    return;
+  }
+
+  const visibleHasta = Math.min(paginaListado * PAGE_SIZE, total);
+  const visibles = listaCompletaUI.slice(0, visibleHasta);
+
+  cont.innerHTML = visibles.map(n => `
+    <div class="negocio-lista-item">
+      <div class="negocio-img ratio-3x2">
+        ${
+          n.logoUrl
+          ? `<img class="img-cover" src="${n.logoUrl}" alt="Logo de ${n.nombre?.replace(/"/g,'&quot;')||'Negocio'}" width="300" height="200" loading="lazy" decoding="async">`
+          : `<span class="iniciales">${(n.nombre||'ND').substring(0,2).toUpperCase()}</span>`
+        }
+      </div>
+      <div class="negocio-info">
+        <div class="negocio-nombre">${n.nombre||''}</div>
+        <div class="negocio-categoria">${n.tipo||''}</div>
+        <div class="negocio-ciudad">${n.ciudad||''}</div>
+      </div>
+      <button class="detalle-btn" onclick='trackListClick(${JSON.stringify({id:n.id,tipo:n.tipo,ciudad:n.ciudad})}); irADetalle("${n.id}")'>Ver perfil</button>
+    </div>
+  `).join('');
+
+  // Mostrar/ocultar botón según queden más
+  toggleVerMas(visibleHasta < total);
+}
+
+function getOrCreateVerMasBtn(){
+  let btn = document.getElementById('btnVerMas');
+  if (!btn) {
+    btn = document.createElement('button');
+    btn.id = 'btnVerMas';
+    btn.type = 'button';
+    btn.textContent = 'Ver más';
+    btn.style.cssText = `
+      display:block;width:100%;margin:16px 0 24px; padding:12px 16px;
+      border-radius:10px; border:1px solid #00E0FF; cursor:pointer;
+      background: linear-gradient(90deg, #00E0FF, #00FF85); color:#000; font-weight:800;
+    `;
+    btn.addEventListener('click', () => {
+      paginaListado++;
+      renderNegocios();
+    });
+    // lo colocamos justo debajo del listado
+    const listado = document.getElementById('listadoNegocios');
+    listado.insertAdjacentElement('afterend', btn);
+  }
+  return btn;
+}
+
+function toggleVerMas(shouldShow){
+  const btn = getOrCreateVerMasBtn();
+  btn.style.display = shouldShow ? 'block' : 'none';
+}
+
+
+    function irADetalle(id){
+      const item = negocios.find(n => n.id === id);
+      const tipo = item?.origen === 'profesional' ? 'profesional' : 'negocio';
+      window.location.href = `/pages/detalle-negocio.html?id=${id}&tipo=${tipo}`;
+    }
+
+    // Loader helpers
+    function mostrarLoaderListado(){
+      const loader = document.getElementById('loaderListado');
+      const barra = document.getElementById('barraProgresoListado');
+      if (!loader || !barra) return;
+      loader.style.display = 'block'; barra.style.width='0%';
+      let p = 0; const it = setInterval(()=>{ p+=10; barra.style.width=p+'%'; if(p>=100) clearInterval(it); }, 150);
+    }
+    function ocultarLoaderListado(){
+      const loader = document.getElementById('loaderListado');
+      const barra = document.getElementById('barraProgresoListado');
+      if (!loader || !barra) return;
+      loader.style.display='none'; barra.style.width='0%';
+    }
+
+    // Estilos según dispositivo
+    function aplicarEstilosSegunDispositivo(){
+      const busquedaMovil = document.getElementById("busqueda-movil");
+      const contenedorFiltrosZ = document.querySelector(".contenedor-filtros-z");
+      if (esMovil) {
+        if (busquedaMovil) busquedaMovil.style.display = "block";
+        if (contenedorFiltrosZ) contenedorFiltrosZ.style.display = "none";
+      } else {
+        if (busquedaMovil) busquedaMovil.style.display = "none";
+        if (contenedorFiltrosZ) contenedorFiltrosZ.style.display = "block";
+      }
+    }
+
+    // Menú responsive
+    document.addEventListener("DOMContentLoaded", () => {
+      const toggle = document.getElementById("menuToggle");
+      const menu = document.getElementById("menuPrincipal");
+      const cerrarMenu = () => menu.classList.remove("mostrar");
+      toggle.addEventListener("click", () => menu.classList.toggle("mostrar"));
+      document.addEventListener("click", (event) => {
+        if (menu.classList.contains("mostrar") && !menu.contains(event.target) && !toggle.contains(event.target)) cerrarMenu();
+      });
+      document.querySelectorAll('#menuPrincipal a').forEach(link => link.addEventListener('click', cerrarMenu));
+    });
+
+    // 🔁 MODALES categoría/actividad
+   function abrirModalCategorias(){
+  const lista = document.getElementById("listaCategorias");
+  lista.innerHTML = '';
+
+  // 👉 siempre categorías de negocio
+  const cats = categoriasNegocio;
+
+  // Botón "Todas"
+  const btnTodas = document.createElement('button');
+  btnTodas.textContent = 'Todas';
+  btnTodas.className = 'btn-todas';
+  btnTodas.onclick = () => { setCategoria('', 'Todas'); cerrarModalCategorias(); };
+  lista.appendChild(btnTodas);
+
+  // Botones de categorías
+  cats.forEach(cat => {
+    const btn = document.createElement('button');
+    btn.textContent = cat;
+    btn.onclick = () => {
+      setCategoria(normalizar(cat), cat);
+      cerrarModalCategorias();
+    };
+    lista.appendChild(btn);
+  });
+
+  document.getElementById("modalCategorias").style.display = "flex";
+}
+
+    function cerrarModalCategorias(){ document.getElementById("modalCategorias").style.display = "none"; }
+
+    function abrirModalActividades(categoriaKey){
+      const lista = document.getElementById("listaActividades");
+      lista.innerHTML = '';
+      const catNorm = normalizar(categoriaKey);
+      let acts = [];
+      if (tipoUsuarioMovil === "negocio") acts = actividadesPorTipo[catNorm] || [];
+      else if (tipoUsuarioMovil === "profesional") acts = actividadesPorTipoProfesional[catNorm] || [];
+
+      if (!acts.length) { lista.innerHTML = '<p style="color:white;">No hay actividades disponibles.</p>'; document.getElementById("modalActividades").style.display = "flex"; return; }
+
+      // Opción todas
+      const none = document.createElement('button');
+      none.textContent = 'Todas las actividades';
+      none.onclick = () => {
+        const aSel = document.getElementById('actividad');
+        aSel.value = '';
+        aSel.disabled = false;
+        aSel._choices && aSel._choices.destroy();
+        aSel._choices = new Choices(aSel, { searchEnabled:false, itemSelectText:'', shouldSort:false });
+        try { aSel._choices.setChoiceByValue(''); } catch(e){}
+        const chip = document.getElementById("opcionActividadMovil");
+        if (chip) { chip.querySelector('span').textContent = 'Actividad'; chip.removeAttribute('title'); chip.classList.remove("seleccionado"); }
+        cerrarModalActividades();
+        trackFilterChange('activity', '');
+        mostrarNegociosEnMapa();
+      };
+      lista.appendChild(none);
+
+      acts.forEach(act => {
+        const btn = document.createElement('button');
+        btn.textContent = act;
+        btn.onclick = () => {
+          const aSel = document.getElementById('actividad');
+          aSel.disabled = false;
+          if (!aSel._choices) aSel._choices = new Choices(aSel, { searchEnabled:false, itemSelectText:'', shouldSort:false });
+          try { aSel._choices.setChoiceByValue(act); } catch(e){ aSel.value = act; }
+          const chip = document.getElementById("opcionActividadMovil");
+          if (chip) {
+            const corto = act.length>18 ? act.slice(0,15)+'…' : act;
+            chip.querySelector('span').textContent = corto; chip.title = act; chip.classList.add("seleccionado");
+          }
+          cerrarModalActividades();
+          trackFilterChange('activity', act);
+          mostrarNegociosEnMapa();
+        };
+        lista.appendChild(btn);
+      });
+      document.getElementById("modalActividades").style.display = "flex";
+    }
+    function cerrarModalActividades(){ document.getElementById("modalActividades").style.display = "none"; }
+    function abrirModalAlerta(msg){ document.getElementById("textoModalAlerta").textContent = msg; document.getElementById("modalAlerta").style.display = "flex"; }
+    function cerrarModalAlerta(){ document.getElementById("modalAlerta").style.display = "none"; }
+
+    // 🔁 setter centralizado de categoría (hidden + UI)
+    function setCategoria(key, label){
+      const input = document.getElementById('categoria');
+      if (input) input.value = key || '';
+      // botón escritorio
+      const btn = document.getElementById('btnAbrirCategorias');
+      const txt = document.getElementById('txtBtnCategoria');
+      if (btn && txt){
+        txt.textContent = label || 'Selecciona';
+        if (!key){ btn.dataset.empty = "1"; } else { btn.dataset.empty = "0"; }
+        btn.title = label || '';
+      }
+      // chip móvil
+      const chip = document.getElementById('opcionCategoriaMovil');
+      if (chip && chip.querySelector('span')){
+        if (!key){
+          chip.querySelector('span').textContent = 'Categoría';
+          chip.classList.remove('seleccionado'); chip.removeAttribute('title');
+        } else {
+          const corto = label.length>18 ? label.slice(0,15)+'…' : label;
+          chip.querySelector('span').textContent = corto; chip.title = label; chip.classList.add('seleccionado');
+        }
+      }
+      // dejar ACTIVIDAD siempre deshabilitado
+      const aSel = document.getElementById('actividad');
+      if (aSel){
+        aSel.value = '';
+        aSel.disabled = true;
+        if (aSel._choices) { try { aSel._choices.destroy(); } catch(e){} aSel._choices = null; }
+      }
+
+      trackFilterChange('category', key || '');
+      mostrarNegociosEnMapa();
+    }
+
+    // Accesibilidad: alt para img sin alt
+    document.addEventListener('DOMContentLoaded', () => {
+      const limpiar = s => s.replace(/[_\-]+/g,' ').replace(/\.(webp|jpg|jpeg|png|gif|svg)$/i,'').replace(/\b(img|image|foto|logo)\b/gi,'').trim();
+      document.querySelectorAll('img').forEach((img,i)=>{
+        if (img.hasAttribute('alt')) return;
+        if (img.classList.contains('decorativa')) { img.alt=''; img.setAttribute('aria-hidden','true'); return; }
+        const nombre = img.dataset.nombre || img.dataset.alt || img.getAttribute('title');
+        const card = img.closest('.negocio-lista-item, .usuario-menu, .card, .negocio');
+        const cerca = card?.querySelector('.negocio-nombre')?.textContent?.trim();
+        const deSrc = img.src ? limpiar(img.src.split('/').pop()||'') : '';
+        let alt = nombre || cerca || deSrc || `HacerDeporte.es imagen ${i+1}`;
+        if (/logo/i.test(img.src) || img.classList.contains('logo')) {
+          const quien = (nombre||cerca||deSrc||'').trim() || 'Negocio'; alt = `Logo de ${quien}`;
+        }
+        img.alt = alt;
+      });
+    });
+
+    // UI: menú (duplicado a propósito para robustez)
+    document.addEventListener("DOMContentLoaded", () => {
+      const toggle = document.getElementById("menuToggle");
+      const menu = document.getElementById("menuPrincipal");
+      const cerrarMenu = () => menu.classList.remove("mostrar");
+      toggle.addEventListener("click", () => menu.classList.toggle("mostrar"));
+      document.addEventListener("click", (event) => {
+        if (menu.classList.contains("mostrar") && !menu.contains(event.target) && !toggle.contains(event.target)) cerrarMenu();
+      });
+      document.querySelectorAll('#menuPrincipal a').forEach(link => link.addEventListener('click', cerrarMenu));
+    });
+
+    // Modales "Profesional próximamente"
+    function mostrarAlertaProfesional(){ document.getElementById("modalProfesional").style.display = "flex"; }
+    function cerrarModalProfesional(){ document.getElementById("modalProfesional").style.display = "none"; }
+    window.mostrarAlertaProfesional = mostrarAlertaProfesional;
+    window.cerrarModalProfesional = cerrarModalProfesional;
+    window.irADetalle = irADetalle; // usado desde InfoWindow
+  </script>
+
+
+
+  <!-- Banner de cookies -->
+  <div id="bannerCookies" style="position: fixed; bottom: 0; left: 0; right: 0; background: #111827; color: white; padding: 20px; text-align: center; font-size: 14px; box-shadow: 0 -2px 10px rgba(0,224,255,0.3); z-index: 9999999;">
+    Este sitio utiliza cookies para mejorar tu experiencia. Puedes <a href="/pages/cookies.html" style="color: #00e0ff; text-decoration: underline;">leer nuestra política de cookies</a>.
+    <br><br>
+    <button id="btnAceptarCookies" style="background: #00e0ff; color: black; padding: 8px 16px; border-radius: 6px; border: none; font-weight: bold; cursor: pointer;">Aceptar</button>
+    <button id="btnRechazarCookies" style="background: transparent; color: white; padding: 8px 16px; border: 1px solid #555; border-radius: 6px; margin-left: 10px; cursor: pointer;">Rechazar</button>
+  </div>
+
+  <!-- Cookies -->
+  <script src="/js/cookies.js" defer></script>
+
+  <!-- Modales -->
+  <div id="modalCategorias" class="modal-categorias" style="display: none;">
+    <div class="modal-contenido">
+      <span class="cerrar-x" onclick="cerrarModalCategorias()">×</span>
+      <h3>Selecciona una categoría</h3>
+      <div id="listaCategorias" class="lista-categorias"></div>
+    </div>
+  </div>
+
+  <div id="modalActividades" class="modal-categorias" style="display: none;">
+    <div class="modal-contenido">
+      <span class="cerrar-x" onclick="cerrarModalActividades()">×</span>
+      <h3>Selecciona una actividad</h3>
+      <div id="listaActividades" class="lista-categorias"></div>
+    </div>
+  </div>
+
+  <div id="modalAlerta" class="modal-categorias" style="display: none;">
+    <div class="modal-contenido" style="text-align: center;">
+      <span class="cerrar-x" onclick="cerrarModalAlerta()">×</span>
+      <h3 style="margin-bottom: 16px;">Atención</h3>
+      <p id="textoModalAlerta" style="color: white;">Debes seleccionar primero si buscas Centro o Profesional.</p>
+      <button onclick="cerrarModalAlerta()" style="margin-top: 16px; background: #00e0ff; color: #181A1B; padding: 10px 16px; border: none; border-radius: 6px; font-weight: bold;">Entendido</button>
+    </div>
+  </div>
+
+  <div id="modalProfesional" class="modal-categorias" style="display: none;">
+    <div class="modal-contenido" style="text-align: center;">
+      <span class="cerrar-x" onclick="cerrarModalProfesional()">×</span>
+      <h3 style="margin-bottom: 16px;">¡Próximamente!</h3>
+      <p style="color: white;">La búsqueda de profesionales aún no está disponible.<br>Muy pronto podrás encontrar entrenadores personales, fisioterapeutas, nutricionistas y más.</p>
+      <button onclick="cerrarModalProfesional()" style="margin-top: 16px; background: #00e0ff; color: #181A1B; padding: 10px 16px; border: none; border-radius: 6px; font-weight: bold;">Vale, entendido</button>
+    </div>
+  </div>
+
+
+
+  <script>
+  document.addEventListener('DOMContentLoaded', () => {
+    detectarDispositivo();
+    aplicarEstilosSegunDispositivo();   // asegura que #mapa sea visible en móvil
+    engancharFiltros();
+  });
+</script>
+
+
+  <!-- Carga lazy de Google Maps por visibilidad/enfoque -->
+  <script>
+    function whenVisibleAny(selectors, cb){
+      const els = Array.from(document.querySelectorAll(selectors));
+      if(!els.length) return;
+      const io = new IntersectionObserver((entries)=>{
+        if (entries.some(e=>e.isIntersecting)) { io.disconnect(); cb(); }
+      }, {rootMargin:'200px'});
+      els.forEach(el=>io.observe(el));
+    }
+    function loadGMaps(){
+      if (window.google?.maps) return Promise.resolve();
+      return new Promise((res, rej)=>{
+        const s = document.createElement('script');
+        s.src = 'https://maps.googleapis.com/maps/api/js?key=AIzaSyCtB18O_bqJS1QLIlAw2F8LX0GR1R-AtvM&libraries=places,geometry&callback=__gmaps_cb';
+        s.async = true; s.defer = true;
+        window.__gmaps_cb = ()=>{ res(); delete window.__gmaps_cb; };
+        s.onerror = rej; document.head.appendChild(s);
+      });
+    }
+    whenVisibleAny('#mapa, #mapaEscritorio', async ()=>{ try { await loadGMaps(); window.initMapa?.(); } catch(e){} });
+    ['ciudadInput','ciudadInputMovil'].forEach(id=>{
+      const el = document.getElementById(id);
+      el && el.addEventListener('focus', async ()=>{ try{ await loadGMaps(); }catch(e){} }, { once:true });
+    });
+  </script>
+
+  <script>
+document.addEventListener('DOMContentLoaded', () => {
+  // Si en ~1.2s no está Maps cargado, lo cargamos igualmente
+  setTimeout(async () => {
+    if (!window.google?.maps) {
+      try { await loadGMaps(); window.initMapa?.(); } catch(e){}
+    }
+  }, 1200);
+
+  // Primer toque en pantalla: otro intento
+  window.addEventListener('touchstart', async () => {
+    if (!window.google?.maps) {
+      try { await loadGMaps(); window.initMapa?.(); } catch(e){}
+    }
+  }, { once: true });
+});
+</script>
+
+
+</body>
+</html>

@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Redirigiendo...</title>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const path = window.location.pathname;
+
+      // Capturar formato: /negocios/granada/gimnasio/
+      const match = path.match(/^\/(negocios|profesionales)\/([^/]+)\/([^/]+)\/?$/);
+
+      if (match) {
+        const tipo = match[1] === "negocios" ? "negocio" : "profesional";
+        const ciudad = decodeURIComponent(match[2]);
+        const categoria = decodeURIComponent(match[3]);
+
+        const params = new URLSearchParams({
+          ciudad: ciudad.charAt(0).toUpperCase() + ciudad.slice(1),
+          categoria: categoria.charAt(0).toUpperCase() + categoria.slice(1),
+          tipo: tipo
+        });
+
+        window.location.href = `/pages/buscarnegocios.html?${params.toString()}`;
+      } else {
+        // Si no encaja, redirige al inicio
+        window.location.href = "/index.html";
+      }
+    });
+  </script>
+</head>
+<body>
+  <p>Redirigiendo a resultados...</p>
+</body>
+</html>

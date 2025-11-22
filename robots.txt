@@ -1,0 +1,16 @@
+# robots.txt para HacerDeporte.es
+# Instrucciones para bots de buscadores
+
+User-agent: *
+Allow: /
+
+# Evitar rastrear URLs con parámetros (previene contenido duplicado)
+Disallow: /*?*
+
+# Evitar rastrear carpetas internas no públicas (ejemplo, si existen)
+Disallow: /admin/
+Disallow: /privado/
+Disallow: /tmp/
+
+# Declarar el sitemap principal
+Sitemap: https://hacerdeporte.es/sitemap.xml

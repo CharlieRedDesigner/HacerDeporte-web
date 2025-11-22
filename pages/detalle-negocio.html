@@ -1,0 +1,816 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Detalle del negocio | HacerDeporte.es</title>
+  <meta name="description" content="Ficha completa del centro o profesional: información, horarios, actividades, instalaciones, fotos y contacto.">
+  <link rel="icon" href="/public/favicon.ico" type="image/x-icon">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="canonical" href="https://www.hacerdeporte.es/pages/detalle-negocio.html">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+
+  <!-- Open Graph genérico -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_ES">
+  <meta property="og:site_name" content="HacerDeporte.es">
+  <meta property="og:title" content="Detalle del negocio | HacerDeporte.es">
+  <meta property="og:description" content="Consulta información, horarios, actividades, instalaciones, fotos y contacto.">
+  <meta property="og:url" content="https://www.hacerdeporte.es/pages/detalle-negocio.html">
+  <meta property="og:image" content="https://www.hacerdeporte.es/img/og/hacerdeporte-buscador-1200x630.webp">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Directorio de gimnasios y centros deportivos en España">
+
+  <!-- Twitter Cards -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Detalle del negocio | HacerDeporte.es">
+  <meta name="twitter:description" content="Consulta información, horarios, actividades, instalaciones, fotos y contacto.">
+  <meta name="twitter:image" content="https://www.hacerdeporte.es/img/og/hacerdeporte-buscador-1200x630.webp">
+
+  <!-- Preconnect -->
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+  <link rel="preconnect" href="https://www.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://maps.googleapis.com" crossorigin>
+
+  <!-- UI -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="/estilos/estilos.css">
+
+  <!-- GA4 + Consent Mode (default denied) -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){ dataLayer.push(arguments); }
+    gtag('consent','default',{
+      ad_storage:'denied',
+      analytics_storage:'denied',
+      ad_user_data:'denied',
+      ad_personalization:'denied',
+      functionality_storage:'granted',
+      security_storage:'granted'
+    });
+  </script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-KVZQ0XGQPF"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      try {
+        if (localStorage.getItem('cookiesConsentimiento') === 'aceptado' && typeof gtag === 'function') {
+          gtag('consent','update',{ analytics_storage:'granted' });
+          gtag('js', new Date());
+          gtag('config','G-KVZQ0XGQPF',{ anonymize_ip:true });
+        }
+      } catch(e){}
+    });
+  </script>
+</head>
+
+<body>
+  <header>
+    <div class="header-content">
+      <a href="/index.html" class="logo gradiante-texto">HacerDeporte.Es</a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú">
+        <i class="fas fa-bars" aria-hidden="true"></i>
+      </button>
+      <nav id="menuPrincipal">
+        <a href="/index.html">Inicio</a>
+        <a href="/pages/buscarnegocios.html">Negocios</a>
+        <a href="/pages/blog.html">Blog</a>
+        <a href="/pages/registro-negocio.html" id="enlaceRegistro">Registrarse</a>
+        <a href="/pages/login.html" id="enlaceLogin">Login</a>
+      </nav>
+      <div id="usuarioArea" style="position:relative;"></div>
+    </div>
+  </header>
+
+  <div class="layout-total">
+    <div class="container-detalle" id="detalleNegocio">
+      <div style="text-align:center; margin: 40px 0; font-size:1.1rem;" id="cargando">Cargando negocio...</div>
+    </div>
+
+    <!-- Encabezados (se alternan según ancho) -->
+    <div id="encabezado-escritorio" class="encabezado-negocio-escritorio" style="display:none;"></div>
+    <div id="encabezado-movil" class="encabezado-negocio" style="display:none;"></div>
+  </div>
+
+  <footer>
+    <div style="text-align:center; padding:20px; color:white;">
+      <a href="/pages/contacto.html">Contacto</a> |
+      <a href="/pages/faq.html">FAQ</a> |
+      <a href="/pages/terminos.html">Términos y Condiciones</a> |
+      <a href="/pages/privacidad.html">Política de Privacidad</a> |
+      <a href="/pages/cookies.html">Política de Cookies</a>
+      <p style="font-size:.9em; color:#ccc; margin-top:40px;">HacerDeporte.es © 2025 – Todos los derechos reservados.</p>
+    </div>
+  </footer>
+
+  <!-- Firebase -->
+  <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-firestore-compat.js"></script>
+
+  <script>
+    // ===== Firebase =====
+    const firebaseConfig = {
+      apiKey: "AIzaSyDuwFvZTNedb4qtcAealdHw7PILMepeWSg",
+      authDomain: "hacerdeporte-eb4f7.firebaseapp.com",
+      projectId: "hacerdeporte-eb4f7",
+      storageBucket: "hacerdeporte-eb4f7.firebasestorage.app",
+      messagingSenderId: "201794238755",
+      appId: "1:201794238755:web:2bbca4fba44cb8bd15b496"
+    };
+    firebase.initializeApp(firebaseConfig);
+    const db = firebase.firestore();
+    const auth = firebase.auth();
+
+    // ===== Estado usuario en header =====
+    auth.onAuthStateChanged(async user => {
+      const area = document.getElementById('usuarioArea');
+      const enlaceRegistro = document.getElementById('enlaceRegistro');
+      const enlaceLogin = document.getElementById('enlaceLogin');
+      if (!area) return;
+
+      if (user) {
+        if (enlaceRegistro) enlaceRegistro.style.display = 'none';
+        if (enlaceLogin) enlaceLogin.style.display = 'none';
+        let negocio = null;
+        try {
+          const doc = await db.collection('negocios').doc(user.uid).get();
+          negocio = doc.exists ? doc.data() : null;
+        } catch(e){}
+        let avatar = '';
+        if (negocio?.logoUrl) avatar = `<img src="${negocio.logoUrl}" alt="Logo negocio">`;
+        else if (negocio?.nombre) avatar = negocio.nombre.split(' ').map(p=>p[0]).join('').substring(0,2).toUpperCase();
+        else avatar = '<i class="fa fa-user"></i>';
+
+        area.innerHTML = `
+          <div class="usuario-menu" id="usuarioMenu">
+            <div class="usuario-avatar" id="usuarioAvatar">${avatar}</div>
+            <div class="usuario-toggle" id="usuarioToggle">&#9660;</div>
+            <div class="usuario-dropdown" id="usuarioDropdown">
+              <a href="/pages/panel-negocio.html">Ir a panel</a>
+              <button onclick="cerrarSesion()">Cerrar sesión</button>
+            </div>
+          </div>`;
+        const menu = document.getElementById('usuarioMenu');
+        document.getElementById('usuarioToggle').onclick = () => menu.classList.toggle('open');
+        document.addEventListener('click', e => { if (!menu.contains(e.target)) menu.classList.remove('open'); });
+      } else {
+        area.innerHTML = '';
+      }
+    });
+    function cerrarSesion(){ auth.signOut().then(()=>location.href="/index.html"); }
+
+    // ===== Helpers =====
+    const $ = sel => document.querySelector(sel);
+    const getParam = k => new URLSearchParams(location.search).get(k);
+    const normalizar = s => (s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+    const slug = s => (s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/\s+/g,'-');
+
+    // GA
+    function canTrack(){ return localStorage.getItem('cookiesConsentimiento') === 'aceptado' && typeof gtag === 'function'; }
+    function track(ev, params){ if (canTrack()) gtag('event', ev, params || {}); }
+
+    // ===== Iconos actividades/instalaciones =====
+    const iconosInstalaciones = {
+      "Vestuario":"fa-shirt","Duchas":"fa-shower","Taquillas":"fa-lock","Zona cardio":"fa-heartbeat",
+      "Zona musculación":"fa-dumbbell","Sala de actividades dirigidas":"fa-users","Sala de spinning":"fa-bicycle",
+      "Piscina":"fa-water","Sauna":"fa-hot-tub-person","Zona de estiramientos":"fa-child-reaching","Zona funcional":"fa-running",
+      "Tienda":"fa-store","Cafetería":"fa-mug-hot","Parking":"fa-square-parking"
+    };
+    const iconosActividades = {
+      // Gimnasio
+      "Musculación":"fa-dumbbell","Cardio":"fa-heart-pulse","Spinning":"fa-bicycle","CrossFit":"fa-person-running",
+      "Pilates":"fa-child-reaching","Yoga":"fa-person-praying","Zumba":"fa-music","Boxeo":"fa-hand-fist",
+      "Entrenamiento funcional":"fa-running","TRX":"fa-person-booth","HIIT":"fa-bolt","Step":"fa-stairs",
+      "BodyPump":"fa-weight-hanging","Ciclo indoor":"fa-bicycle","Stretching":"fa-person-walking",
+      "Artes marciales":"fa-user-ninja","Aeróbic":"fa-dance","Escalada indoor":"fa-mountain","Calistenia":"fa-person-rays",
+      "Entrenamiento personal":"fa-user",
+      // Clínica
+      "Fisioterapia":"fa-hand-holding-medical","Rehabilitación":"fa-wheelchair","Podología":"fa-shoe-prints",
+      "Osteopatía":"fa-bone","Nutrición":"fa-apple-alt","Psicología deportiva":"fa-brain","Acupuntura":"fa-syringe",
+      "Pilates terapéutico":"fa-person-praying","Terapia ocupacional":"fa-hands","Masajes":"fa-spa",
+      "Readaptación deportiva":"fa-person-running","Electroterapia":"fa-bolt","Reeducación postural":"fa-person-walking",
+      "Estudio biomecánico":"fa-ruler-combined","Terapia manual":"fa-hand-sparkles","Kinesiología":"fa-dumbbell",
+      "Neurorehabilitación":"fa-head-side-brain","Terapia con ondas de choque":"fa-wave-square","Punción seca":"fa-needle",
+      "Tratamientos articulares":"fa-joint",
+      // Tienda
+      "Ropa deportiva":"fa-shirt","Calzado deportivo":"fa-shoe-prints","Accesorios fitness":"fa-sliders",
+      "Suplementos":"fa-prescription-bottle-alt","Equipamiento para gimnasios":"fa-dumbbell","Bicicletas y accesorios":"fa-bicycle",
+      "Material de yoga/pilates":"fa-child-reaching","Nutrición deportiva":"fa-apple-alt","Balones y pelotas":"fa-futbol",
+      "Protecciones deportivas":"fa-shield-alt","Guantes y vendajes":"fa-hand-paper","Gorras y mochilas":"fa-hat-cowboy",
+      "Tecnología deportiva":"fa-stopwatch","Textil técnico":"fa-shirt","Ropa de montaña":"fa-mountain",
+      "Raquetas y palas":"fa-table-tennis-paddle-ball","Nadadores y trajes":"fa-person-swimming","Skate y patines":"fa-skating",
+      "Camisetas de equipos":"fa-people-group","Outlet deportivo":"fa-tags"
+    };
+    function iconoActividad(nombre){ return iconosActividades[nombre] || "fa-person"; }
+
+    // ===== Estado + datos =====
+    let negocioData = null;
+    let coords = null;
+    let gmapsReady = false;
+    let mapInitDone = false;
+
+    // ===== Carga negocio =====
+    async function cargarNegocio(){
+      const id = getParam('id');
+      const tipo = getParam('tipo') || 'negocio';
+      const cont = $('#detalleNegocio');
+      if (!id){ cont.innerHTML = `<div style="color:#FF4F4F;text-align:center;">ID no especificado.</div>`; return; }
+
+      try{
+        const col = tipo === 'profesional' ? 'profesionales' : 'negocios';
+        const doc = await db.collection(col).doc(id).get();
+        if (!doc.exists){ cont.innerHTML = `<div style="color:#FF4F4F;text-align:center;">Negocio no encontrado.</div>`; return; }
+        negocioData = { id: doc.id, ...doc.data(), _tipoFicha: tipo };
+        window.negocioData = negocioData; // <- añade esto
+        $('#cargando')?.remove();
+
+        renderNegocio(negocioData);
+        injectJSONLD(negocioData);
+        tryInitMap();
+      }catch(e){
+        cont.innerHTML = `<div style="color:#FF4F4F;text-align:center;">Error al cargar los datos.</div>`;
+      }
+    }
+
+    function telefonoSoloDigitos(t){ return (t||'').replace(/\D+/g,''); }
+    function enlaceWhatsApp(num){
+      const n = telefonoSoloDigitos(num);
+      if (!n) return null;
+      // España por defecto si no lleva prefijo
+      const withCC = n.startsWith('34') || n.startsWith('0034') || n.startsWith('+34') ? n.replace(/^\+?0*34/,'34') : ('34'+n);
+      return `https://wa.me/${withCC}`;
+    }
+
+    function botonesContactoRedes(data, modo){
+      const isMovil = modo === 'movil';
+      const openFn = (id) => isMovil ? `abrirModal('${id}')` : `abrirModalEscritorio('${id}')`;
+
+      return {
+        redesBtn: `<button onclick="${isMovil ? 'abrirModalRedes()' : 'abrirModalRedesEscritorio()'}" class="btn-ver-redes">Ver redes</button>`,
+        contactoBtn: `<button onclick="${isMovil ? 'abrirModalContacto()' : 'abrirModalContactoEscritorio()'}" class="btn-ver-redes">Datos de contacto</button>`,
+        horariosBtn: `<button onclick="${isMovil ? 'abrirModalHorarios()' : 'abrirModalHorariosEscritorio()'}" class="btn-ver-redes">Ver horarios</button>`
+      };
+    }
+
+    function renderNegocio(d){
+      const logo = d.logoUrl || "https://firebasestorage.googleapis.com/v0/b/hacerdeporte-eb4f7.firebasestorage.app/o/img%2Fplaceholder.png?alt=media&token=dae66174-3a90-44c0-85db-9b6f1dcb71fb";
+      const nombre = d.nombre || "Sin nombre";
+      const tipo = d.tipo || d._tipoFicha || 'negocio';
+      const ciudad = d.ciudad || "No especificada";
+      const direccion = d.direccion || "No especificada";
+
+      coords = (d.lat && d.lng) ? { lat: d.lat, lng: d.lng } : null;
+
+      // Galería (hasta 6)
+      const gal = Array.isArray(d.galeriaUrls) ? d.galeriaUrls.slice(0,6) : [];
+      while (gal.length < 6) gal.push("https://firebasestorage.googleapis.com/v0/b/hacerdeporte-eb4f7.firebasestorage.app/o/img%2Fplaceholder.png?alt=media&token=dae66174-3a90-44c0-85db-9b6f1dcb71fb");
+      const galeria = gal.map(url => `
+        <div class="galeria-item">
+          <div class="loader-imagen"></div>
+          <img src="${url}" alt="Foto del centro" onclick="abrirImagenModal('${url}')" onload="this.style.display='block'; this.previousElementSibling.style.display='none';">
+        </div>`).join("");
+
+      const { redesBtn, contactoBtn, horariosBtn } = botonesContactoRedes(d, (window.innerWidth <= 1024 ? 'movil' : 'desktop'));
+
+      // Instalaciones (solo centros)
+      let instalacionesHtml = '';
+      if (d._tipoFicha !== 'profesional'){
+        instalacionesHtml = `
+          <div class="slider-instalaciones-escritorio">
+            <h3 class="titulo-seccion-instalaciones">Instalaciones</h3>
+            <div class="actividades-slider-horizontal">
+              ${
+                Array.isArray(d.instalaciones) && d.instalaciones.length
+                ? d.instalaciones.map(inst => {
+                    const icono = iconosInstalaciones[inst] || 'fa-building';
+                    return `<div class="actividad-slider-icono" title="${inst}">
+                              <i class="fas ${icono}"></i><span>${inst}</span>
+                            </div>`;
+                  }).join('')
+                : "<em style='color:#B0B3B8;'>Sin instalaciones especificadas</em>"
+              }
+            </div>
+          </div>`;
+      }
+
+      // Ofertas
+      const ofertasActivas = Array.isArray(d.ofertas) ? d.ofertas.filter(o => o.activa !== false) : [];
+      const ofertas = ofertasActivas.length
+        ? `<div class="grid-ofertas">${
+            ofertasActivas.map(o => `
+              <div class="oferta">
+                <h4 class="oferta-nombre-gradiante">${o.nombre || "Oferta"}</h4>
+                <div>${o.descripcion || ""}</div>
+                <small>💶 ${o.precio || "-"} € · ⏱ ${o.duracion || "-"}</small>
+              </div>`).join("")
+          }</div>`
+        : `<em style="color:#B0B3B8; display:block; margin:24px 12px 8px;">No hay ofertas disponibles.</em>`;
+
+      // Botón cómo llegar
+      const mapsLink = coords ? `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(nombre)}&destination_place_id=&destination=${coords.lat},${coords.lng}` : null;
+      const btnDirections = coords ? `<a class="btn-ver-redes" href="${mapsLink}" target="_blank" rel="noopener" onclick="track('get_directions',{item_id:'${d.id}', city:'${ciudad}'})">Cómo llegar</a>` : '';
+
+      // Rating (si viene cargado)
+      const ratingHtml = (d.rating && d.numValoraciones)
+        ? `<div class="valoracion-negocio">
+             <i class="fas fa-star" style="color:#FFD700;"></i>
+             <span style="font-weight:bold;">${Number(d.rating).toFixed(1)}</span>
+             <span style="color:#aaa;">(${d.numValoraciones} valoraciones)</span>
+             <img src="https://www.google.com/images/branding/googlelogo/2x/googlelogo_color_92x30dp.png" alt="Google" style="height:16px;margin-left:6px;">
+           </div>` : '';
+
+      // Encabezado móvil
+      const encabezadoMovil = `
+        <div style="display:flex; gap:24px; flex-wrap:wrap; align-items:flex-start; margin-bottom:32px;">
+          <div style="flex:1; min-width:260px;">
+            <div style="display:flex; align-items:center; gap:16px; margin-bottom:16px;">
+              <img src="${logo}" alt="Logo negocio" style="width:90px;height:90px;border-radius:16px;object-fit:cover;border:2px solid #00E0FF;background:#1A6AFF;">
+              <div style="height:90px; display:flex; flex-direction:column; justify-content:center;">
+                <h1 style="margin:0; font-size:clamp(1.2rem,6vw,2rem); line-height:1.2; background:linear-gradient(90deg,#00E0FF,#00FF85); -webkit-background-clip:text; -webkit-text-fill-color:transparent;">${nombre}</h1>
+                ${ratingHtml}
+                <div style="color:#00E0FF; font-size:1rem;">${tipo}</div>
+              </div>
+            </div>
+            <div style="display:grid; grid-template-columns:auto 1fr; row-gap:10px; column-gap:12px; font-size:.95rem;">
+              <div style="color:#00E0FF; font-weight:bold;">Ciudad:</div><div>${ciudad}</div>
+              <div style="color:#00E0FF; font-weight:bold;">Dirección:</div><div>${direccion}</div>
+              <div style="color:#00E0FF; font-weight:bold;">Contacto:</div><div>${contactoBtn}</div>
+              <div style="color:#00E0FF; font-weight:bold;">Web / Redes:</div><div>${redesBtn}</div>
+            </div>
+            <div class="grupo-botones-horizontal" style="margin-top:12px; gap:8px;">
+              ${horariosBtn}
+              ${btnDirections}
+            </div>
+          </div>
+          <div style="width:100%; min-width:220px;">
+            <div id="mapaNegocio" style="width:100%; height:220px; border-radius:12px; border:2px solid #00E0FF;"></div>
+          </div>
+        </div>
+        <div style="margin-top:24px;" class="slider-galeria-movil">
+          <div class="galeria-slider-horizontal">${galeria}</div>
+        </div>`;
+
+      // Encabezado escritorio
+      const encabezadoEscritorio = `
+        <div class="encabezado-negocio-escritorio">
+          <div class="columna-logo"><img src="${logo}" alt="Logo negocio"></div>
+          <div class="columna-datos">
+            <h1 class="nombre-negocio">${nombre}</h1>
+            <div class="tipo-negocio">${tipo}</div>
+            ${ratingHtml}
+            <div class="datos-basicos">
+              <div class="fila-dato"><strong>Ciudad:</strong><span>${ciudad}</span></div>
+              <div class="fila-dato"><strong>Dirección:</strong><span>${direccion}</span></div>
+            </div>
+            <div class="grupo-botones-horizontal">
+              ${contactoBtn}
+              ${redesBtn}
+              ${horariosBtn}
+              ${btnDirections}
+            </div>
+          </div>
+          <div class="columna-mapa">
+            <div id="mapaNegocio" style="width:100%; height:220px; border-radius:12px; border:2px solid #00E0FF;"></div>
+          </div>
+        </div>
+        <div class="slider-galeria-escritorio">
+          <div class="galeria-slider-horizontal">${galeria}</div>
+        </div>`;
+
+      // Bloques comunes
+      const actividadesHtml = `
+        <div class="slider-actividades-escritorio">
+          <h3 class="titulo-seccion-actividades">Actividades</h3>
+          <div class="actividades-slider-horizontal">
+            ${
+              Array.isArray(d.actividades) && d.actividades.length
+              ? d.actividades.map(a => `<div class="actividad-slider-icono" title="${a}">
+                   <i class="fas ${iconoActividad(a)}"></i><span>${a}</span>
+                 </div>`).join('')
+              : "<em style='color:#B0B3B8;'>No especificadas</em>"
+            }
+          </div>
+        </div>`;
+
+      const contenidoComun = `
+        ${actividadesHtml}
+        ${instalacionesHtml}
+        <div class="bloque-ofertas">
+          <h2 class="titulo-ofertas-neon">Ofertas y precios</h2>${ofertas}
+        </div>
+        ${new URLSearchParams(location.search).get('embed') !== 'true'
+          ? `<div class="fila-volver-reclamar">
+               <button class="volver" onclick="history.back()">← Volver</button>
+               <span class="reclamar-ficha">
+                 ¿Eres el responsable de este centro?
+                 <button class="btn-reclamar" onclick="abrirModal('modalReclamar')">Reclama esta ficha</button> para gestionarla.
+               </span>
+             </div>`
+          : ''}`;
+
+      // Pintar según ancho
+      const esMovil = window.innerWidth <= 1024;
+      $('#detalleNegocio').innerHTML = (esMovil ? encabezadoMovil : encabezadoEscritorio) + contenidoComun;
+    }
+
+    // ===== Google Maps =====
+    function onGoogleMapsReady(){ gmapsReady = true; tryInitMap(); }
+    function tryInitMap(){
+      if (mapInitDone) return;
+      if (!gmapsReady || !coords || !$('#mapaNegocio')) return;
+      const map = new google.maps.Map($('#mapaNegocio'), {
+        center: coords, zoom: 15, disableDefaultUI: true
+      });
+      new google.maps.Marker({ position: coords, map });
+      mapInitDone = true;
+    }
+
+    // ===== Modales =====
+    function abrirModal(id, contenidoHtml=null){
+      const modal = document.getElementById(id);
+      if (!modal) return;
+      if (contenidoHtml !== null){
+        const container = modal.querySelector("[data-dynamic]") || modal.querySelector(".modal-contenido > div:not(.modal-buttons)");
+        if (container) container.innerHTML = contenidoHtml;
+      }
+      modal.classList.add('activo');
+      modal.style.display = 'flex';
+    }
+    function cerrarModal(id){
+      const modal = document.getElementById(id);
+      if (!modal) return;
+      modal.classList.remove('activo');
+      modal.style.display = 'none';
+    }
+    function abrirModalEscritorio(id){ abrirModal(id); }
+    function cerrarModalEscritorio(id){ cerrarModal(id); }
+
+    // ===== Contenido dinámico de modales =====
+    function abrirModalRedes(){
+      const d = negocioData, out=[];
+      if (!d){ return; }
+      if (d.web) out.push(`<p><a href="${d.web}" target="_blank" rel="noopener" onclick="track('click_to_website',{item_id:'${d.id}'})">🌐 Sitio web</a></p>`);
+      if (d.instagram) out.push(`<p><a href="${d.instagram}" target="_blank" rel="noopener" onclick="track('click_social',{platform:'instagram',item_id:'${d.id}'})">📸 Instagram</a></p>`);
+      if (d.facebook) out.push(`<p><a href="${d.facebook}" target="_blank" rel="noopener" onclick="track('click_social',{platform:'facebook',item_id:'${d.id}'})">📘 Facebook</a></p>`);
+      if (d.twitter) out.push(`<p><a href="${d.twitter}" target="_blank" rel="noopener" onclick="track('click_social',{platform:'twitter',item_id:'${d.id}'})">🐦 Twitter/X</a></p>`);
+      if (d.tiktok) out.push(`<p><a href="${d.tiktok}" target="_blank" rel="noopener" onclick="track('click_social',{platform:'tiktok',item_id:'${d.id}'})">🎵 TikTok</a></p>`);
+      if (d.youtube) out.push(`<p><a href="${d.youtube}" target="_blank" rel="noopener" onclick="track('click_social',{platform:'youtube',item_id:'${d.id}'})">📺 YouTube</a></p>`);
+      if (!out.length) out.push("<p>Sin redes disponibles por ahora.</p>");
+      $("#contenidoRedes").innerHTML = out.join("");
+      abrirModal('modalRedes');
+    }
+    function abrirModalRedesEscritorio(){ abrirModalRedes(); }
+
+    function abrirModalContacto(){
+      const d = negocioData; if (!d) return;
+      const parts = [];
+      const wa = enlaceWhatsApp(d.whatsapp || d.telefonoVisible || d.telefono);
+      if (d.telefonoVisible || d.telefono) parts.push(`📞 <a href="tel:${d.telefonoVisible || d.telefono}" onclick="track('click_to_call',{item_id:'${d.id}'})">${d.telefonoVisible || d.telefono}</a>`);
+      if (wa) parts.push(`💬 <a href="${wa}" target="_blank" rel="noopener" onclick="track('click_to_whatsapp',{item_id:'${d.id}'})">WhatsApp</a>`);
+      if (d.emailVisible || d.email) parts.push(`✉️ <a href="mailto:${d.emailVisible || d.email}" onclick="track('click_to_email',{item_id:'${d.id}'})">${d.emailVisible || d.email}</a>`);
+      $("#contenidoContacto").innerHTML = parts.length ? parts.map(p=>`<p>${p}</p>`).join('') : "<p>Sin información disponible.</p>";
+      abrirModal('modalContacto');
+    }
+    function abrirModalContactoEscritorio(){ abrirModalContacto(); }
+
+    function abrirModalHorarios(){
+      const d = negocioData; if (!d) return;
+      const dias = ['Lunes','Martes','Miércoles','Jueves','Viernes','Sábado','Domingo'];
+      const html = `<div class="horarios-grid">${
+        dias.map(dia=>{
+          const h = d.horarios?.[dia] || {};
+          return `<div class="horario-card"><div class="dia">${dia}</div><div class="horas">${h.desde||'-'} - ${h.hasta||'-'}</div></div>`;
+        }).join('')
+      }</div>`;
+      $("#contenidoHorariosModal").innerHTML = html;
+      abrirModal('modalHorarios');
+    }
+    function abrirModalHorariosEscritorio(){ abrirModalHorarios(); }
+
+    // Imagen ampliada
+    function abrirImagenModal(url){ $("#imagenAmpliada").src = url; abrirModal('modalImagen'); }
+    function cerrarImagenModal(){ cerrarModal('modalImagen'); }
+
+    // Reclamar ficha
+    document.addEventListener("DOMContentLoaded", () => {
+      const form = document.getElementById("formReclamar");
+      if (!form) return;
+      form.addEventListener("submit", async (e)=>{
+        e.preventDefault();
+        const nombre = form.nombre.value.trim();
+        const email = form.email.value.trim().toLowerCase();
+        const telefono = form.telefono.value.trim();
+        const resp = document.getElementById("respuestaReclamar");
+        const d = negocioData;
+
+        try{
+          const existe = await db.collection("solicitudesReclamacion")
+            .where("idNegocio","==", d.id)
+            .where("email","==", email).get();
+          if (!existe.empty){
+            document.querySelector('#modalReclamar .modal-contenido').innerHTML = `
+              <span class="modal-cerrar" onclick="cerrarModal('modalReclamar')">×</span>
+              <h3>ℹ️ Solicitud ya registrada</h3>
+              <p style="margin-top:20px; color:#ffaa00;">Tu sitio ya ha sido reclamado anteriormente. Te contactaremos lo antes posible.</p>
+              <div style="text-align:center; margin-top:20px;">
+                <button class="btn-gradiante" onclick="cerrarModal('modalReclamar')">Cerrar</button>
+              </div>`;
+            return;
+          }
+
+          await db.collection("solicitudesReclamacion").add({
+            nombre, email, telefono,
+            idNegocio: d.id, tipo: d._tipoFicha || 'negocio',
+            fecha: firebase.firestore.FieldValue.serverTimestamp(),
+            tokenNegocio: d.tokenUnico || null,
+            nombreNegocio: d.nombre || null,
+            ciudad: d.ciudad || null,
+            categoria: d.tipo || null,
+            isReclamabled: true
+          });
+
+          document.querySelector('#modalReclamar .modal-contenido').innerHTML = `
+            <span class="modal-cerrar" onclick="cerrarModal('modalReclamar')">×</span>
+            <h3>✅ Solicitud enviada correctamente</h3>
+            <p style="margin-top:20px; color:#00ff85;">Gracias por tu solicitud. Nuestro equipo se pondrá en contacto contigo en breve.</p>
+            <div style="text-align:center; margin-top:20px;">
+              <button class="btn-gradiante" onclick="cerrarModal('modalReclamar')">Cerrar</button>
+            </div>`;
+          track('lead_submit',{ form:'claim', item_id:d.id });
+        }catch(err){
+          console.error(err);
+          resp.textContent = "❌ Ha ocurrido un error. Inténtalo más tarde.";
+        }
+      });
+    });
+
+    // ===== JSON-LD dinámico =====
+    function schemaTypePorCategoria(cat){
+      const c = normalizar(cat);
+      if (c.includes('gimnasio') || c.includes('crossfit') || c.includes('entrenamiento')) return "HealthClub";
+      if (c.includes('clinica')) return "MedicalClinic";
+      if (c.includes('tienda')) return "SportingGoodsStore";
+      if (c.includes('estetica')) return "BeautySalon";
+      return "SportsActivityLocation";
+    }
+    function injectJSONLD(d){
+      const sameAs = [d.web,d.instagram,d.facebook,d.twitter,d.tiktok,d.youtube].filter(Boolean);
+      const schema = {
+        "@context":"https://schema.org",
+        "@type": schemaTypePorCategoria(d.tipo || 'Centro deportivo'),
+        "name": d.nombre || "Centro deportivo",
+        "url": d.web || "https://www.hacerdeporte.es",
+        "image": d.logoUrl || undefined,
+        "telephone": d.telefonoVisible || d.telefono || undefined,
+        "address": {
+          "@type":"PostalAddress",
+          "streetAddress": d.direccion || undefined,
+          "addressLocality": d.ciudad || undefined,
+          "addressCountry": "ES"
+        },
+        "geo": (d.lat && d.lng) ? {"@type":"GeoCoordinates","latitude":d.lat,"longitude":d.lng} : undefined,
+        "sameAs": sameAs.length ? sameAs : undefined
+      };
+      const s = document.createElement('script');
+      s.type = 'application/ld+json';
+      s.textContent = JSON.stringify(schema, null, 2);
+      document.head.appendChild(s);
+    }
+
+    // ===== Menú responsive + embed =====
+    document.addEventListener('DOMContentLoaded', () => {
+      const toggle = $('#menuToggle');
+      const menu = $('#menuPrincipal');
+      if (toggle && menu){
+        const close = ()=>menu.classList.remove('mostrar');
+        toggle.addEventListener('click', ()=>menu.classList.toggle('mostrar'));
+        document.addEventListener('click', e => { if (menu.classList.contains('mostrar') && !menu.contains(e.target) && !toggle.contains(e.target)) close(); });
+        menu.querySelectorAll('a').forEach(a => a.addEventListener('click', close));
+      }
+      // Modo embed
+      if (getParam('embed') === 'true'){
+        document.querySelector('header')?.style.setProperty('display','none');
+        document.querySelector('footer')?.style.setProperty('display','none');
+        document.querySelector('.volver')?.style.setProperty('display','none');
+      }
+    });
+
+    // ===== Accesibilidad: ALT auto =====
+    document.addEventListener('DOMContentLoaded', () => {
+      const limpiar = s => s.replace(/[_\-]+/g,' ').replace(/\.(webp|jpg|jpeg|png|gif|svg)$/i,'').replace(/\b(img|image|foto|logo)\b/gi,'').trim();
+      document.querySelectorAll('img').forEach((img,i)=>{
+        if (img.hasAttribute('alt')) return;
+        if (img.classList.contains('decorativa')){ img.alt=''; img.setAttribute('aria-hidden','true'); return; }
+        const card = img.closest('.encabezado-negocio-escritorio, .encabezado-negocio, .negocio');
+        const cerca = card?.querySelector('.nombre-negocio')?.textContent?.trim();
+        const deSrc = img.src ? limpiar(img.src.split('/').pop()||'') : '';
+        let alt = cerca || deSrc || `HacerDeporte.es imagen ${i+1}`;
+        if (/logo/i.test(img.src) || img.classList.contains('logo')) alt = `Logo de ${cerca || 'negocio'}`;
+        img.alt = alt;
+      });
+    });
+
+    // ===== Boot =====
+    document.addEventListener('DOMContentLoaded', () => {
+      cargarNegocio();
+      // Ocultar modal de carga inicial si existiera (opcional)
+      setTimeout(()=>{ document.getElementById('modalCargaInicial')?.style.setProperty('display','none'); }, 2000);
+    });
+    window.abrirModal = abrirModal;
+    window.cerrarModal = cerrarModal;
+    window.abrirModalEscritorio = abrirModalEscritorio;
+    window.cerrarModalEscritorio = cerrarModalEscritorio;
+    window.abrirModalRedes = abrirModalRedes;
+    window.abrirModalRedesEscritorio = abrirModalRedesEscritorio;
+    window.abrirModalContacto = abrirModalContacto;
+    window.abrirModalContactoEscritorio = abrirModalContactoEscritorio;
+    window.abrirModalHorarios = abrirModalHorarios;
+    window.abrirModalHorariosEscritorio = abrirModalHorariosEscritorio;
+    window.abrirImagenModal = abrirImagenModal;
+    window.cerrarImagenModal = cerrarImagenModal;
+    window.onGoogleMapsReady = onGoogleMapsReady;
+  </script>
+
+<script>
+// Decide qué modal usar (móvil vs escritorio)
+function MODAL_IDS(){
+  const desktop = window.innerWidth > 1024;
+  return desktop
+    ? {
+        redes:    { modal:'modalRedesEscritorio',    cont:'contenidoRedesEscritorio' },
+        contacto: { modal:'modalContactoEscritorio', cont:'contenidoContactoEscritorio' },
+        horarios: { modal:'modalHorariosEscritorio', cont:'contenidoHorariosEscritorio' },
+      }
+    : {
+        redes:    { modal:'modalRedes',    cont:'contenidoRedes' },
+        contacto: { modal:'modalContacto', cont:'contenidoContacto' },
+        horarios: { modal:'modalHorarios', cont:'contenidoHorariosModal' },
+      };
+}
+
+function showModal(kind, html){
+  const cfg = MODAL_IDS()[kind];
+  if (!cfg) return;
+  const cont = document.getElementById(cfg.cont);
+  if (cont && html != null) cont.innerHTML = html;
+  const modal = document.getElementById(cfg.modal);
+  if (modal){
+    modal.style.display = 'flex';
+    modal.classList.add('activo');
+  }
+}
+
+function cerrarModal(id){
+  const m = document.getElementById(id);
+  if (!m) return;
+  m.classList.remove('activo');
+  m.style.display = 'none';
+}
+
+/* ------- Abiertos por los botones ------- */
+function abrirModalRedes(){
+  const d = window.negocioData; if (!d) return;
+  const out = [];
+  if (d.web)       out.push(`<p><a href="${d.web}" target="_blank" rel="noopener">🌐 Sitio web</a></p>`);
+  if (d.instagram) out.push(`<p><a href="${d.instagram}" target="_blank" rel="noopener">📸 Instagram</a></p>`);
+  if (d.facebook)  out.push(`<p><a href="${d.facebook}" target="_blank" rel="noopener">📘 Facebook</a></p>`);
+  if (d.twitter)   out.push(`<p><a href="${d.twitter}" target="_blank" rel="noopener">🐦 Twitter/X</a></p>`);
+  if (d.tiktok)    out.push(`<p><a href="${d.tiktok}" target="_blank" rel="noopener">🎵 TikTok</a></p>`);
+  if (d.youtube)   out.push(`<p><a href="${d.youtube}" target="_blank" rel="noopener">📺 YouTube</a></p>`);
+  if (!out.length) out.push("<p>Sin redes disponibles por ahora.</p>");
+  showModal('redes', out.join(''));
+}
+function abrirModalRedesEscritorio(){ abrirModalRedes(); }
+
+function abrirModalContacto(){
+  const d = window.negocioData; if (!d) return;
+  const tel = d.telefonoVisible || d.telefono;
+  const waNum = tel ? tel.replace(/\D+/g,'') : '';
+  const wa = waNum ? `https://wa.me/${waNum.startsWith('34') ? waNum : '34'+waNum}` : null;
+
+  const parts = [];
+  if (tel) parts.push(`📞 <a href="tel:${tel}">${tel}</a>`);
+  if (wa)  parts.push(`💬 <a href="${wa}" target="_blank" rel="noopener">WhatsApp</a>`);
+  if (d.emailVisible || d.email) parts.push(`✉️ <a href="mailto:${d.emailVisible || d.email}">${d.emailVisible || d.email}</a>`);
+
+  showModal('contacto', parts.length ? parts.map(p=>`<p>${p}</p>`).join('') : "<p>Sin información disponible.</p>");
+}
+function abrirModalContactoEscritorio(){ abrirModalContacto(); }
+
+function abrirModalHorarios(){
+  const d = window.negocioData; if (!d) return;
+  const dias = ['Lunes','Martes','Miércoles','Jueves','Viernes','Sábado','Domingo'];
+  const html = `
+    <div class="horarios-grid">
+      ${dias.map(di=>{
+        const h = d.horarios?.[di] || {};
+        return `<div class="horario-card"><div class="dia">${di}</div><div class="horas">${h.desde||'-'} - ${h.hasta||'-'}</div></div>`;
+      }).join('')}
+    </div>`;
+  showModal('horarios', html);
+}
+function abrirModalHorariosEscritorio(){ abrirModalHorarios(); }
+
+/* click fuera para cerrar (delegado; opcional) */
+document.addEventListener('click', (e)=>{
+  const ids = [
+    'modalRedes','modalContacto','modalHorarios',
+    'modalRedesEscritorio','modalContactoEscritorio','modalHorariosEscritorio',
+    'modalImagen','modalReclamar'
+  ];
+  const el = e.target;
+  const hit = ids.find(id => el.id === id);
+  if (hit) cerrarModal(hit);
+});
+</script>
+
+  <!-- Cookies -->
+  <div id="bannerCookies" style="position:fixed; bottom:0; left:0; right:0; background:#111827; color:white; padding:20px; text-align:center; font-size:14px; box-shadow:0 -2px 10px rgba(0,224,255,0.3); z-index:9999999;">
+    Este sitio utiliza cookies para mejorar tu experiencia. Puedes <a href="/pages/cookies.html" style="color:#00e0ff; text-decoration: underline;">leer nuestra política de cookies</a>.
+    <br><br>
+    <button id="btnAceptarCookies" style="background:#00e0ff; color:black; padding:8px 16px; border-radius:6px; border:none; font-weight:bold; cursor:pointer;">Aceptar</button>
+    <button id="btnRechazarCookies" style="background:transparent; color:white; padding:8px 16px; border:1px solid #555; border-radius:6px; margin-left:10px; cursor:pointer;">Rechazar</button>
+  </div>
+  <script src="/js/cookies.js" defer></script>
+
+  <!-- Modales -->
+  <div id="modalHorarios" class="modal-detalle" style="display:none;" onclick="cerrarModal('modalHorarios')">
+    <div class="modal-contenido" onclick="event.stopPropagation()">
+      <span class="modal-cerrar" onclick="cerrarModal('modalHorarios')">×</span>
+      <h3>Horarios</h3>
+      <div id="contenidoHorariosModal" data-dynamic></div>
+    </div>
+  </div>
+
+  <div class="modal-detalle" id="modalRedes" style="display:none;" onclick="cerrarModal('modalRedes')">
+    <div class="modal-contenido" onclick="event.stopPropagation()">
+      <span class="modal-cerrar" onclick="cerrarModal('modalRedes')">×</span>
+      <h3>Redes del negocio</h3>
+      <div id="contenidoRedes" data-dynamic></div>
+    </div>
+  </div>
+
+  <div class="modal-detalle" id="modalContacto" style="display:none;" onclick="cerrarModal('modalContacto')">
+    <div class="modal-contenido" onclick="event.stopPropagation()">
+      <span class="modal-cerrar" onclick="cerrarModal('modalContacto')">×</span>
+      <h3>Datos de contacto</h3>
+      <div id="contenidoContacto" data-dynamic></div>
+    </div>
+  </div>
+
+  <div class="modal" id="modalImagen" style="display:none;" onclick="cerrarImagenModal()">
+    <div class="modal-content" style="background:none; padding:0; box-shadow:none; max-width:90vw;" onclick="event.stopPropagation()">
+      <img id="imagenAmpliada" src="" alt="Imagen ampliada" style="max-width:90vw; max-height:80vh; border-radius:12px; border:4px solid #00E0FF;">
+      <div class="modal-buttons" style="margin-top:16px; justify-content:center;">
+        <button class="btn-gradiante" onclick="cerrarImagenModal()">Cerrar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODALES ESCRITORIO (reutilizan handlers) -->
+  <div class="modal-detalle-escritorio" id="modalRedesEscritorio" style="display:none;" onclick="cerrarModalEscritorio('modalRedesEscritorio')">
+    <div class="modal-escritorio-contenido" onclick="event.stopPropagation()">
+      <span class="modal-cerrar" onclick="cerrarModalEscritorio('modalRedesEscritorio')">×</span>
+      <h3>Redes del negocio</h3>
+      <div id="contenidoRedesEscritorio" data-dynamic></div>
+    </div>
+  </div>
+
+  <div class="modal-detalle-escritorio" id="modalContactoEscritorio" style="display:none;" onclick="cerrarModalEscritorio('modalContactoEscritorio')">
+    <div class="modal-escritorio-contenido" onclick="event.stopPropagation()">
+      <span class="modal-cerrar" onclick="cerrarModalEscritorio('modalContactoEscritorio')">×</span>
+      <h3>Datos de contacto</h3>
+      <div id="contenidoContactoEscritorio" data-dynamic></div>
+    </div>
+  </div>
+
+  <div class="modal-detalle-escritorio" id="modalHorariosEscritorio" style="display:none;" onclick="cerrarModalEscritorio('modalHorariosEscritorio')">
+    <div class="modal-escritorio-contenido" onclick="event.stopPropagation()">
+      <span class="modal-cerrar" onclick="cerrarModalEscritorio('modalHorariosEscritorio')">×</span>
+      <h3>Horarios</h3>
+      <div id="contenidoHorariosEscritorio" data-dynamic></div>
+    </div>
+  </div>
+
+  <!-- Reclamar -->
+  <div class="modal-detalle-escritorio" id="modalReclamar" style="display:none;" onclick="cerrarModal('modalReclamar')">
+    <div class="modal-contenido" onclick="event.stopPropagation()">
+      <span class="modal-cerrar" onclick="cerrarModal('modalReclamar')">×</span>
+      <h3>Reclamar este centro</h3>
+      <form id="formReclamar">
+        <label>Nombre completo</label>
+        <input type="text" name="nombre" required>
+        <label>Email de contacto</label>
+        <input type="email" name="email" required>
+        <label>Teléfono</label>
+        <input type="tel" name="telefono" required>
+        <button type="submit" class="btn-gradiante">Solicitar acceso</button>
+        <p id="respuestaReclamar" style="margin-top:10px; font-size:.9rem;"></p>
+      </form>
+    </div>
+  </div>
+
+  <!-- Google Maps (sin Places, no hace falta) -->
+  <script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyCtB18O_bqJS1QLIlAw2F8LX0GR1R-AtvM&callback=onGoogleMapsReady" async defer></script>
+</body>
+</html>
